@@ -1,0 +1,46 @@
+# Python y entornos locales
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Variables de entorno, credenciales y claves
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+token*.txt
+
+# Essays, perfiles e informes personales de desarrollo
+private/
+local_data/
+uploads/
+reports/
+exports/
+*.private.json
+*.personal.json
+*.local.json
+admissions-informe-*.json
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Archivos locales del editor o sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
