@@ -18,6 +18,24 @@ python -m admissions_agent.server --port 8000
 
 Abrí [http://127.0.0.1:8000](http://127.0.0.1:8000) en tu navegador. El servidor escucha solamente en la dirección local. Para detenerlo, usá `Ctrl+C`. Si el puerto está ocupado, elegí otro, por ejemplo `--port 8001`.
 
+En Windows, si `python` no se reconoce pero tenés Python 3.12 instalado mediante el lanzador, usá:
+
+```bash
+py -3.12 -m admissions_agent.server --port 8000
+```
+
+La terminal debe permanecer abierta mientras usás la página. Para actualizar una copia clonada, detené el servidor con `Ctrl+C`, ejecutá `git pull --ff-only`, iniciá el servidor de nuevo y recargá el navegador.
+
+### Tu perfil y tus borradores
+
+- **Año de ingreso:** se elige en una lista. Es el año en que empezarías la universidad; las cohortes históricas se muestran por separado.
+- **Escala de notas:** elegí notas sobre 10, sobre 100, GPA sobre 4, letras estadounidenses u otra escala. Se conserva la nota original.
+- **GPA:** si ya lo informa el colegio, se registra como tal. Para materias con letras A/B/C/D/F, se calcula un promedio orientativo con créditos opcionales. Las notas internacionales no se convierten mediante una regla lineal inventada. Ver [Notas y GPA](docs/academics.md).
+- **Extracurriculares:** hasta diez actividades, con categoría, organización, rol, duración, horas por semana, semanas al año y contribución. También cuentan trabajo y responsabilidades familiares; no es necesario llenar todos los espacios.
+- **Guardar y cargar:** los botones del formulario permiten descargar un borrador JSON y recuperarlo después. También se puede cargar un informe anterior; se recuperan sus datos y se prepara un informe nuevo. Las evaluaciones importadas no se consideran verificadas.
+
+El archivo de borrador contiene el perfil y el essay. El guardado ocurre solo cuando lo solicitás. La carga se valida en el servidor local y no consulta una API de IA.
+
 ### Preparar el análisis sin API
 
 1. Completá el formulario con la universidad, carrera de interés y contexto que conozcas. Podés omitir el SAT/ACT y el essay para empezar.
@@ -67,6 +85,7 @@ La solicitud usa un esquema JSON estricto, `store: false`, hasta 6.000 tokens de
 | Essay | Seis criterios con niveles de 0 a 4, citas verificables, explicación, fortalezas y hasta tres prioridades. |
 | Nota orientativa | Puntaje sobre 100 calculado por el programa a partir de los niveles y pesos. Queda pendiente si falta consigna, texto, tipo aplicable o evidencia suficiente. |
 | Perfil | Lectura cualitativa de los antecedentes declarados y la información faltante. |
+| Información académica | Nota original y un resumen de GPA informado, calculado con equivalencias explícitas o sin convertir, según corresponda. |
 | Referencias | Hasta cinco fichas elegidas por función del essay, contexto y variedad. No hay comparación automática con perfiles completos de admitidos. |
 | Estadísticas | Tasas oficiales de grupos concretos de MIT, con su cohorte y alcance original, cuando corresponda. |
 | Chances personales | `personal_probability.status = "not_estimated"` y `range = null`. |
@@ -79,6 +98,8 @@ La colección contiene **100 textos: 51 de Johns Hopkins, 38 de Crimson Brand St
 
 - [Metodología y rúbricas](docs/methodology.md): pesos, escala, cálculo, límites y validación pendiente.
 - [Datos y probabilidades](docs/data_and_probabilities.md): calidad de las fuentes, archivos históricos, bases de perfiles y condiciones para una futura estimación.
+- [Notas y GPA](docs/academics.md): sistemas compatibles, fórmula y límites.
+- [Análisis de Appybara y próximos pasos](docs/product_review.md): funciones observadas y decisiones para este proyecto.
 - [Catálogo de referencias](data/essay_references.json): los 100 registros y sus URLs.
 - [Datos institucionales](data/institution_facts.json): estadísticas y reglas cargadas, con fuentes y fechas.
 

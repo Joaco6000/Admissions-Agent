@@ -199,6 +199,46 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(result["essay_meta"]["scoring_allowed"])
         self.assertIsNone(result["input"]["profile"]["tests"]["sat_total"])
 
+    def test_extracurricular_details_are_preserved_in_profile_and_prompt(self):
+        payload = self.payload()
+        activity = {
+            "name": "Club de ciencias", "role": "Organizador", "duration": "Desde 2025",
+            "contribution": "Construimos un sensor y compartimos resultados con el curso.",
+            "category": "science_technology", "organization": "Colegio",
+            "hours_per_week": 2.5, "weeks_per_year": 30,
+        }
+        payload["profile"]["activities"] = [activity]
+        original = copy.deepcopy(payload)
+        result = core.prepare_assessment(payload)
+        self.assertEqual(payload, original)
+        self.assertEqual(result["input"]["profile"]["activities"], [activity])
+        self.assertEqual(result["profile_summary"]["activities"], [activity])
+        prompt_data = json.loads(result["evaluation_prompt"].split("DATOS_JSON:\n", 1)[1])
+        self.assertEqual(prompt_data["input"]["profile"]["activities"], [activity])
+        self.assertIsNone(result["personal_probability"]["range"])
+
+    def test_extracurricular_limits_and_optional_fields(self):
+        empty = {"name": "", "role": "", "duration": "", "contribution": "", "category": "",
+                 "organization": "", "hours_per_week": None, "weeks_per_year": None}
+        self.assertEqual(core.prepare_assessment({"profile": {"activities": [empty]}})["input"]["profile"]["activities"], [])
+        ten = core.prepare_assessment({"profile": {"activities": [{"name": str(i)} for i in range(10)]}})
+        self.assertEqual(len(ten["input"]["profile"]["activities"]), 10)
+        zero_hours = core.prepare_assessment({"profile": {"activities": [{"name": "Seasonal", "hours_per_week": 0}]}})
+        self.assertEqual(zero_hours["input"]["profile"]["activities"][0]["hours_per_week"], 0)
+        bad = [
+            {"category": "not_a_category"}, {"hours_per_week": True},
+            {"hours_per_week": -1}, {"hours_per_week": 169}, {"hours_per_week": float("nan")},
+            {"hours_per_week": 10 ** 1000}, {"hours_per_week": "4"},
+            {"weeks_per_year": 0}, {"weeks_per_year": 53}, {"weeks_per_year": 4.5},
+            {"weeks_per_year": True}, {"organization": 42},
+        ]
+        for activity in bad:
+            with self.subTest(activity=activity):
+                with self.assertRaises(core.ValidationError):
+                    core.prepare_assessment({"profile": {"activities": [activity]}})
+        with self.assertRaises(core.ValidationError):
+            core.prepare_assessment({"profile": {"activities": [{"name": "Activity"}] * 11}})
+
 
 if __name__ == "__main__":
     unittest.main()

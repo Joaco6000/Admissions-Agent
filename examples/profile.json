@@ -9,7 +9,8 @@
     "intended_major": "Ingeniería; interés ficticio de demostración.",
     "grades": {
       "value": 8.5,
-      "scale": 10
+      "scale": 10,
+      "system": "argentina_10"
     },
     "course_rigor": "Dato sintético: matemática y física entre las materias disponibles en la escuela.",
     "tests": {
@@ -22,8 +23,12 @@
     "activities": [
       {
         "name": "Club escolar ficticio de reparación",
+        "category": "science_technology",
+        "organization": "Escuela de ejemplo",
         "role": "Participante de ejemplo",
         "duration": "Un año ficticio",
+        "hours_per_week": 2,
+        "weeks_per_year": 30,
         "contribution": "Ejemplo inventado: colaboró con compañeros para documentar reparaciones sencillas."
       }
     ],

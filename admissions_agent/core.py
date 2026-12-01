@@ -15,6 +15,8 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
 
+from .academics import GRADE_SYSTEMS, LETTER_POINTS, summarize_grades, validate_grade_system
+
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 MAX_ESSAY_CHARS = 30_000
@@ -36,6 +38,10 @@ KIND_ALIASES = {
     "why_major": "academic_interest", "community_collaboration": "community",
     "background_world": "background", "adversity": "challenge",
     "extracurricular": "activity",
+}
+ACTIVITY_CATEGORIES = {
+    "science_technology", "research", "arts", "sports", "volunteering",
+    "leadership", "entrepreneurship", "work", "family", "other",
 }
 UNIVERSITIES = {
     "mit": ("Massachusetts Institute of Technology", ["mit", "massachusetts institute of technology"]),
@@ -107,6 +113,22 @@ def _integer(value: Any, field: str, errors: list[str], minimum: int,
     return value
 
 
+def _number(value: Any, field: str, errors: list[str], minimum: float,
+            maximum: float, *, minimum_exclusive: bool = False) -> int | float | None:
+    if value is None or value == "":
+        return None
+    if (isinstance(value, bool) or not isinstance(value, (int, float))
+            or (isinstance(value, float) and not math.isfinite(value))):
+        errors.append(f"{field} debe ser un número finito.")
+        return None
+    valid_minimum = value > minimum if minimum_exclusive else value >= minimum
+    if not valid_minimum or value > maximum:
+        lower = "mayor que" if minimum_exclusive else "mayor o igual que"
+        errors.append(f"{field} debe ser {lower} {minimum} y menor o igual que {maximum}.")
+        return None
+    return value
+
+
 def _enum(value: Any, field: str, errors: list[str], allowed: set[str],
           default: str) -> str:
     if value is None or value == "":
@@ -170,11 +192,40 @@ def normalize_payload(payload: dict) -> dict:
         {"international", "us_citizen_or_permanent_resident", "domestic", "unknown"}, "unknown",
     )
     grades = _object(profile.get("grades"), "profile.grades", errors)
-    _unknown_fields(grades, {"value", "scale"}, "profile.grades", errors)
+    _unknown_fields(grades, {"value", "scale", "system", "courses"}, "profile.grades", errors)
     clean_profile["grades"] = {
         "value": _grade(grades.get("value"), "profile.grades.value", errors),
         "scale": _grade(grades.get("scale"), "profile.grades.scale", errors),
     }
+    clean_grades = clean_profile["grades"]
+    if "system" in grades:
+        clean_grades["system"] = _enum(grades.get("system"), "profile.grades.system", errors, GRADE_SYSTEMS, "original")
+    if "courses" in grades:
+        courses = grades.get("courses")
+        if courses is None:
+            courses = []
+        if not isinstance(courses, list):
+            errors.append("profile.grades.courses debe ser una lista.")
+            courses = []
+        if len(courses) > 50:
+            errors.append("profile.grades.courses admite hasta 50 materias.")
+        clean_courses = []
+        for index, course in enumerate(courses[:50]):
+            field = f"profile.grades.courses[{index}]"
+            if not isinstance(course, dict):
+                errors.append(f"{field} debe ser un objeto.")
+                continue
+            _unknown_fields(course, {"name", "grade", "credits"}, field, errors)
+            name = _text(course.get("name"), field + ".name", errors, 200)
+            grade = _text(course.get("grade"), field + ".grade", errors, 10).upper()
+            credits = _number(course.get("credits"), field + ".credits", errors, 0, 20, minimum_exclusive=True)
+            if not name and not grade and credits is None:
+                continue
+            if grade and grade not in LETTER_POINTS:
+                errors.append(f"{field}.grade debe ser A, B, C, D o F. No se infieren equivalencias para otros sistemas.")
+            clean_courses.append({"name": name, "grade": grade, "credits": credits})
+        clean_grades["courses"] = clean_courses
+    validate_grade_system(clean_grades, errors)
 
     tests = _object(profile.get("tests"), "profile.tests", errors)
     _unknown_fields(tests, {"status", "sat_total", "sat_math", "sat_reading", "act"}, "profile.tests", errors)
@@ -203,21 +254,29 @@ def normalize_payload(payload: dict) -> dict:
     if not isinstance(activities, list):
         errors.append("profile.activities debe ser una lista.")
         activities = []
-    if len(activities) > 20:
-        errors.append("profile.activities admite hasta 20 actividades o responsabilidades.")
+    if len(activities) > 10:
+        errors.append("profile.activities admite hasta 10 actividades o responsabilidades.")
     clean_activities = []
-    for index, activity in enumerate(activities[:20]):
+    for index, activity in enumerate(activities[:10]):
         field = f"profile.activities[{index}]"
         if not isinstance(activity, dict):
             errors.append(f"{field} debe ser un objeto.")
             continue
         activity = _object(activity, field, errors)
-        _unknown_fields(activity, {"name", "role", "duration", "contribution"}, field, errors)
+        _unknown_fields(activity, {"name", "role", "duration", "contribution", "category", "organization", "hours_per_week", "weeks_per_year"}, field, errors)
         clean_activity = {
             name: _text(activity.get(name), f"{field}.{name}", errors, limit)
             for name, limit in {"name": 200, "role": 300, "duration": 200, "contribution": 1_000}.items()
         }
-        if any(clean_activity.values()):
+        if "category" in activity:
+            clean_activity["category"] = _enum(activity.get("category"), field + ".category", errors, ACTIVITY_CATEGORIES, "")
+        if "organization" in activity:
+            clean_activity["organization"] = _text(activity.get("organization"), field + ".organization", errors, 200)
+        if "hours_per_week" in activity:
+            clean_activity["hours_per_week"] = _number(activity.get("hours_per_week"), field + ".hours_per_week", errors, 0, 168)
+        if "weeks_per_year" in activity:
+            clean_activity["weeks_per_year"] = _integer(activity.get("weeks_per_year"), field + ".weeks_per_year", errors, 1, 52)
+        if any(clean_activity.values()) or any(clean_activity.get(key) is not None for key in ("hours_per_week", "weeks_per_year")):
             clean_activities.append(clean_activity)
     clean_profile["activities"] = clean_activities
 
@@ -422,6 +481,7 @@ def _build_prompt(prepared: dict) -> str:
         "checks": prepared["checks"],
         "reference_statistics": prepared["reference_statistics"],
         "references": prepared["references"],
+        "academic_summary": prepared["academic_summary"],
     }
     instructions = """Actuá como lector formativo de essays y perfiles para postulaciones universitarias.
 Respondé en español claro. Evaluá el texto y los datos aportados; no tomes decisiones de admisión.
@@ -449,7 +509,12 @@ procedencias diferentes. Cien essays no representan necesariamente cien personas
 tragedias, identidades, nombres prestigiosos o vocabulario rebuscado. Considerá responsabilidades
 familiares y laborales sin exigir experiencias extraordinarias. No inventes vivencias ni logros.
 7. Separá el análisis del perfil de la nota del escrito. Conservá las notas en su escala;
-no conviertas promedios arbitrariamente a GPA. SAT/ACT ausente es información desconocida,
+no conviertas promedios arbitrariamente a GPA. academic_summary contiene el GPA informado
+o el cálculo orientativo local cuando corresponde: respetá su estado, método y límites;
+no recalcules ni inventes una equivalencia para notas internacionales. La ponderación por
+créditos no supone bonificaciones por materias avanzadas. Considerá el compromiso y la
+contribución de las actividades, sin premiar llenar todos los espacios ni sumar horas
+como un puntaje automático. SAT/ACT ausente es información desconocida,
 no cero. No infieras ciudadanía por país. Las fuentes del corpus son essays, no un conjunto
 completo de perfiles admitidos; no reconstruyas notas, pruebas ni finanzas de esos autores.
 8. No calcules ni inventes probabilidad individual, percentil, competitividad numérica ni
@@ -487,6 +552,8 @@ def prepare_assessment(payload: dict) -> dict:
     university_key, university_display = _university(profile["university"])
     profile_summary = copy.deepcopy(profile)
     profile_summary.update(university_key=university_key, university_display=university_display)
+    academic_summary = summarize_grades(profile["grades"])
+    profile_summary["academic_summary"] = copy.deepcopy(academic_summary)
     checks = []
 
     def check(code: str, status: str, message: str) -> None:
@@ -512,8 +579,11 @@ def prepare_assessment(payload: dict) -> dict:
         check("tests_missing", "info", "No hay resultados SAT/ACT informados. Se conservan como desconocidos y no se penalizan.")
     if profile["tests"]["status"] == "not_submitting":
         check("tests_not_submitting", "info", "El estudiante indica que no presentará resultados; los requisitos institucionales se comprueban por separado.")
-    if profile["grades"]["value"] is not None and profile["grades"]["scale"] is None:
+    if (profile["grades"]["value"] is not None and profile["grades"]["scale"] is None
+            and profile["grades"].get("system", "original") == "original"):
         check("grade_scale_missing", "warning", "Hay notas informadas pero falta su escala; no se convertirán a GPA.")
+    if academic_summary["status"] != "missing":
+        check("academic_grade_context", "info", academic_summary["reason"])
     missing_profile = [field for field in ("university", "country", "education_system", "entry_year") if not profile[field]]
     missing_profile += [field for field in ("entry_type", "applicant_group") if profile[field] == "unknown"]
     profile_summary["missing_fields"] = missing_profile
@@ -556,6 +626,7 @@ def prepare_assessment(payload: dict) -> dict:
     prepared = {
         "input": normalized,
         "profile_summary": profile_summary,
+        "academic_summary": academic_summary,
         "checks": checks,
         "essay_meta": {
             "word_count": word_count,

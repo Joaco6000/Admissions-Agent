@@ -1,7 +1,16 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const state = { step: 0, busy: false, aiAvailable: false, assessment: null, preparedPayload: "", activityId: 0 };
+const state = { step: 0, busy: false, aiAvailable: false, assessment: null, preparedPayload: "", activityId: 0, courseId: 0, importedTestScores: false, importedGradeScale: null };
+const MAX_ACTIVITIES = 10;
+const MAX_COURSES = 50;
+const GRADE_SCALES = { argentina_10: "Sobre 10", percent_100: "0 a 100", gpa_4: "0 a 4", us_letters: "A=4, B=3, C=2, D=1, F=0" };
+const ACTIVITY_CATEGORIES = [
+  ["science_technology", "Ciencia y tecnología"], ["research", "Investigación"],
+  ["arts", "Arte y cultura"], ["sports", "Deportes"], ["volunteering", "Voluntariado"],
+  ["leadership", "Liderazgo y participación"], ["entrepreneurship", "Emprendimiento"],
+  ["work", "Trabajo"], ["family", "Responsabilidades familiares"], ["other", "Otra actividad"],
+];
 const form = $("assessment-form");
 const panels = Array.from(document.querySelectorAll(".form-step"));
 const stepButtons = Array.from(document.querySelectorAll(".step-link"));
@@ -46,9 +55,55 @@ function numberValue(id) {
 
 function textValue(id) { return $(id).value.trim(); }
 
+function populateEntryYears() {
+  const select = $("entry-year");
+  const current = Math.max(2000, Math.min(2100, new Date().getFullYear()));
+  const addGroup = (label, start, end) => {
+    if (start > end) return;
+    const group = node("optgroup");
+    group.label = label;
+    for (let year = start; year <= end; year++) {
+      const option = node("option", year);
+      option.value = String(year);
+      group.append(option);
+    }
+    select.append(group);
+  };
+  addGroup("Desde este año", current, 2100);
+  addGroup("Años anteriores", 2000, current - 1);
+}
+
+function readGrades() {
+  const system = $("grade-system").value;
+  const courses = system === "us_letters" ? Array.from(document.querySelectorAll(".course-card")).map((card) => {
+    const value = (field) => card.querySelector('[data-course-field="' + field + '"]').value.trim();
+    return { name: value("name"), grade: value("grade"), credits: value("credits") === "" ? null : Number(value("credits")) };
+  }).filter((course) => course.name !== "" || course.grade !== "" || course.credits !== null) : [];
+  return {
+    value: system === "us_letters" ? "" : textValue("grade-value"),
+    scale: system === "original" ? textValue("grade-scale") : state.importedGradeScale !== null ? state.importedGradeScale : GRADE_SCALES[system],
+    system,
+    courses,
+  };
+}
+
+function readActivities() {
+  return Array.from(document.querySelectorAll(".activity-card")).map((card) => {
+    const activity = {};
+    ["name", "role", "duration", "contribution", "category", "organization"].forEach((key) => {
+      activity[key] = card.querySelector('[data-activity-field="' + key + '"]').value.trim();
+    });
+    ["hours_per_week", "weeks_per_year"].forEach((key) => {
+      const value = card.querySelector('[data-activity-field="' + key + '"]').value.trim();
+      activity[key] = value === "" ? null : Number(value);
+    });
+    return activity;
+  }).filter((activity) => Object.values(activity).some((value) => value !== "" && value !== null));
+}
+
 function readPayload() {
   const testStatus = $("test-status").value;
-  const scores = testStatus === "provided";
+  const scores = testStatus === "provided" || state.importedTestScores;
   return {
     profile: {
       university: $("university").value === "other" ? textValue("other-university") : $("university").value,
@@ -58,14 +113,10 @@ function readPayload() {
       country: textValue("country"),
       education_system: textValue("education-system"),
       intended_major: textValue("intended-major"),
-      grades: { value: textValue("grade-value"), scale: textValue("grade-scale") },
+      grades: readGrades(),
       course_rigor: textValue("course-rigor"),
       tests: { status: testStatus, sat_total: scores ? numberValue("sat-total") : null, sat_math: scores ? numberValue("sat-math") : null, sat_reading: scores ? numberValue("sat-reading") : null, act: scores ? numberValue("act") : null },
-      activities: Array.from(document.querySelectorAll(".activity-card")).map((card) => {
-        const activity = {};
-        ["name", "role", "duration", "contribution"].forEach((key) => { activity[key] = card.querySelector('[data-activity-field="' + key + '"]').value.trim(); });
-        return activity;
-      }).filter((activity) => Object.values(activity).some(Boolean)),
+      activities: readActivities(),
       financial_aid: $("financial-aid").value,
       context: textValue("context"),
     },
@@ -94,11 +145,19 @@ function updateReview() {
   const list = $("review-summary");
   list.replaceChildren();
   addPair(list, "Universidad", profile.university || "Todavía no elegida");
-  addPair(list, "Ingreso", [profile.entry_year, profile.entry_type === "transfer" ? "Transfer" : "First-year"].filter(Boolean).join(" · "));
+  addPair(list, "Ingreso", [profile.entry_year, { first_year: "Primer ingreso", transfer: "Transferencia", unknown: "Tipo por definir" }[profile.entry_type]].filter(Boolean).join(" · "));
   addPair(list, "Área de interés", profile.intended_major || "Por definir");
   addPair(list, "Estudios", [profile.country, profile.education_system].filter(Boolean).join(" · ") || "Sin datos por ahora");
-  addPair(list, "Exámenes", profile.tests.status === "provided" ? [profile.tests.sat_total ? "SAT " + profile.tests.sat_total : "", profile.tests.act ? "ACT " + profile.tests.act : ""].filter(Boolean).join(" · ") || "Solo secciones / puntajes pendientes" : "Sin puntajes en el informe");
-  addPair(list, "Actividades", String(profile.activities.length) + " compartidas");
+  const grades = profile.grades;
+  addPair(list, "Notas", grades.system === "us_letters" ? grades.courses.length + " materias con notas A–F" : [grades.value, grades.scale].filter(Boolean).join(" · ") || "Sin completar");
+  const currentAcademicSummary = state.assessment && JSON.stringify(payload) === state.preparedPayload ? state.assessment.academic_summary : null;
+  if (currentAcademicSummary && typeof currentAcademicSummary.value === "number") {
+    addPair(list, currentAcademicSummary.status === "reported" ? "GPA informado" : "GPA orientativo", currentAcademicSummary.value.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " / 4,00");
+  } else if (grades.system === "us_letters") addPair(list, "GPA orientativo", "Se calcula al preparar el análisis");
+  else if (grades.system === "gpa_4") addPair(list, "GPA informado", grades.value || "Sin completar");
+  else if (grades.value) addPair(list, "GPA", "Se conserva la escala original; falta una equivalencia válida");
+  addPair(list, "Exámenes", profile.tests.status === "provided" || state.importedTestScores ? [profile.tests.sat_total ? "SAT " + profile.tests.sat_total : "", profile.tests.act ? "ACT " + profile.tests.act : ""].filter(Boolean).join(" · ") || "Solo secciones / puntajes pendientes" : "Sin puntajes en el informe");
+  addPair(list, "Extracurriculares", String(profile.activities.length) + " actividades compartidas");
   addPair(list, "Essay", payload.essay.text.trim() ? wordCount(payload.essay.text) + " palabras" + (payload.essay.prompt ? " · con consigna" : " · falta la consigna") : "Podés agregarlo más adelante");
 }
 
@@ -119,39 +178,110 @@ function setStep(step, focus = true) {
   if (focus) $("heading-" + state.step).focus({ preventScroll: true });
 }
 
+function collectionField(prefix, id, key, label, options = {}) {
+  const field = node("div", null, "field");
+  const fieldLabel = node("label", label);
+  const input = node(options.choices ? "select" : options.multiline ? "textarea" : "input");
+  input.id = prefix + "-" + id + "-" + key;
+  input.dataset[prefix + "Field"] = key;
+  fieldLabel.htmlFor = input.id;
+  if (options.choices) {
+    options.choices.forEach(([value, text]) => {
+      const option = node("option", text);
+      option.value = value;
+      input.append(option);
+    });
+  } else {
+    input.placeholder = options.placeholder || "";
+    if (options.type) input.type = options.type;
+    if (options.maxLength) input.maxLength = options.maxLength;
+    if (options.multiline) input.rows = 3;
+    for (const attribute of ["min", "max", "step"]) if (options[attribute] !== undefined) input[attribute] = String(options[attribute]);
+  }
+  field.append(fieldLabel, input);
+  if (options.help) field.append(node("small", options.help));
+  return field;
+}
+
+function refreshActivityControls() {
+  const cards = Array.from(document.querySelectorAll(".activity-card"));
+  cards.forEach((card, index) => { card.querySelector("h3").textContent = "Actividad " + (index + 1); });
+  $("add-activity").disabled = cards.length >= MAX_ACTIVITIES;
+  $("activity-count").textContent = cards.length + " de " + MAX_ACTIVITIES + " espacios";
+}
+
 function addActivity() {
-  if (document.querySelectorAll(".activity-card").length >= 3) return;
+  if (document.querySelectorAll(".activity-card").length >= MAX_ACTIVITIES) return;
   const id = ++state.activityId;
   const card = node("div", null, "activity-card");
   const heading = node("div", null, "activity-heading");
-  heading.append(node("h3", "Actividad o responsabilidad"));
+  heading.append(node("h3", "Actividad"));
   const remove = node("button", "Quitar", "remove-activity");
   remove.type = "button";
-  remove.addEventListener("click", () => { card.remove(); $("add-activity").disabled = false; markChanged(); });
+  remove.addEventListener("click", () => { card.remove(); refreshActivityControls(); markChanged(); });
   heading.append(remove);
   card.append(heading);
-  const fields = [
-    ["name", "Actividad", "Por ejemplo, trabajo, club de ciencias o cuidado familiar", 200],
-    ["role", "Tu rol", "Qué hacés personalmente", 240],
-    ["duration", "Dedicación y tiempo", "Por ejemplo, 4 horas por semana durante 2 años", 200],
-    ["contribution", "Contribución o aprendizaje", "Un ejemplo concreto de tu trabajo, impacto o aprendizaje", 1000],
-  ];
-  fields.forEach(([key, label, placeholder, limit]) => {
-    const field = node("div", null, "field");
-    const inputId = "activity-" + id + "-" + key;
-    const fieldLabel = node("label", label);
-    fieldLabel.htmlFor = inputId;
-    const input = node(key === "contribution" ? "textarea" : "input");
-    input.id = inputId;
-    input.dataset.activityField = key;
-    input.placeholder = placeholder;
-    input.maxLength = limit;
-    if (key === "contribution") input.rows = 3;
-    field.append(fieldLabel, input);
-    card.append(field);
-  });
+  const field = (key, label, options) => collectionField("activity", id, key, label, options);
+  card.append(field("category", "Tipo de actividad", { choices: [["", "Elegí una categoría · opcional"], ...ACTIVITY_CATEGORIES] }));
+  card.append(field("name", "Actividad extracurricular", { placeholder: "Por ejemplo, club de robótica, fútbol o emprendimiento", maxLength: 200 }));
+  const roleGrid = node("div", null, "field-grid");
+  roleGrid.append(field("role", "Tu rol", { placeholder: "Qué hacés personalmente", maxLength: 240 }), field("organization", "Organización o proyecto · opcional", { placeholder: "Colegio, club o proyecto propio", maxLength: 200 }));
+  card.append(roleGrid);
+  card.append(field("duration", "Período o duración · opcional", { placeholder: "Por ejemplo, desde 2024; durante dos años", maxLength: 200 }));
+  const timeGrid = node("div", null, "field-grid");
+  timeGrid.append(field("hours_per_week", "Horas por semana · opcional", { type: "number", min: 0, max: 168, step: "any", placeholder: "Por ejemplo, 4" }), field("weeks_per_year", "Semanas por año · opcional", { type: "number", min: 1, max: 52, step: 1, placeholder: "Por ejemplo, 36" }));
+  card.append(timeGrid);
+  card.append(field("contribution", "Qué hiciste, lograste o aprendiste", { multiline: true, placeholder: "Contá una contribución concreta. También cuentan el trabajo y el cuidado familiar.", maxLength: 1000 }));
   $("activities").append(card);
-  $("add-activity").disabled = document.querySelectorAll(".activity-card").length >= 3;
+  refreshActivityControls();
+  return card;
+}
+
+function refreshCourseControls() {
+  const cards = Array.from(document.querySelectorAll(".course-card"));
+  cards.forEach((card, index) => { card.querySelector("h3").textContent = "Materia " + (index + 1); });
+  $("add-course").disabled = cards.length >= MAX_COURSES;
+  $("course-count").textContent = cards.length + " de " + MAX_COURSES + " espacios";
+}
+
+function addCourse() {
+  if (document.querySelectorAll(".course-card").length >= MAX_COURSES) return;
+  const id = ++state.courseId;
+  const card = node("div", null, "course-card");
+  const heading = node("div", null, "activity-heading");
+  heading.append(node("h3", "Materia"));
+  const remove = node("button", "Quitar", "remove-activity");
+  remove.type = "button";
+  remove.addEventListener("click", () => { card.remove(); refreshCourseControls(); markChanged(); });
+  heading.append(remove);
+  card.append(heading);
+  const field = (key, label, options) => collectionField("course", id, key, label, options);
+  card.append(field("name", "Nombre de la materia · opcional", { placeholder: "Por ejemplo, Mathematics", maxLength: 200 }));
+  const gradeGrid = node("div", null, "field-grid");
+  gradeGrid.append(field("grade", "Nota original", { choices: [["", "Elegí la nota"], ...["A", "B", "C", "D", "F"].map((grade) => [grade, grade])] }), field("credits", "Créditos · opcional", { type: "number", min: 0, max: 20, step: "any", placeholder: "1 si lo dejás vacío", help: "Si los indicás, deben ser mayores que 0." }));
+  card.append(gradeGrid);
+  $("courses").append(card);
+  refreshCourseControls();
+  return card;
+}
+
+function updateGradeFields() {
+  const system = $("grade-system").value;
+  const byCourse = system === "us_letters";
+  $("grade-average-fields").hidden = byCourse;
+  $("grade-average-fields").classList.toggle("single-field", system !== "original");
+  $("grade-scale-field").hidden = system !== "original";
+  $("grade-courses").hidden = !byCourse;
+  $("grade-value-label").textContent = system === "gpa_4" ? "GPA informado por tu colegio · opcional" : "Promedio o calificación · opcional";
+  $("grade-value").placeholder = system === "gpa_4" ? "Por ejemplo, 3,75" : system === "percent_100" ? "Por ejemplo, 92" : "Por ejemplo, 9,2";
+  const guidance = {
+    original: "Conservaremos tus notas en la escala que indiques. Para convertirlas a GPA hace falta conocer las equivalencias de tu colegio.",
+    argentina_10: "Tu promedio se conserva sobre 10. No se transforma automáticamente a GPA: multiplicarlo por 0,4 no establece una equivalencia académica.",
+    percent_100: "Tu promedio se conserva sobre 100. Esta escala puede usar criterios distintos según el colegio; no se aplica una conversión universal a GPA.",
+    gpa_4: "Ingresá el GPA sobre 4,0 que ya figura en tu colegio. Se identifica como informado y no se vuelve a convertir.",
+    us_letters: "Calcularemos un GPA orientativo con las notas y créditos de cada materia al preparar el análisis. Conservaremos también las notas A–F que ingreses.",
+  };
+  $("grade-guidance").textContent = guidance[system];
 }
 
 function markChanged() {
@@ -162,7 +292,8 @@ function markChanged() {
 
 function validateFields() {
   for (const input of form.querySelectorAll("input[type=number]")) {
-    if (input.closest("#test-fields") && $("test-status").value !== "provided") continue;
+    if (input.closest("#test-fields") && $("test-status").value !== "provided" && !state.importedTestScores) continue;
+    if (input.closest("#grade-courses") && $("grade-system").value !== "us_letters") continue;
     if (!input.checkValidity()) {
       const panel = input.closest("[data-panel]");
       if (panel) setStep(Number(panel.dataset.panel), false);
@@ -180,6 +311,9 @@ function setBusy(busy) {
   $("finish-prepare").disabled = busy;
   $("evaluate-button").disabled = busy || !state.aiAvailable;
   $("validate-review-button").disabled = busy;
+  $("save-draft").disabled = busy;
+  $("load-draft").disabled = busy;
+  $("draft-file").disabled = busy;
   form.setAttribute("aria-busy", String(busy));
 }
 
@@ -245,15 +379,59 @@ function renderProfile(assessment) {
   } else {
     const list = node("dl", null, "profile-pairs");
     addPair(list, "Universidad", profile.university_display || profile.university || "Por elegir");
+    addPair(list, "Año de ingreso", profile.entry_year ? String(profile.entry_year) : "Por definir");
     addPair(list, "Área de interés", profile.intended_major || "Por definir");
     addPair(list, "Contexto educativo", [profile.country, profile.education_system].filter(Boolean).join(" · ") || "Sin completar");
     box.append(list);
   }
+  renderAcademicSummary(assessment, box);
+  renderActivitySummary(profile.activities, box);
   const checks = Array.isArray(assessment.checks) ? assessment.checks : [];
   if (checks.length) {
     box.append(node("h4", "Chequeos y contexto"));
     checks.forEach((check) => box.append(node("div", check.message || check.code, "check" + (check.status === "warning" ? " warning" : ""))));
   }
+}
+
+function renderAcademicSummary(assessment, container) {
+  const summary = assessment.academic_summary || (assessment.profile_summary || {}).academic_summary;
+  const grades = (assessment.profile_summary || {}).grades || {};
+  const block = node("div", null, "academic-summary");
+  block.append(node("h4", "Notas y GPA"));
+  if (grades.value !== null && grades.value !== undefined && grades.value !== "") block.append(node("p", "Nota original: " + [asText(grades.value), asText(grades.scale)].filter(Boolean).join(" · ")));
+  if (summary && typeof summary.value === "number" && Number.isFinite(summary.value)) {
+    const label = summary.status === "reported" ? "GPA informado por tu colegio" : "GPA orientativo por materias";
+    block.append(node("p", label, "metric-label"));
+    block.append(node("p", summary.value.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " / 4,00", "gpa-value"));
+    if (summary.course_count) block.append(node("p", summary.course_count + " materias incluidas"));
+  }
+  if (summary && summary.reason) block.append(node("p", summary.reason));
+  else block.append(node("p", "Todavía no hay datos suficientes para informar un GPA."));
+  if (summary && summary.source_url) {
+    const source = link("Ver la referencia del método ↗", summary.source_url);
+    if (source) block.append(source);
+  }
+  container.append(block);
+}
+
+function renderActivitySummary(activities, container) {
+  if (!Array.isArray(activities) || activities.length === 0) return;
+  const details = node("details", null, "activity-summary");
+  details.append(node("summary", activities.length + " actividades extracurriculares compartidas"));
+  const list = node("ol");
+  activities.forEach((activity, index) => {
+    const item = node("li");
+    item.append(node("strong", activity.name || "Actividad " + (index + 1)));
+    const category = ACTIVITY_CATEGORIES.find(([key]) => key === activity.category);
+    const context = [category ? category[1] : "", activity.role, activity.organization, activity.duration].filter(Boolean).join(" · ");
+    if (context) item.append(node("p", context));
+    const dedication = [activity.hours_per_week !== null && activity.hours_per_week !== undefined ? activity.hours_per_week + " h por semana" : "", activity.weeks_per_year ? activity.weeks_per_year + " semanas por año" : ""].filter(Boolean).join(" · ");
+    if (dedication) item.append(node("p", dedication));
+    if (activity.contribution) item.append(node("p", activity.contribution));
+    list.append(item);
+  });
+  details.append(list);
+  container.append(details);
 }
 
 function renderStatistics(assessment) {
@@ -272,7 +450,8 @@ function renderStatistics(assessment) {
       block.append(node("p", percentage + " %", "stat-value"));
       block.append(node("p", admitted.toLocaleString("es-AR") + " admitidos de " + applicants.toLocaleString("es-AR") + " postulantes."));
     }
-    const label = [statistic.cycle || statistic.cohort, statistic.as_of ? "Publicado al " + statistic.as_of : ""].filter(Boolean).join(" · ");
+    const cycle = asText(statistic.cycle || statistic.cohort).replace(/^Class\s+of\s+(\d{4})$/i, "Clase de $1");
+    const label = [cycle, statistic.as_of ? "Publicado al " + statistic.as_of : ""].filter(Boolean).join(" · ");
     if (label) block.append(node("p", label));
     if (statistic.note) block.append(node("p", statistic.note));
     const source = link("Consultar fuente oficial ↗", statistic.source_url);
@@ -325,6 +504,7 @@ function renderAssessment(assessment, payloadString) {
   $("copy-prompt").disabled = !assessment.evaluation_prompt;
   $("results").hidden = false;
   $("stale-notice").hidden = JSON.stringify(readPayload()) === payloadString;
+  if (state.step === 7) updateReview();
   $("results").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   $("results-title").focus({ preventScroll: true });
 }
@@ -404,12 +584,152 @@ async function validateChatReview() {
   } finally { setBusy(false); }
 }
 
+function extractDraftPayload(value) {
+  const isObject = (item) => item !== null && typeof item === "object" && !Array.isArray(item);
+  if (!isObject(value)) throw new Error("El archivo debe contener un objeto JSON de borrador o informe.");
+  let payload;
+  if (Object.prototype.hasOwnProperty.call(value, "format")) {
+    if (value.format !== "admissions-agent-draft" || value.version !== 1) throw new Error("Este formato o versión de borrador no es compatible.");
+    payload = value.payload;
+  } else if (Object.prototype.hasOwnProperty.call(value, "input")) payload = value.input;
+  else payload = value;
+  if (!isObject(payload) || (!Object.prototype.hasOwnProperty.call(payload, "profile") && !Object.prototype.hasOwnProperty.call(payload, "essay"))) throw new Error("El archivo no contiene un perfil o essay para recuperar.");
+  return payload;
+}
+
+function downloadJson(value, filename) {
+  const blob = new Blob([JSON.stringify(value, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const download = node("a");
+  download.href = url;
+  download.download = filename;
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function prepareDraftPayload(payload) {
+  const body = JSON.stringify(payload);
+  if (new TextEncoder().encode(body).length > 200000) throw new Error("El contenido del borrador supera el límite de 200 KB.");
+  const response = await fetch("/api/prepare", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body });
+  const prepared = await response.json();
+  if (!response.ok) {
+    const error = prepared.error || {};
+    throw new Error([error.message || "El borrador no se pudo validar.", ...(Array.isArray(error.details) ? error.details : [])].join("\n"));
+  }
+  if (!prepared.input || !prepared.input.profile || !prepared.input.essay) throw new Error("El servidor no devolvió un formulario válido.");
+  return prepared;
+}
+
+async function saveDraft() {
+  if (state.busy || !validateFields()) return;
+  const payload = readPayload();
+  setBusy(true);
+  showNotice("Comprobando el borrador antes de guardarlo…", "busy");
+  try {
+    const prepared = await prepareDraftPayload(payload);
+    const draft = { format: "admissions-agent-draft", version: 1, payload: prepared.input };
+    if (new TextEncoder().encode(JSON.stringify(draft, null, 2)).length > 200000) throw new Error("El borrador supera 200 KB. Acortá el texto o el contexto para poder guardarlo y volver a cargarlo.");
+    downloadJson(draft, "admissions-borrador-" + new Date().toISOString().slice(0, 10) + ".json");
+    showNotice("Borrador descargado. El archivo contiene tu perfil y tu essay; guardalo donde quieras conservarlos.");
+  } catch (error) {
+    showNotice(error.message || "No se pudo validar el borrador para guardarlo. Verificá que el servidor local siga abierto.", "error");
+  } finally { setBusy(false); }
+}
+
+function applyPayload(payload) {
+  const profile = payload.profile;
+  const essay = payload.essay;
+  const set = (id, value) => { $(id).value = value === null || value === undefined ? "" : String(value); };
+  const setSelect = (id, value, label) => {
+    const select = $(id);
+    const text = value === null || value === undefined ? "" : String(value);
+    if (!Array.from(select.options).some((option) => option.value === text)) {
+      const option = node("option", label || text);
+      option.value = text;
+      select.append(option);
+    }
+    select.value = text;
+  };
+  const university = profile.university;
+  const universityExists = Array.from($("university").options).some((option) => option.value === university && option.value !== "other");
+  set("university", universityExists ? university : "other");
+  set("other-university", universityExists ? "" : university);
+  $("other-university-field").hidden = universityExists;
+  set("entry-year", profile.entry_year);
+  setSelect("entry-type", profile.entry_type);
+  set("applicant-group", profile.applicant_group === "domestic" ? "us_citizen_or_permanent_resident" : profile.applicant_group);
+  for (const [field, id] of [["country", "country"], ["education_system", "education-system"], ["intended_major", "intended-major"], ["course_rigor", "course-rigor"], ["context", "context"]]) set(id, profile[field]);
+  setSelect("financial-aid", profile.financial_aid || "unknown", "Información guardada: " + profile.financial_aid);
+  const grades = profile.grades;
+  set("grade-system", grades.system || "original");
+  set("grade-value", grades.value);
+  set("grade-scale", grades.scale);
+  state.importedGradeScale = grades.scale === undefined ? null : grades.scale;
+  $("courses").replaceChildren();
+  (grades.courses || []).forEach((course) => {
+    const card = addCourse();
+    ["name", "grade", "credits"].forEach((key) => { card.querySelector('[data-course-field="' + key + '"]').value = course[key] === null || course[key] === undefined ? "" : String(course[key]); });
+  });
+  if (!$("courses").children.length) addCourse();
+  updateGradeFields();
+  const tests = profile.tests;
+  setSelect("test-status", tests.status);
+  for (const [field, id] of [["sat_total", "sat-total"], ["sat_math", "sat-math"], ["sat_reading", "sat-reading"], ["act", "act"]]) set(id, tests[field]);
+  state.importedTestScores = tests.status !== "provided" && [tests.sat_total, tests.sat_math, tests.sat_reading, tests.act].some((value) => value !== null && value !== undefined);
+  $("test-fields").hidden = tests.status !== "provided" && !state.importedTestScores;
+  $("activities").replaceChildren();
+  profile.activities.forEach((activity) => {
+    const card = addActivity();
+    ["name", "role", "duration", "contribution", "category", "organization", "hours_per_week", "weeks_per_year"].forEach((key) => {
+      card.querySelector('[data-activity-field="' + key + '"]').value = activity[key] === null || activity[key] === undefined ? "" : String(activity[key]);
+    });
+  });
+  if (!$("activities").children.length) addActivity();
+  setSelect("essay-kind", essay.kind);
+  set("essay-prompt", essay.prompt);
+  set("essay-text", essay.text);
+  set("max-words", essay.max_words);
+  $("chat-review-input").value = "";
+  updateWordCount();
+  if (state.step === 7) updateReview();
+}
+
+async function loadDraftFile(file) {
+  if (state.busy || !file) return;
+  if (file.size > 200000) { showNotice("El archivo supera el límite de 200 KB.", "error"); return; }
+  setBusy(true);
+  showNotice("Comprobando el borrador en el servidor local…", "busy");
+  try {
+    let parsed;
+    try { parsed = JSON.parse(await file.text()); }
+    catch (_) { throw new Error("No se pudo leer un JSON válido. El formulario actual se conserva."); }
+    const payload = extractDraftPayload(parsed);
+    const prepared = await prepareDraftPayload(payload);
+    applyPayload(prepared.input);
+    renderAssessment(prepared, JSON.stringify(readPayload()));
+    showNotice("Borrador recuperado. El informe se preparó de nuevo con tus datos; ya podés seguir editando.");
+  } catch (error) {
+    showNotice((error.message || "No se pudo recuperar el borrador.") + "\nSi la validación falló, el formulario actual no se modificó.", "error");
+  } finally { setBusy(false); }
+}
+
 $("university").addEventListener("change", () => { $("other-university-field").hidden = $("university").value !== "other"; });
-$("test-status").addEventListener("change", () => { $("test-fields").hidden = $("test-status").value !== "provided"; });
+$("test-status").addEventListener("change", () => { state.importedTestScores = false; $("test-fields").hidden = $("test-status").value !== "provided"; });
+$("grade-system").addEventListener("change", () => { state.importedGradeScale = null; updateGradeFields(); });
+$("save-draft").addEventListener("click", saveDraft);
+$("load-draft").addEventListener("click", () => { if (!state.busy) $("draft-file").click(); });
+$("draft-file").addEventListener("change", async () => {
+  const file = $("draft-file").files[0];
+  $("draft-file").value = "";
+  await loadDraftFile(file);
+});
 stepButtons.forEach((button) => button.addEventListener("click", () => setStep(Number(button.dataset.step))));
 $("previous-step").addEventListener("click", () => setStep(state.step - 1));
 $("next-step").addEventListener("click", () => setStep(state.step + 1));
 $("add-activity").addEventListener("click", () => { addActivity(); markChanged(); });
+$("add-course").addEventListener("click", () => { addCourse(); markChanged(); });
 form.addEventListener("input", markChanged);
 form.addEventListener("change", markChanged);
 form.addEventListener("submit", (event) => { event.preventDefault(); submitAssessment(false); });
@@ -443,7 +763,10 @@ $("download-report").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   showNotice("Descarga iniciada. El informe incluye el perfil y el texto que compartiste.");
 });
+populateEntryYears();
 addActivity();
+addCourse();
+updateGradeFields();
 setStep(0, false);
 updateWordCount();
 loadConfig();

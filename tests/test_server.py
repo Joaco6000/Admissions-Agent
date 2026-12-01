@@ -262,6 +262,39 @@ class ServerTests(unittest.TestCase):
                 self.assertEqual(status, 400)
         self.assertEqual(self.evaluated_payloads, [])
 
+    def test_academics_and_extracurriculars_survive_preparation_and_chat_validation(self) -> None:
+        from admissions_agent.llm import validate_assessment
+
+        self.server.prepare_fn = prepare_assessment
+        self.server.validate_fn = validate_assessment
+        payload, review = self.chat_payload()
+        payload["profile"]["entry_year"] = 2028
+        payload["profile"]["grades"] = {
+            "system": "us_letters", "value": None, "scale": "A/B/C/D/F",
+            "courses": [
+                {"name": "Physics", "grade": "A", "credits": 3},
+                {"name": "English", "grade": "B", "credits": 1},
+            ],
+        }
+        activity = {
+            "name": "Club de robótica", "category": "science_technology",
+            "organization": "Escuela de ejemplo", "role": "Participante",
+            "duration": "Un año", "contribution": "Documentación de un sensor",
+            "hours_per_week": 4.5, "weeks_per_year": 30,
+        }
+        payload["profile"]["activities"] = [activity]
+        status, _, body = self.post(payload, "/api/prepare")
+        self.assertEqual(status, 200, body)
+        prepared = json.loads(body)
+        self.assertEqual(prepared["academic_summary"]["value"], 3.75)
+        self.assertEqual(prepared["input"]["profile"]["activities"], [activity])
+        status, _, body = self.post({"payload": prepared["input"], "review": review}, "/api/validate-review")
+        self.assertEqual(status, 200, body)
+        validated = json.loads(body)
+        self.assertEqual(validated["academic_summary"], prepared["academic_summary"])
+        self.assertEqual(validated["input"]["profile"]["entry_year"], 2028)
+        self.assertEqual(validated["personal_probability"]["status"], "not_estimated")
+
     def test_chat_review_checks_quotes_against_current_essay(self) -> None:
         from admissions_agent.llm import validate_assessment
 

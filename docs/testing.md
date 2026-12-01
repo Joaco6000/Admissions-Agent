@@ -6,7 +6,7 @@ Esta versión es un prototipo local. Que el programa pase sus pruebas no demuest
 
 ## Verificación automática
 
-Resultado local de esta versión: **51 pruebas de Python aprobadas** en Python 3.12.16 y comprobación de sintaxis de JavaScript aprobada. Las pruebas del servidor incluyen el recorrido de pegar una revisión del chat. La ejecución de GitHub Actions se consulta por separado; este resultado local no la sustituye.
+Resultado local de esta actualización: **65 pruebas de Python aprobadas** en Python 3.12.16 y comprobación de sintaxis de JavaScript aprobada. Las pruebas del servidor incluyen el recorrido de pegar una revisión del chat y la conservación de GPA y actividades entre preparación y revisión. La ejecución de GitHub Actions se consulta por separado; este resultado local no la sustituye.
 
 Ejecutar desde la carpeta del proyecto:
 
@@ -20,6 +20,9 @@ Python 3.11 o posterior es suficiente para la aplicación y las pruebas de Pytho
 Las pruebas comprueban estos comportamientos:
 
 - Los formularios incompletos funcionan; SAT/ACT ausente no se convierte en cero y el país de estudios no determina ciudadanía.
+- El GPA por materias respeta créditos y la tabla explícita. Las notas internacionales permanecen en su escala y se rechazan sistemas numéricos contradictorios.
+- Una materia pendiente se conserva en el borrador y deja el GPA sin calcular; no se omite silenciosamente para mejorar el promedio.
+- Las actividades conservan categoría, organización, rol, duración, dedicación y contribución, con un máximo de diez.
 - Las referencias se eligen por la función del escrito, con diversidad de autores.
 - Los porcentajes históricos conservan la población, el ciclo y el estado de la fuente. Nunca reemplazan la probabilidad individual, que sigue sin estimar.
 - Las puntuaciones se calculan en el programa a partir de los seis criterios; no se acepta un total escrito por el modelo.
@@ -38,6 +41,11 @@ Estas comprobaciones siguen pendientes hasta realizarlas en su navegador y con u
 | Recorrido | Qué debe ocurrir |
 |---|---|
 | Abrir el formulario en computadora y celular | Los ocho pasos se leen y se pueden completar, también con el teclado. |
+| Elegir el año de ingreso | Aparece una lista de años; la selección no se interpreta como año de graduación. |
+| Ingresar un promedio sobre 10 | Se mantiene la escala original sin convertirlo arbitrariamente a GPA. |
+| Cargar materias con letras | A y B con igual peso producen 3,50; con una materia pendiente no hay GPA parcial. |
+| Agregar y quitar extracurriculares | Se pueden completar hasta diez actividades; una tarjeta vacía no inventa una actividad. |
+| Guardar y cargar un borrador | Se recuperan notas, materias, actividades y essay. Un archivo inválido conserva el formulario actual. |
 | Completar MIT sin SAT ni essay | Se prepara un informe parcial; el SAT queda desconocido y se indica el requisito institucional por separado. |
 | Seleccionar otra universidad | Se permite la revisión. Si no hay cifras verificadas cargadas, se informa esa ausencia. |
 | Agregar essay, consigna y límite | Se muestra el contador y una rúbrica apropiada. Si se supera el límite, aparece un aviso separado de la calidad del texto. |
