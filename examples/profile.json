@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "university": "MIT",
+    "entry_year": 2027,
+    "entry_type": "first_year",
+    "applicant_group": "international",
+    "country": "Argentina",
+    "education_system": "Secundaria argentina; ejemplo sintético para probar el formulario.",
+    "intended_major": "Ingeniería; interés ficticio de demostración.",
+    "grades": {
+      "value": 8.5,
+      "scale": 10
+    },
+    "course_rigor": "Dato sintético: matemática y física entre las materias disponibles en la escuela.",
+    "tests": {
+      "status": "unknown",
+      "sat_total": null,
+      "sat_math": null,
+      "sat_reading": null,
+      "act": null
+    },
+    "activities": [
+      {
+        "name": "Club escolar ficticio de reparación",
+        "role": "Participante de ejemplo",
+        "duration": "Un año ficticio",
+        "contribution": "Ejemplo inventado: colaboró con compañeros para documentar reparaciones sencillas."
+      }
+    ],
+    "financial_aid": "Pendiente; no se aporta información financiera real.",
+    "context": "PLANTILLA TOTALMENTE SINTÉTICA. No describe a una persona real, una admisión real ni un perfil de referencia. Reemplazá estos datos solo con información que quieras compartir."
+  },
+  "essay": {
+    "text": "",
+    "prompt": "",
+    "kind": "other",
+    "max_words": null
+  }
+}

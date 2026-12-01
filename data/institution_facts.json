@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-12-01",
+  "institutions": [
+    {
+      "key": "mit",
+      "name": "Massachusetts Institute of Technology",
+      "aliases": [
+        "MIT",
+        "Massachusetts Institute of Technology"
+      ],
+      "rules": {
+        "first_year_test_policy": "sat_or_act_required",
+        "transfer_test_policy": "sat_or_act_required",
+        "tests_source": "https://mitadmissions.org/apply/firstyear/tests-scores/",
+        "major_affects_admission": false,
+        "major_source": "https://mitadmissions.org/help/faq/majors/",
+        "international_definition": "Not a U.S. citizen or permanent resident; country of schooling alone is insufficient.",
+        "international_source": "https://mitadmissions.org/apply/firstyear/international/"
+      },
+      "statistics": [
+        {
+          "id": "mit_2030_all_initial",
+          "entry_type": "first_year",
+          "applicant_group": "all",
+          "cycle": "Class of 2030",
+          "reference_year": 2026,
+          "as_of": "2026-03-14",
+          "applicants": 28349,
+          "admitted": 1299,
+          "status": "initial_offers_before_waitlist_resolution",
+          "source_url": "https://mitadmissions.org/blogs/entry/mit-regular-action-decisions-now-available-online-2026/",
+          "note": "Ofertas al día del anuncio; no presentar como resultado final de la lista de espera."
+        },
+        {
+          "id": "mit_2029_all",
+          "entry_type": "first_year",
+          "applicant_group": "all",
+          "cycle": "Class of 2029",
+          "reference_year": 2025,
+          "applicants": 29281,
+          "admitted": 1334,
+          "status": "published_official_statistics",
+          "source_url": "https://mitadmissions.org/apply/process/stats/",
+          "note": "Tasa del conjunto de postulantes de esta cohorte."
+        },
+        {
+          "id": "mit_2029_international",
+          "entry_type": "first_year",
+          "applicant_group": "international",
+          "cycle": "Class of 2029",
+          "reference_year": 2025,
+          "applicants": 6926,
+          "admitted": 136,
+          "status": "published_official_statistics",
+          "source_url": "https://mitadmissions.org/apply/process/stats/",
+          "note": "Referencia histórica internacional; no es una probabilidad individual."
+        },
+        {
+          "id": "mit_2029_domestic",
+          "entry_type": "first_year",
+          "applicant_group": "domestic",
+          "cycle": "Class of 2029",
+          "reference_year": 2025,
+          "applicants": 22355,
+          "admitted": 1198,
+          "status": "published_official_statistics",
+          "source_url": "https://mitadmissions.org/apply/process/stats/",
+          "note": "Ciudadanos estadounidenses y residentes permanentes, según la definición de MIT."
+        }
+      ]
+    }
+  ],
+  "probability_model": {
+    "trained": false,
+    "calibrated": false,
+    "personalized_estimates_available": false
+  }
+}

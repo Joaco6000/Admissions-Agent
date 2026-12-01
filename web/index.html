@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Revisá tu essay y tu perfil universitario con referencias documentadas y contexto.">
+  <title>Admissions Agent · Tu próxima versión</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Ir al formulario</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Admissions Agent, inicio"><span class="brand-mark" aria-hidden="true">a.</span><span>admissions<span class="brand-light"> agent</span></span></a>
+    <span class="local-badge"><span class="status-dot" aria-hidden="true"></span>Espacio local</span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">ESSAY · PERFIL · EVIDENCIA</p><h1 id="page-title">Tu historia.<br>Tu próxima versión.</h1><p class="hero-description">Una revisión con contexto, ejemplos documentados y pasos concretos para mejorar tu aplicación.</p></div>
+      <div class="hero-note"><span class="note-index">01 / 08</span><p>Empezá con lo que tengas.</p><span>El essay y el SAT son opcionales para preparar el análisis.</span></div>
+    </section>
+
+    <section id="workspace" class="workspace" aria-label="Preparar tu análisis">
+      <div class="form-column">
+        <nav class="step-nav" aria-label="Pasos del formulario">
+          <button type="button" class="step-link active" data-step="0" aria-current="step"><span>1</span>Objetivo</button>
+          <button type="button" class="step-link" data-step="1"><span>2</span>Estudios</button>
+          <button type="button" class="step-link" data-step="2"><span>3</span>Notas</button>
+          <button type="button" class="step-link" data-step="3"><span>4</span>Exámenes</button>
+          <button type="button" class="step-link" data-step="4"><span>5</span>Actividades</button>
+          <button type="button" class="step-link" data-step="5"><span>6</span>Contexto</button>
+          <button type="button" class="step-link" data-step="6"><span>7</span>Essay</button>
+          <button type="button" class="step-link" data-step="7"><span>8</span>Revisar</button>
+        </nav>
+        <form id="assessment-form" novalidate autocomplete="off">
+          <section class="form-step" data-panel="0" aria-labelledby="heading-0">
+            <p class="section-kicker">PASO 1 DE 8</p><h2 id="heading-0" tabindex="-1">¿A dónde querés aplicar?</h2><p class="section-description">Prepararemos una lectura para una universidad por vez.</p>
+            <div class="field"><label for="university">Universidad</label><select id="university" name="university"><option value="">Todavía no elegí</option><option value="MIT">MIT</option><option>Harvard University</option><option>Yale University</option><option>Princeton University</option><option>Columbia University</option><option>Brown University</option><option>Dartmouth College</option><option>University of Pennsylvania</option><option>Cornell University</option><option>Johns Hopkins University</option><option value="other">Otra universidad</option></select></div>
+            <div class="field" id="other-university-field" hidden><label for="other-university">Nombre de la universidad</label><input id="other-university" maxlength="180" placeholder="Nombre completo"></div>
+            <div class="field-grid"><div class="field"><label for="entry-year">Año de ingreso</label><input id="entry-year" type="number" min="2020" max="2100" placeholder="Por ejemplo, 2027"><small>Año en el que empezarías a cursar.</small></div><div class="field"><label for="entry-type">Tipo de aplicación</label><select id="entry-type"><option value="first_year">Primer ingreso · First-year</option><option value="transfer">Transferencia · Transfer</option></select></div></div>
+            <div class="field"><label for="intended-major">Carrera o área de interés <span class="optional">opcional</span></label><input id="intended-major" maxlength="240" placeholder="Por ejemplo, Computer Science; o todavía no sé"></div>
+          </section>
+
+          <section class="form-step" data-panel="1" aria-labelledby="heading-1" hidden>
+            <p class="section-kicker">PASO 2 DE 8</p><h2 id="heading-1" tabindex="-1">Tu contexto educativo</h2><p class="section-description">Nos ayuda a interpretar tus oportunidades y comparar datos del grupo adecuado.</p>
+            <div class="field"><label for="country">País donde estudiás <span class="optional">opcional</span></label><input id="country" maxlength="100" placeholder="Por ejemplo, Argentina"></div>
+            <div class="field"><label for="education-system">Sistema educativo <span class="optional">opcional</span></label><input id="education-system" maxlength="300" placeholder="Secundario argentino, IB, A Levels, AP…"></div>
+            <div class="field"><label for="applicant-group">Grupo de postulante</label><select id="applicant-group"><option value="unknown">No estoy seguro / prefiero omitirlo</option><option value="international">Internacional</option><option value="us_citizen_or_permanent_resident">Ciudadano de EE. UU. o residente permanente</option></select><small>La categoría depende de ciudadanía o residencia, además de la definición de cada universidad.</small></div>
+          </section>
+
+          <section class="form-step" data-panel="2" aria-labelledby="heading-2" hidden>
+            <p class="section-kicker">PASO 3 DE 8</p><h2 id="heading-2" tabindex="-1">Notas, en tu escala</h2><p class="section-description">Usá el sistema de tu colegio. No hace falta convertir tus calificaciones a GPA.</p>
+            <div class="field-grid"><div class="field"><label for="grade-value">Promedio o calificación <span class="optional">opcional</span></label><input id="grade-value" maxlength="120" placeholder="Por ejemplo, 9,2"></div><div class="field"><label for="grade-scale">Escala y contexto <span class="optional">opcional</span></label><input id="grade-scale" maxlength="200" placeholder="De 1 a 10; 6 es aprobado"></div></div>
+            <div class="field"><label for="course-rigor">Materias y exigencia académica <span class="optional">opcional</span></label><textarea id="course-rigor" rows="5" maxlength="2000" placeholder="Materias avanzadas, orientación, desafíos o límites de la oferta de tu colegio."></textarea></div>
+          </section>
+
+          <section class="form-step" data-panel="3" aria-labelledby="heading-3" hidden>
+            <p class="section-kicker">PASO 4 DE 8</p><h2 id="heading-3" tabindex="-1">Exámenes, si los tenés</h2><p class="section-description">Podés continuar sin puntajes. La política de exámenes de cada universidad se revisa por separado.</p>
+            <div class="field"><label for="test-status">SAT / ACT</label><select id="test-status"><option value="unknown">Omitir por ahora</option><option value="provided">Tengo puntajes para compartir</option><option value="not_taken">Todavía no rendí</option><option value="not_submitting">No planeo presentar puntajes</option></select></div>
+            <div id="test-fields" hidden><div class="field-grid"><div class="field"><label for="sat-total">SAT total</label><input id="sat-total" type="number" min="400" max="1600" step="10" placeholder="400–1600"></div><div class="field"><label for="act">ACT composite</label><input id="act" type="number" min="1" max="36" placeholder="1–36"></div></div><div class="field-grid"><div class="field"><label for="sat-math">SAT Math <span class="optional">opcional</span></label><input id="sat-math" type="number" min="200" max="800" step="10" placeholder="200–800"></div><div class="field"><label for="sat-reading">SAT Reading and Writing <span class="optional">opcional</span></label><input id="sat-reading" type="number" min="200" max="800" step="10" placeholder="200–800"></div></div></div>
+          </section>
+
+          <section class="form-step" data-panel="4" aria-labelledby="heading-4" hidden>
+            <p class="section-kicker">PASO 5 DE 8</p><h2 id="heading-4" tabindex="-1">¿En qué ponés tu tiempo?</h2><p class="section-description">Elegí hasta tres actividades importantes. También cuentan el trabajo y las responsabilidades familiares.</p>
+            <div id="activities"></div><button type="button" class="button button-outline button-small" id="add-activity">+ Agregar actividad</button>
+          </section>
+
+          <section class="form-step" data-panel="5" aria-labelledby="heading-5" hidden>
+            <p class="section-kicker">PASO 6 DE 8</p><h2 id="heading-5" tabindex="-1">Lo que los números no cuentan</h2><p class="section-description">Compartí solo el contexto que ayude a entender tu trayectoria.</p>
+            <div class="field"><label for="financial-aid">¿Pensás solicitar ayuda financiera?</label><select id="financial-aid"><option value="unknown">Todavía no sé / prefiero omitirlo</option><option value="yes">Sí</option><option value="no">No</option></select></div>
+            <div class="field"><label for="context">Contexto adicional <span class="optional">opcional</span></label><textarea id="context" rows="6" maxlength="3000" placeholder="Recursos disponibles, responsabilidades, cambios de escuela, oportunidades o circunstancias relevantes."></textarea><small>No necesitás incluir nombres completos, documentos ni datos de contacto.</small></div>
+          </section>
+
+          <section class="form-step" data-panel="6" aria-labelledby="heading-6" hidden>
+            <p class="section-kicker">PASO 7 DE 8</p><h2 id="heading-6" tabindex="-1">Tu essay <span class="heading-note">si ya lo tenés</span></h2><p class="section-description">La consigna y el tipo de texto orientan la revisión. También podés preparar solo tu perfil.</p>
+            <div class="field-grid"><div class="field"><label for="essay-kind">Tipo de essay</label><select id="essay-kind"><option value="personal_statement">Personal statement</option><option value="why_university">Why this university?</option><option value="academic_interest">Interés académico / carrera</option><option value="community">Comunidad</option><option value="challenge">Desafío o crecimiento</option><option value="pleasure">Algo que disfrutás</option><option value="activity">Actividad o contribución</option><option value="other">Otro / todavía no sé</option></select></div><div class="field"><label for="max-words">Límite de palabras <span class="optional">opcional</span></label><input id="max-words" type="number" min="1" max="10000" placeholder="Por ejemplo, 650"></div></div>
+            <div class="field"><label for="essay-prompt">Consigna exacta <span class="optional">opcional</span></label><textarea id="essay-prompt" rows="3" maxlength="4000" placeholder="Pegá la pregunta que te pide responder la universidad."></textarea></div>
+            <div class="field"><div class="label-row"><label for="essay-text">Borrador del essay</label><span id="word-count" class="word-count" aria-live="polite">0 palabras</span></div><textarea id="essay-text" class="essay-input" rows="12" maxlength="30000" spellcheck="true" placeholder="Pegá tu texto acá. Conservaremos tu voz al proponer mejoras."></textarea></div>
+          </section>
+
+          <section class="form-step" data-panel="7" aria-labelledby="heading-7" hidden>
+            <p class="section-kicker">PASO 8 DE 8</p><h2 id="heading-7" tabindex="-1">Listo para una primera lectura</h2><p class="section-description">Revisá el resumen y elegí cómo continuar. Podés volver a cualquier paso.</p>
+            <dl id="review-summary" class="review-summary"></dl>
+            <div class="callout"><strong>Dos maneras de trabajar</strong><p>Preparar análisis reúne referencias, chequeos y un prompt para usar en el chat. Evaluar con IA agrega una lectura del essay y del perfil cuando el servidor tiene una API configurada.</p></div>
+          </section>
+
+          <div class="step-footer"><button type="button" class="button button-text" id="previous-step" disabled>← Anterior</button><span id="step-counter">1 de 8</span><button type="button" class="button button-primary" id="next-step">Continuar →</button><button type="submit" class="button button-primary" id="finish-prepare" hidden>Preparar análisis</button></div>
+        </form>
+      </div>
+
+      <aside class="review-sidebar" aria-labelledby="sidebar-title">
+        <p class="eyebrow">TU ESPACIO DE REVISIÓN</p><h2 id="sidebar-title">Claridad para el siguiente paso.</h2>
+        <ol class="output-preview"><li><span class="preview-number">01</span><div><strong>Essay</strong><p>Voz, evidencia y prioridades de revisión.</p></div></li><li><span class="preview-number">02</span><div><strong>Perfil</strong><p>Fortalezas, contexto e información faltante.</p></div></li><li><span class="preview-number">03</span><div><strong>Referencia histórica</strong><p>Datos de grupos y cohortes con sus fuentes.</p></div></li></ol>
+        <div class="sidebar-actions"><button type="button" class="button button-primary" id="prepare-button">Preparar análisis</button><button type="button" class="button button-outline" id="evaluate-button" disabled>Evaluar con IA</button><p id="ai-status" class="helper-text" aria-live="polite">Comprobando configuración local…</p></div>
+        <p class="privacy-note">La preparación ocurre en tu servidor local. Al elegir evaluar con IA, el perfil y el texto se envían al proveedor configurado. La app no guarda los formularios automáticamente.</p>
+      </aside>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section id="results" class="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading"><div><p class="eyebrow" id="result-mode">ANÁLISIS PREPARADO</p><h2 id="results-title" tabindex="-1">Una base para avanzar.</h2><p id="results-description"></p></div><div class="result-actions"><button type="button" class="button button-outline button-small" id="copy-prompt">Copiar prompt</button><button type="button" class="button button-outline button-small" id="download-report">Descargar informe JSON</button></div></div>
+      <div id="stale-notice" class="callout" hidden>Modificaste el formulario. Prepará o evaluá de nuevo para actualizar este informe.</div>
+      <div class="result-panels"><article class="result-panel" aria-labelledby="essay-result-title"><p class="section-kicker">01 · ESCRITURA</p><h3 id="essay-result-title">Essay</h3><div id="essay-result"></div></article><article class="result-panel" aria-labelledby="profile-result-title"><p class="section-kicker">02 · CONTEXTO</p><h3 id="profile-result-title">Perfil</h3><div id="profile-result"></div></article><article class="result-panel" aria-labelledby="statistics-result-title"><p class="section-kicker">03 · DATOS PUBLICADOS</p><h3 id="statistics-result-title">Referencia histórica</h3><div id="statistics-result"></div></article></div>
+      <section class="references-section" aria-labelledby="references-title"><div class="section-heading"><div><p class="eyebrow">EJEMPLOS PARA LEER CON CRITERIO</p><h3 id="references-title">Referencias seleccionadas</h3></div><p>El corpus documenta fortalezas de escritura. No demuestra por qué admitieron a sus autores.</p></div><div id="references" class="references-grid"></div></section>
+      <details class="prompt-details"><summary>Ver el prompt preparado para el chat</summary><p>Incluye los datos que compartiste y las instrucciones de evaluación. Copialo solo donde quieras trabajar con ellos.</p><textarea id="prompt-output" readonly rows="14" aria-label="Prompt de evaluación preparado"></textarea></details>
+      <details class="prompt-details chat-review"><summary>Traer la revisión del chat</summary><p>Pegá la respuesta JSON que generó el chat con el prompt preparado. Se validará localmente contra el essay y el perfil que están ahora en el formulario.</p><p>Si modificaste el texto o el perfil después de copiar el prompt, pedí una revisión nueva con esos cambios. Las citas deben coincidir exactamente con el essay actual.</p><label for="chat-review-input">Revisión en JSON</label><textarea id="chat-review-input" rows="10" maxlength="150000" spellcheck="false" placeholder="Pegá acá el objeto JSON completo de la revisión."></textarea><div class="chat-review-actions"><button type="button" class="button button-primary" id="validate-review-button">Validar revisión</button><span>Funciona sin API. No envía datos a un proveedor.</span></div></details>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Admissions Agent</span><span>La nota del essay y la tasa histórica responden preguntas distintas.</span></footer>
+  <noscript><p class="notice">Activá JavaScript para completar el formulario y preparar tu análisis.</p></noscript>
+</body>
+</html>
