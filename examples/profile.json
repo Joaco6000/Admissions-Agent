@@ -5,14 +5,14 @@
     "entry_type": "first_year",
     "applicant_group": "international",
     "country": "Argentina",
-    "education_system": "Secundaria argentina; ejemplo sintético para probar el formulario.",
-    "intended_major": "Ingeniería; interés ficticio de demostración.",
+    "education_system": "Argentine secondary school; synthetic example for testing the form.",
+    "intended_major": "Engineering; fictional interest for demonstration.",
     "grades": {
       "value": 8.5,
       "scale": 10,
       "system": "argentina_10"
     },
-    "course_rigor": "Dato sintético: matemática y física entre las materias disponibles en la escuela.",
+    "course_rigor": "Synthetic information: mathematics and physics among the subjects available at school.",
     "tests": {
       "status": "unknown",
       "sat_total": null,
@@ -22,18 +22,18 @@
     },
     "activities": [
       {
-        "name": "Club escolar ficticio de reparación",
+        "name": "Fictional school repair club",
         "category": "science_technology",
-        "organization": "Escuela de ejemplo",
-        "role": "Participante de ejemplo",
-        "duration": "Un año ficticio",
+        "organization": "Example school",
+        "role": "Example participant",
+        "duration": "One fictional year",
         "hours_per_week": 2,
         "weeks_per_year": 30,
-        "contribution": "Ejemplo inventado: colaboró con compañeros para documentar reparaciones sencillas."
+        "contribution": "Invented example: worked with classmates to document simple repairs."
       }
     ],
-    "financial_aid": "Pendiente; no se aporta información financiera real.",
-    "context": "PLANTILLA TOTALMENTE SINTÉTICA. No describe a una persona real, una admisión real ni un perfil de referencia. Reemplazá estos datos solo con información que quieras compartir."
+    "financial_aid": "Undecided; no real financial information is provided.",
+    "context": "ENTIRELY SYNTHETIC TEMPLATE. This does not describe a real person, an actual admission, or a reference applicant profile. Replace these details only with information you want to share."
   },
   "essay": {
     "text": "",

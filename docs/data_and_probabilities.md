@@ -1,97 +1,97 @@
-# Datos, perfiles y probabilidades
+# Data, profiles, and probabilities
 
-**Corte documental: 1 de diciembre de 2026.** Este documento distingue lo que está incorporado al proyecto de fuentes externas que podrían consultarse o estudiarse en el futuro.
+**Research cutoff: December 1, 2026.** This document distinguishes the data already included in the project from external sources that could be consulted or studied in the future.
 
-## 1. Qué contiene la colección
+## 1. What the collection contains
 
-[`data/essay_references.json`](../data/essay_references.json) contiene **100 ensayos o respuestas de postulación**. Conserva metadatos, procedencia, fuentes, notas de lectura y límites de interpretación. No incluye los textos íntegros ni concede una nueva licencia sobre ellos.
+[`data/essay_references.json`](../data/essay_references.json) contains records for **100 application essays or responses**. It preserves metadata, provenance, sources, reading notes, and limits of interpretation. It does not contain the complete texts or grant a new license to them.
 
-| Colección | Textos | Evidencia de procedencia |
+| Collection | Texts | Provenance evidence |
 |---|---:|---|
-| Johns Hopkins | 51 | La oficina de admisiones publica una selección de essays de admitidos, con comentarios institucionales. |
-| Harvard / Crimson Brand Studio | 38 | El editor los presenta como essays de admitidos en publicaciones patrocinadas. No se verificaron expedientes y no es un aval de Harvard Admissions. |
-| MIT | 11 | Publicaciones de **siete autores** vinculados con MIT en el sitio institucional de admisiones. Sus reflexiones son personales; no equivalen a dictámenes del comité. |
-| **Total** | **100** | Fuentes con distintos niveles de respaldo. |
+| Johns Hopkins | 51 | The admissions office publishes a selection of admitted applicants' essays with institutional comments. |
+| Harvard / Crimson Brand Studio | 38 | The publisher presents them as successful Harvard essays in sponsored collections. Applicant files were not verified, and this is not an endorsement by Harvard Admissions. |
+| MIT | 11 | Posts by **seven MIT-affiliated authors** on the institutional admissions website. Their reflections are personal and do not represent committee decisions. |
+| **Total** | **100** | Sources provide different levels of support. |
 
-Fuentes de las colecciones: [Johns Hopkins, Essays That Worked](https://apply.jhu.edu/college-planning-guide/essays-that-worked/), [Crimson Brand Studio, edición 2024](https://www.thecrimson.com/topic/sponsored-successful-harvard-essays-2024/) y [blogs de MIT Admissions](https://mitadmissions.org/blogs/). Las URLs de cada texto figuran en el JSON.
+Collection sources: [Johns Hopkins, Essays That Worked](https://apply.jhu.edu/college-planning-guide/essays-that-worked/), [Crimson Brand Studio, 2024 edition](https://www.thecrimson.com/topic/sponsored-successful-harvard-essays-2024/), and [MIT Admissions blogs](https://mitadmissions.org/blogs/). Each text's URLs appear in the JSON catalog.
 
-Son cien textos, no cien personas verificadas ni cien perfiles completos. Varias respuestas pertenecen a un mismo autor. No se dispone de sus expedientes académicos, recomendaciones, solicitudes completas ni todas sus decisiones de admisión.
+These are 100 texts, not 100 verified people or complete profiles. Some responses belong to the same author. Their transcripts, recommendations, complete applications, and full admission outcomes are not available to this project.
 
-### Límites registrados
+### Recorded limitations
 
-- **89 registros** de Hopkins y Crimson no tienen identificada su consigna original exacta. Sus tipos se infieren a partir del contenido; no se confirma el campo de Common App en que se usaron.
-- **29 registros de Harvard** se leyeron mediante referencias archivadas. Durante la reconsulta no se pudo confirmar de manera consistente el acceso directo a las URLs de archivo. Se conserva el estado del enlace; no se promete que todos estén accesibles ahora.
-- Los años de publicación, edición y cohorte son campos distintos. No se deriva el año de postulación restando cuatro a la cohorte.
-- Se excluyeron repeticiones y atribuciones conflictivas documentadas, como Tony 2023/2022 y Sophia 2022/Ariel 2018. Las exclusiones constan en el catálogo.
-- Las fortalezas y límites son interpretaciones de escritura. No son notas oficiales ni explicaciones causales de la admisión.
+- **89 Hopkins and Crimson records** do not identify the exact original question. Their essay types are inferred from content; the Common App field in which they were submitted is not confirmed.
+- **29 Harvard records** were read through archived references. Subsequent checks could not consistently confirm direct access to those archive URLs. Link status is retained; current accessibility is not guaranteed.
+- Publication, collection, and cohort years are distinct fields. The application year is not inferred by subtracting four from the cohort year.
+- Documented duplicates and conflicting attributions were excluded, including Tony 2023/2022 and Sophia 2022/Ariel 2018. Exclusions are recorded in the catalog.
+- Strengths and limitations are interpretations of writing. They are neither official scores nor causal explanations of admission.
 
-La muestra está seleccionada editorialmente y concentrada en tres instituciones. Que una persona haya ingresado no demuestra que un detalle de su essay causara la decisión. Tampoco permite decidir que un texto de alguien rechazado habría sido de mala calidad. La revisión de una solicitud comprende más elementos, como explica [Yale en su descripción del proceso](https://admissions.yale.edu/what-yale-looks-for).
+The sample is editorially selected and concentrated in three institutions. An author's admission does not establish that a detail in their essay caused the decision. It also does not establish that an essay by a rejected applicant would have been weak. Application review considers more information, as [Yale explains in its description of the process](https://admissions.yale.edu/what-yale-looks-for).
 
-## 2. Fuentes externas de perfiles
+## 2. External profile sources
 
-El proyecto **todavía no tiene un conjunto licenciado de perfiles completos con resultados**. No incluye cuentas de estas plataformas, importadores, scraping ni una API de acceso a sus perfiles. La consulta pública de un sitio y la compra de acceso a una aplicación individual no se han tratado como permiso para incorporarla a una base de entrenamiento.
+The project **does not yet have a licensed dataset of complete profiles and outcomes**. It includes no accounts, importers, scraping, or profile-access API for these platforms. Public viewing or purchasing individual application access has not been treated as permission to incorporate content into a training dataset.
 
-| Fuente | Qué permite estudiar manualmente | Límite para este proyecto |
+| Source | What can be studied manually | Limitation for this project |
 |---|---|---|
-| AdmitSee | Búsqueda de perfiles por universidad, área académica y datos como exámenes, notas y actividades; parte del acceso es de pago. | La plataforma describe procedimientos de verificación, pero eso no convierte su colección en una muestra representativa ni en datos licenciados para este agente. |
-| AdmitYogi | Perfiles, essays y antecedentes; ofrece búsqueda de perfiles semejantes y acceso completo mediante desbloqueos. | Publicita aplicaciones verificadas, pero no se identificó un protocolo público suficientemente detallado para auditar toda esa afirmación. |
-| CollegeData Admissions Tracker | Perfiles y decisiones de admitidos, rechazados y personas en lista de espera, con filtros de comparación. | Los datos son aportados por usuarios. CollegeData declara que no los verifica y que solo reflejan a quienes completaron un perfil. |
+| AdmitSee | Search by university, academic area, and information such as tests, grades, and activities; some access is paid. | The platform describes verification procedures, but these do not make the collection representative or licensed for this agent. |
+| AdmitYogi | Profiles, essays, and backgrounds; offers similar-profile search and complete access through unlocks. | Advertises verified applications, but the public protocol identified was not detailed enough to audit that claim across the collection. |
+| CollegeData Admissions Tracker | Profiles and decisions for admitted, rejected, and waitlisted applicants, with comparison filters. | Data is user-submitted. CollegeData says it does not verify the information and that it represents only people who completed a profile. |
 
-Fuentes de AdmitSee: [búsqueda](https://www.admitsee.com/searchundergrad/), [FAQ y verificación](https://www.admitsee.com/faq), [condiciones de uso](https://www.admitsee.com/termsofuse). La [política de Beacon](https://pro.admitsee.com/intro?field=policy) menciona referencias agregadas de admitidos, rechazados y lista de espera; no se obtuvo por ello un conjunto exportable para este proyecto.
+AdmitSee sources: [search](https://www.admitsee.com/searchundergrad/), [FAQ and verification](https://www.admitsee.com/faq), and [terms of use](https://www.admitsee.com/termsofuse). The [Beacon policy](https://pro.admitsee.com/intro?field=policy) mentions aggregate admitted, rejected, and waitlisted comparisons; this did not provide an exportable dataset for this project.
 
-Fuentes de AdmitYogi: [perfiles](https://admityogi.com/profiles), [Find Your Twin](https://admityogi.com/find-your-twin), [precios](https://admityogi.com/pricing) y [condiciones](https://admityogi.com/tos). No se confirmó un conjunto exportable de resultados negativos ni una validación pública suficiente para usar sus similitudes como probabilidades personales calibradas.
+AdmitYogi sources: [profiles](https://admityogi.com/profiles), [Find Your Twin](https://admityogi.com/find-your-twin), [pricing](https://admityogi.com/pricing), and [terms](https://admityogi.com/tos). An exportable dataset of negative outcomes and sufficient public validation for treating profile similarities as calibrated personal probabilities were not confirmed.
 
-Fuentes de CollegeData: [ayuda del Admissions Tracker](https://www.collegedata.com/college-tools/admissions-tracker/help) y [FAQ](https://www.collegedata.com/frequently-asked-questions). El servicio requiere una cuenta para el Tracker. La propia ayuda advierte que dos perfiles semejantes pueden recibir decisiones distintas.
+CollegeData sources: [Admissions Tracker help](https://www.collegedata.com/college-tools/admissions-tracker/help) and [FAQ](https://www.collegedata.com/frequently-asked-questions). The Tracker requires an account. Its help page also notes that similar profiles can receive different decisions.
 
-Para incorporar alguna fuente haría falta revisar permisos y obtener acceso autorizado adecuado al uso propuesto. Las funciones comerciales o las cifras publicitarias no demuestran que exista una API reutilizable, un derecho de exportación o un modelo con la precisión que necesita esta aplicación.
+Incorporating any source requires reviewing permissions and obtaining access authorized for the intended use. Commercial features and marketing figures do not establish that a reusable API, export rights, or a sufficiently accurate model is available.
 
-## 3. Por qué la probabilidad personal queda pendiente
+## 3. Why personal probability remains unavailable
 
-El resultado conserva esta estructura:
+The result retains this structure:
 
 ```json
 {
   "personal_probability": {
     "status": "not_estimated",
     "range": null,
-    "reason": "Todavía no hay un modelo calibrado con postulaciones representativas de admitidos y no admitidos. Los essays y las tasas grupales no identifican una probabilidad personal."
+    "reason": "No model has yet been calibrated on representative applications from admitted and non-admitted students. Essays and group rates do not establish a personal admission probability."
   }
 }
 ```
 
-No se entrenó un modelo nuevo con los cien ejemplos. La IA configurada revisa el material mediante una rúbrica; no convierte parecidos, puntajes de escritura o SAT en chances.
+No new model was trained on the 100 examples. A configured AI reviews the material using a rubric; it does not convert similarities, writing scores, or SAT results into admission chances.
 
-Un corpus de ejemplos positivos permite estudiar recursos de escritura. Para estimar resultados se necesitan además postulantes que no ingresaron y una manera de representar a la población objetivo. Incluso una colección con rechazados puede estar sesgada si solo participan quienes desean publicar sus antecedentes.
+A collection of positive examples can help study writing techniques. Estimating outcomes also requires applicants who were not admitted and a way to represent the target population. Even a collection with rejected applicants can be biased if only people willing to publish their backgrounds participate.
 
-La semejanza con una persona admitida no identifica qué habría sucedido con otra solicitud. Pueden faltar recomendaciones, contexto educativo, prioridades del ciclo y otras partes del expediente. Un porcentaje generado sin validación daría una precisión aparente que este prototipo no puede justificar.
+Similarity to an admitted student does not establish what would have happened to another application. Recommendations, educational context, cycle priorities, and other parts of the file may be missing. A percentage without validation would imply precision this prototype cannot justify.
 
-## 4. Estadísticas grupales que sí están cargadas
+## 4. Group statistics already included
 
-[`data/institution_facts.json`](../data/institution_facts.json) incluye únicamente estadísticas y reglas de MIT. El programa calcula las tasas desde los conteos originales y conserva la cohorte, fecha y alcance. Elegir otra universidad no produce una tasa inventada.
+[`data/institution_facts.json`](../data/institution_facts.json) currently contains only MIT statistics and policies. The program calculates rates from original counts and preserves the cohort, date, and scope. Selecting another university does not generate an invented rate.
 
-| Referencia | Grupo y alcance | Admitidos / postulantes | Tasa calculada |
+| Reference | Group and scope | Admitted / applicants | Calculated rate |
 |---|---|---:|---:|
-| Clase de 2030, anuncio del 14 de marzo de 2026 | Primer ingreso; ofertas iniciales, antes de resolver la lista de espera | 1.299 / 28.349 | 4,58 % |
-| Clase de 2029, estadísticas publicadas | Primer ingreso; todos los postulantes | 1.334 / 29.281 | 4,56 % |
-| Clase de 2029, estadísticas publicadas | Primer ingreso; internacionales | 136 / 6.926 | 1,96 % |
-| Clase de 2029, estadísticas publicadas | Primer ingreso; ciudadanos estadounidenses y residentes permanentes | 1.198 / 22.355 | 5,36 % |
+| Class of 2030, March 14, 2026 announcement | First-year; initial offers before waitlist decisions | 1,299 / 28,349 | 4.58% |
+| Class of 2029, published statistics | First-year; all applicants | 1,334 / 29,281 | 4.56% |
+| Class of 2029, published statistics | First-year; international applicants | 136 / 6,926 | 1.96% |
+| Class of 2029, published statistics | First-year; U.S. citizens and permanent residents | 1,198 / 22,355 | 5.36% |
 
-Fuentes: [anuncio de decisiones de MIT de 2026](https://mitadmissions.org/blogs/entry/mit-regular-action-decisions-now-available-online-2026/) y [estadísticas de admisión de MIT](https://mitadmissions.org/apply/process/stats/). Son poblaciones y fechas distintas: el anuncio de la clase de 2030 no se combina con los subgrupos de la clase de 2029 para construir una tasa nueva.
+Sources: [MIT's 2026 decision announcement](https://mitadmissions.org/blogs/entry/mit-regular-action-decisions-now-available-online-2026/) and [MIT admissions statistics](https://mitadmissions.org/apply/process/stats/). These cover different populations and dates. The Class of 2030 announcement is not combined with Class of 2029 subgroups to create a new rate.
 
-El formulario conserva el año objetivo, pero no proyecta estas tasas a ese año. La selección de grupos depende del tipo de ingreso y del grupo declarado; el país de escolarización por sí solo no determina ciudadanía o residencia. La definición utilizada consta en la [guía internacional de MIT](https://mitadmissions.org/apply/firstyear/international/).
+The form preserves the target entry year but does not project these rates into that year. Group selection depends on entry type and the applicant group explicitly supplied; country of schooling alone does not establish citizenship or residency. The relevant definition appears in [MIT's international applicants guide](https://mitadmissions.org/apply/firstyear/international/).
 
-También se registran las fuentes de su [política de exámenes](https://mitadmissions.org/apply/firstyear/tests-scores/) y de la [función del área de interés](https://mitadmissions.org/help/faq/majors/). Son referencias con fecha de revisión, no una consulta actualizada en cada ejecución. Los requisitos deben confirmarse para el ciclo y tipo de ingreso concretos.
+Sources for the [testing policy](https://mitadmissions.org/apply/firstyear/tests-scores/) and the [role of intended major](https://mitadmissions.org/help/faq/majors/) are also recorded. These references have review dates and are not fetched anew on every assessment. Requirements should be confirmed for the specific application cycle and entry type.
 
-## 5. Condiciones para una futura estimación
+## 5. Requirements for a future estimate
 
-La siguiente etapa requiere trabajo de datos y validación; añadir una instrucción al modelo no la reemplaza.
+The next stage requires data work and validation. Adding an instruction to a model does not replace that work.
 
-1. **Acceso y consentimiento.** Reunir datos con derechos claros de uso, consentimiento adecuado, finalidad definida y mecanismos de retiro. Recopilar solo lo necesario y establecer controles para información de menores.
-2. **Resultados completos.** Incluir admitidos, rechazados y lista de espera, con estados finales definidos y fechas. No mezclar una oferta inicial, una espera pendiente y un resultado final como si fueran equivalentes.
-3. **Población pertinente.** Definir instituciones, ciclos, tipo de ingreso y grupos cubiertos. Examinar quién falta en la muestra, cómo se reclutó y si hay suficiente información para el caso consultado.
-4. **Separación de datos.** Mantener todas las solicitudes y revisiones de un mismo estudiante en una sola partición. Reservar ciclos posteriores para probar generalización temporal. Evitar variables conocidas únicamente después de la decisión.
-5. **Baseline y calibración.** Comparar contra un baseline sencillo con la tasa del grupo pertinente. Evaluar discriminación y calibración fuera del conjunto de ajuste: un grupo al que se asigna una probabilidad debería aproximarse a esa frecuencia observada en suficientes casos. Informar incertidumbre y tamaño de muestra.
-6. **Control por grupos y cambios.** Revisar errores por población, datos faltantes y cambios de política entre ciclos. No producir una estimación cuando el caso quede fuera de la evidencia disponible.
-7. **Evaluar el aporte del essay.** Comparar modelos con y sin información del escrito para saber si aporta algo sobre el baseline, sin filtraciones ni etiquetas de calidad derivadas del resultado de admisión.
+1. **Access and consent.** Obtain data with clear usage rights, appropriate consent, defined purposes, and withdrawal mechanisms. Collect only what is needed and establish controls for minors' information.
+2. **Complete outcomes.** Include admitted, rejected, and waitlisted applicants with clearly defined final outcomes and dates. Do not treat an initial offer, an unresolved waitlist position, and a final decision as equivalent.
+3. **Relevant population.** Define the institutions, cycles, entry types, and applicant groups covered. Examine who is missing, how participants were recruited, and whether sufficient evidence exists for the case being assessed.
+4. **Data separation.** Keep all applications and revisions from one student in a single partition. Reserve later cycles for temporal generalization tests. Exclude variables known only after the admission decision.
+5. **Baseline and calibration.** Compare with a simple baseline using the relevant group rate. Assess discrimination and calibration outside the fitting dataset: among enough cases assigned a given probability, observed outcomes should approach that frequency. Report uncertainty and sample sizes.
+6. **Group checks and changes.** Review errors by population, missing information, and policy changes between cycles. Withhold an estimate when the case falls outside the available evidence.
+7. **Assess the essay's contribution.** Compare models with and without writing information to determine whether it adds value beyond the baseline, without leakage or writing-quality labels derived from admission outcomes.
 
-Hasta completar y revisar esa evidencia, el proyecto conserva el análisis cualitativo y las tasas grupales identificadas. La evaluación de la calidad de las devoluciones de escritura tiene su propio plan en la [metodología](methodology.md).
+Until this evidence is assembled and reviewed, the project retains qualitative feedback and labeled group rates. Writing-feedback quality has its own evaluation plan in the [methodology](methodology.md).

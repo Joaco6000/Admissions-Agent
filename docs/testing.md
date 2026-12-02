@@ -1,62 +1,91 @@
-# Pruebas de la primera versión
+# Testing
 
-Fecha de revisión: 1 de diciembre de 2026.
+Review date: December 1, 2026.
 
-Esta versión es un prototipo local. Que el programa pase sus pruebas no demuestra que sus notas coincidan con las de lectores humanos ni que pueda predecir admisiones. La publicación del proyecto queda pendiente de la decisión explícita de su dueño; durante las pruebas, el repositorio debe permanecer privado.
+This is a local prototype. Passing software tests does not establish agreement with human readers or the ability to predict admission. Public release requires the owner's explicit decision; the repository must remain private during testing.
 
-## Verificación automática
+## Automated checks
 
-Resultado local de esta actualización: **65 pruebas de Python aprobadas** en Python 3.12.16 y comprobación de sintaxis de JavaScript aprobada. Las pruebas del servidor incluyen el recorrido de pegar una revisión del chat y la conservación de GPA y actividades entre preparación y revisión. La ejecución de GitHub Actions se consulta por separado; este resultado local no la sustituye.
+**Current local results:** 66 Python tests passed. JavaScript syntax validation (`node --check web/app.js`) and static checks connecting JavaScript element IDs to HTML IDs also passed.
 
-Ejecutar desde la carpeta del proyecto:
+A real-browser QA harness was prepared, but it could not run in this environment: the Chromium executable was unavailable, and the attempted browser download returned HTTP 403. No visual, mobile-layout, or real-browser journey checks are claimed as passed. Separately, six simulated-DOM journeys passed using the actual application HTML and JavaScript with real local preparation and chat-validation endpoints: step advancement and the no-API handoff; malformed-JSON recovery without losing inputs; accepted feedback with exact quotes and a locally calculated 75/100; stale-request protection and refresh; draft loading back to step 8 without accepting old feedback; and recovery from a mocked provider failure through the ChatGPT workflow. Only configuration and provider failure were mocked in the final scenario; no external requests or genuine provider calls occurred. These execution checks do not replace browser testing.
+
+Run from the project folder:
 
 ```bash
 python -m unittest discover -s tests -v
 node --check web/app.js
 ```
 
-Python 3.11 o posterior es suficiente para la aplicación y las pruebas de Python. Node se usa únicamente para comprobar la sintaxis de JavaScript; no es necesario para ejecutar el servidor.
+Python 3.11 or later is sufficient for the application and Python tests. Node is used for JavaScript checks and is not needed to run the server. GitHub Actions status must be checked separately; a local result does not establish that a remote workflow passed.
 
-Las pruebas comprueban estos comportamientos:
+The Python tests cover these behaviors:
 
-- Los formularios incompletos funcionan; SAT/ACT ausente no se convierte en cero y el país de estudios no determina ciudadanía.
-- El GPA por materias respeta créditos y la tabla explícita. Las notas internacionales permanecen en su escala y se rechazan sistemas numéricos contradictorios.
-- Una materia pendiente se conserva en el borrador y deja el GPA sin calcular; no se omite silenciosamente para mejorar el promedio.
-- Las actividades conservan categoría, organización, rol, duración, dedicación y contribución, con un máximo de diez.
-- Las referencias se eligen por la función del escrito, con diversidad de autores.
-- Los porcentajes históricos conservan la población, el ciclo y el estado de la fuente. Nunca reemplazan la probabilidad individual, que sigue sin estimar.
-- Las puntuaciones se calculan en el programa a partir de los seis criterios; no se acepta un total escrito por el modelo.
-- Las citas deben existir literalmente en el essay presentado. Una cita inventada impide aceptar la revisión.
-- Sin consigna no hay nota global; sin essay no hay niveles, fortalezas ni prioridades de escritura.
-- La evaluación por API requiere una acción explícita y configuración. Las pruebas del proveedor usan respuestas simuladas, sin llamadas reales ni claves reales.
-- La revisión pegada desde el chat se valida localmente y no llama a una API.
-- El servidor rechaza orígenes ajenos, rutas privadas, JSON mal formado y solicitudes demasiado grandes. No registra el contenido de los formularios.
+- Incomplete forms work. Missing SAT/ACT scores do not become zero, and the country of study does not determine citizenship.
+- Course GPA calculations respect credits and the explicit letter table. International grades remain on their original scale, and contradictory numeric systems are rejected.
+- A pending course is preserved in a draft and prevents GPA calculation; it is not silently omitted to improve the average.
+- Up to ten activities preserve category, organization, role, duration, time commitment, and contribution.
+- References are selected by writing function with variety among authors.
+- Historical percentages retain their population, cycle, and source status. They never replace the individual probability, which remains unestimated.
+- Scores are calculated by the program from six criteria; a model-generated total is not accepted.
+- Quotes must appear exactly in the submitted essay. A fabricated quote prevents the review from being accepted.
+- No question means no overall score. No essay means no writing levels, strengths, or priorities.
+- API review requires configuration and an explicit user action. Provider tests use simulated responses without real requests or keys.
+- A pasted chat reply is validated locally and makes no API call.
+- The server rejects foreign origins, private paths, malformed JSON, and oversized requests. It does not log form contents.
+- Academic summaries and activity details survive the local prepare-to-chat-review route.
 
-La integración de las rutas se prueba con un servidor HTTP local real. Los modelos externos se sustituyen por respuestas controladas para comprobar errores y cálculos de forma reproducible.
+Endpoint integration uses a real local HTTP server. External models are replaced with controlled responses to make errors and calculations reproducible. These tests do not establish the quality of a live model's judgment.
 
-## Prueba manual con el usuario
+## Completion-flow checks
 
-Estas comprobaciones siguen pendientes hasta realizarlas en su navegador y con una revisión real:
+The English interface distinguishes the form, a prepared review request, and accepted feedback. The following behaviors should be checked when changing that flow:
 
-| Recorrido | Qué debe ocurrir |
+| Case | Expected behavior |
 |---|---|
-| Abrir el formulario en computadora y celular | Los ocho pasos se leen y se pueden completar, también con el teclado. |
-| Elegir el año de ingreso | Aparece una lista de años; la selección no se interpreta como año de graduación. |
-| Ingresar un promedio sobre 10 | Se mantiene la escala original sin convertirlo arbitrariamente a GPA. |
-| Cargar materias con letras | A y B con igual peso producen 3,50; con una materia pendiente no hay GPA parcial. |
-| Agregar y quitar extracurriculares | Se pueden completar hasta diez actividades; una tarjeta vacía no inventa una actividad. |
-| Guardar y cargar un borrador | Se recuperan notas, materias, actividades y essay. Un archivo inválido conserva el formulario actual. |
-| Completar MIT sin SAT ni essay | Se prepara un informe parcial; el SAT queda desconocido y se indica el requisito institucional por separado. |
-| Seleccionar otra universidad | Se permite la revisión. Si no hay cifras verificadas cargadas, se informa esa ausencia. |
-| Agregar essay, consigna y límite | Se muestra el contador y una rúbrica apropiada. Si se supera el límite, aparece un aviso separado de la calidad del texto. |
-| Copiar el prompt y revisarlo en el chat | La respuesta contiene el JSON solicitado, con citas exactas y seis criterios. |
-| Pegar la respuesta del chat | La app valida las citas y calcula la nota localmente, sin API. |
-| Cambiar el essay después de preparar el informe | Aparece el aviso de informe desactualizado; una revisión con citas que ya no existen se rechaza. |
-| Descargar el informe | Se obtiene un JSON completo solo cuando se solicita. Incluye el material compartido por el usuario. |
-| Configurar la API y evaluar | La interfaz muestra la revisión real; confirmar antes el modelo y la cuenta elegidos. Esta integración todavía no se probó con un proveedor real. |
+| Final step without API configuration | **Continue with ChatGPT** prepares a request and shows the numbered handoff steps. |
+| Final step with API configuration | **Get AI review** clearly indicates the external request; **Use ChatGPT instead** remains available. |
+| Sidebar action | **Review my details** goes to the final form summary instead of presenting competing preparation buttons. |
+| Request prepared | The heading says **Your review request is ready.** Copy, open ChatGPT, and paste-reply actions are visible; no completed review is implied. |
+| Review response accepted | Essay and profile feedback appear with the next action **Edit my application** and a report download. |
+| Form changed after preparation | The result is marked outdated, and a fresh request is required before importing a review for the changed input. |
+| Draft loaded | Validated form data is restored at the final step. An old review inside an imported report is not treated as a newly completed evaluation. |
+| User text in another language | Original input and exact essay quotes remain unchanged; application guidance and requested feedback stay in English. |
 
-## Calidad de la evaluación
+## Manual browser and live-review checks
 
-La siguiente fase necesita essays nuevos evaluados por lectores humanos, criterios acordados y comparación de resultados con y sin referencias. Deben medirse acuerdo entre lectores, exactitud de las citas, estabilidad y utilidad de las sugerencias. No se considera validado el sistema por reconocer los mismos ejemplos que se usaron para diseñarlo.
+These checks remain pending until performed in the user's browser and, where relevant, with a real review.
 
-Las probabilidades individuales y la comparación con perfiles completos necesitan datos adicionales y validación propia, descritos en [Datos y probabilidades](data_and_probabilities.md). No se habilitan porque las demás pruebas estén aprobadas.
+### Quick manual smoke test
+
+1. Fill in a profile and an essay with its exact prompt, then open step 8. Confirm that **Continue with ChatGPT** is the clear next action when no API is configured.
+2. Continue and follow **Copy review request → Open ChatGPT**. Paste and send the request in ChatGPT, then bring its complete JSON reply back and choose **Show my feedback**. Confirm that accepted feedback appears on the same page.
+3. Choose **Edit my application** and change the essay. Confirm that the old result is marked outdated and copying/importing is disabled until **Update review request** creates a fresh request.
+4. Paste malformed JSON into the reply box. Confirm that a readable error appears beside the action and that the profile, essay, and pasted reply remain available to correct.
+5. Use **Save draft**, reload the page, and **Load draft**. Confirm that the saved details return at step 8 and that the draft is not presented as an evaluated application.
+6. Repeat the final step and review handoff on a phone or at a 390px-wide viewport. Check that the main action and reply box are reachable without horizontal page scrolling, and check keyboard focus on a desktop.
+
+### Detailed checks
+
+| Workflow | Expected result |
+|---|---|
+| Open on desktop and mobile | All eight steps are readable and usable, including keyboard navigation. |
+| Select an entry year | A year list appears; the selection is not interpreted as graduation year. |
+| Enter an average out of 10 | Its original scale is preserved without arbitrary GPA conversion. |
+| Add letter-graded courses | Equally weighted A and B produce 3.50; a course with a pending grade prevents partial GPA calculation. |
+| Add and remove extracurriculars | Up to ten activities can be entered; an empty card does not create an activity. |
+| Save and load a draft | Grades, courses, activities, and essay return. An invalid file leaves the current form unchanged. |
+| Enter MIT without SAT or essay | A partial review request can be prepared; SAT stays unknown, and the institutional requirement is reported separately. |
+| Select another university | Review remains possible. If no verified statistics are loaded, their absence is stated. |
+| Add an essay, question, and limit | The counter and appropriate rubric appear. An exceeded word limit is reported separately from writing quality. |
+| Copy a request and use ChatGPT | The reply contains the requested JSON, exact quotes, and six criterion records. |
+| Paste ChatGPT's reply | The app checks quotes and calculates the score locally without an API call. |
+| Change the essay after preparing | An outdated-result notice appears; a review with quotes no longer in the essay is rejected. |
+| Download a report | A complete JSON file is downloaded only when requested and contains the user's supplied material. |
+| Configure API and review | The interface displays a real review using the configured account and model. This integration has not yet been tested with a real provider. |
+
+## Evaluation quality
+
+The next phase needs new essays reviewed by humans, agreed criteria, and comparisons with and without references. Reader agreement, quote accuracy, stability, and usefulness of suggestions must be measured. Recognizing examples already used in system design does not validate the system.
+
+Individual probabilities and comparisons with complete profiles need additional data and their own validation, described in [Data and probabilities](data_and_probabilities.md). They are not enabled merely because the other tests pass.

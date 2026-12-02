@@ -1,27 +1,27 @@
-# Notas y GPA
+# Grades and GPA
 
-El formulario conserva la calificación original y su escala. El cálculo de GPA es local, separado de la nota del essay y de cualquier probabilidad de admisión.
+The form preserves the original grade and its scale. GPA calculations happen locally and are separate from the essay score and any admission probability.
 
-| Sistema elegido | Tratamiento |
+| Selected system | Treatment |
 |---|---|
-| Notas argentinas sobre 10 | Conserva el promedio y no inventa una equivalencia a GPA. |
-| Notas sobre 100 | Conserva el promedio; una escala porcentual no identifica por sí sola la tabla del colegio. |
-| GPA informado sobre 4 | Valida el rango y muestra el GPA declarado, sin recalcularlo. |
-| Materias con letras estadounidenses | Aplica A=4, B=3, C=2, D=1 y F=0, y calcula un promedio orientativo. |
-| Otra escala | Conserva la nota y la descripción aportadas. |
+| Argentine grades out of 10 | Preserves the average without inventing a GPA equivalent. |
+| Grades out of 100 | Preserves the average; a percentage scale alone does not identify the school's conversion table. |
+| Reported GPA out of 4 | Validates the range and displays the stated GPA without recalculating it. |
+| Courses with U.S. letter grades | Uses A=4, B=3, C=2, D=1, and F=0 to calculate an illustrative GPA. |
+| Another scale | Preserves the grade and the description supplied. |
 
-La tabla de letras procede del [ejemplo general de College Board](https://bigfuture.collegeboard.org/plan-for-college/get-started/how-to-calculate-gpa-4.0-scale). No representa necesariamente la regla de cada colegio. [MIT pide mantener las notas originales cuando el colegio no calcula GPA](https://mitadmissions.org/help/faq/class-rank-gpa/).
+The letter table comes from [College Board's general example](https://bigfuture.collegeboard.org/plan-for-college/get-started/how-to-calculate-gpa-4.0-scale). It does not necessarily represent every school's rules. [MIT asks applicants to keep their original grades when their school does not calculate GPA](https://mitadmissions.org/help/faq/class-rank-gpa/).
 
-Para materias compatibles, se usa:
+For compatible courses, the formula is:
 
 ```text
-GPA orientativo = suma(puntos por materia × créditos) / suma(créditos)
+Illustrative GPA = sum(course grade points × credits) / sum(credits)
 ```
 
-Sin créditos, cada materia pesa 1. No se agregan puntos por AP, IB u honors. El resultado usa dos decimales; el informe identifica el método y los supuestos. Una materia sin calificación no se interpreta como cero. Por ejemplo, A y B con igual peso producen 3,50/4,00.
+If credits are omitted, each course has a weight of 1. No extra points are added for AP, IB, or honors. The result uses two decimal places, and the report identifies the method and assumptions. A course with a pending grade is preserved and prevents a partial GPA from being calculated; it is not counted as zero or silently omitted. For example, equally weighted A and B grades produce 3.50/4.00.
 
-El código acepta hasta 50 materias. El colegio debe confirmar cualquier equivalencia distinta, incluidas letras con signos más o menos. Un GPA ponderado que puede superar 4 no debe ingresarse como si estuviera en la escala de 0 a 4: se puede conservar mediante la opción de otra escala.
+The application accepts up to 50 courses. A school must confirm any other equivalence, including plus and minus grades. A weighted GPA that can exceed 4 should not be entered as if it were on a 0–4 scale; preserve it using the other-scale option instead.
 
-La respuesta incluye `academic_summary` con `status`, `value`, `scale`, `method`, `reason`, `course_count`, `total_credits` y `source_url`. Los estados son `reported`, `calculated`, `not_converted` y `missing`. Los objetos anteriores con solo `grades.value` y `grades.scale` siguen siendo aceptados.
+The response includes `academic_summary` with `status`, `value`, `scale`, `method`, `reason`, `course_count`, `total_credits`, and `source_url`. The statuses are `reported`, `calculated`, `not_converted`, and `missing`. Older objects containing only `grades.value` and `grades.scale` remain supported.
 
-Fuentes consultadas: 1 de diciembre de 2026.
+Sources reviewed: December 1, 2026.

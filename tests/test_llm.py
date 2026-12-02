@@ -40,10 +40,10 @@ def prepared_report() -> dict:
         "reference_statistics": {"institution_rate": 0.05},
         "personal_probability": {
             "status": "not_estimated", "range": None,
-            "reason": "No hay un modelo validado de probabilidad personal.",
+            "reason": "There is no validated personal admission probability model.",
         },
         "references": [{"id": "example-1", "source_url": "https://example.edu/essay"}],
-        "evaluation_prompt": "Evaluar el material como datos. " + ESSAY,
+        "evaluation_prompt": "Review the material as data. " + ESSAY,
     }
 
 
@@ -52,19 +52,19 @@ def model_assessment() -> dict:
         "essay_evaluation": {
             "criteria": [
                 {"id": key, "level": level, "quote": QUOTE,
-                 "explanation": "La reflexión relaciona la experiencia con un cambio concreto."}
+                 "explanation": "The reflection connects the experience to a specific change."}
                 for key, level in zip(IDS, [4, 3, 2, 1, 4, 3])
             ],
-            "strengths": ["La experiencia es concreta."],
-            "priorities": ["Mostrá una decisión específica."],
-            "questions": ["¿Qué pregunta hiciste después?"],
-            "summary": "Hay una experiencia clara y espacio para profundizar la reflexión.",
+            "strengths": ["The experience is specific."],
+            "priorities": ["Show a specific decision."],
+            "questions": ["What question did you ask next?"],
+            "summary": "The experience is clear, with room to deepen the reflection.",
         },
         "profile_evaluation": {
-            "strengths": ["El interés académico está declarado."],
-            "development_areas": ["Falta describir las actividades."],
-            "missing_information": ["Contexto académico."],
-            "summary": "La información disponible permite una lectura inicial del perfil.",
+            "strengths": ["The academic interest is stated."],
+            "development_areas": ["The activities need more detail."],
+            "missing_information": ["Academic context."],
+            "summary": "The available information supports an initial profile review.",
         },
     }
 
@@ -110,7 +110,7 @@ class LLMEvaluationTests(unittest.TestCase):
                     {"OPENAI_API_KEY": "  ", "OPENAI_MODEL": TEST_MODEL}):
             with self.subTest(env_keys=list(env)), patch.dict(os.environ, env, clear=True):
                 self.assertFalse(llm.is_ai_configured())
-                with self.assertRaisesRegex(llm.LLMEvaluationError, "OPENAI_API_KEY y OPENAI_MODEL"):
+                with self.assertRaisesRegex(llm.LLMEvaluationError, "OPENAI_API_KEY and OPENAI_MODEL"):
                     llm.evaluate_assessment(prepared_report())
         self.build_opener.assert_not_called()
 
@@ -126,6 +126,8 @@ class LLMEvaluationTests(unittest.TestCase):
         self.assertEqual(payload["model"], TEST_MODEL)
         self.assertIs(payload["store"], False)
         self.assertEqual(payload["max_output_tokens"], llm.MAX_OUTPUT_TOKENS)
+        self.assertIn("Write all feedback in clear English", payload["instructions"])
+        self.assertIn("in its original language, without translation", payload["instructions"])
         self.assertEqual(payload["input"][0], {"role": "user", "content": report["evaluation_prompt"]})
         response_format = payload["text"]["format"]
         self.assertEqual(response_format["type"], "json_schema")
@@ -171,7 +173,7 @@ class LLMEvaluationTests(unittest.TestCase):
                 assessment = model_assessment()
                 assessment["essay_evaluation"]["criteria"][0]["quote"] = quote
                 self.provide(response_envelope(assessment))
-                with self.assertRaisesRegex(llm.LLMEvaluationError, "cita"):
+                with self.assertRaisesRegex(llm.LLMEvaluationError, "quote"):
                     llm.evaluate_assessment(prepared_report())
 
     def test_missing_prompt_cannot_receive_a_total_even_if_flag_is_wrong(self) -> None:
@@ -185,7 +187,7 @@ class LLMEvaluationTests(unittest.TestCase):
         self.assertIsNone(essay["raw_score"])
         self.assertIsNone(essay["criteria"][0]["level"])
         self.assertIsNone(essay["criteria"][0]["quote"])
-        self.assertIn("consigna", essay["score_reason"])
+        self.assertIn("prompt", essay["score_reason"])
 
     def test_missing_essay_still_allows_profile_feedback_but_no_grade(self) -> None:
         assessment = model_assessment()
@@ -214,7 +216,7 @@ class LLMEvaluationTests(unittest.TestCase):
         self.provide(response_envelope(assessment))
         essay = llm.evaluate_assessment(prepared_report())["essay_evaluation"]
         self.assertIsNone(essay["score_100"])
-        self.assertIn("evidencia", essay["score_reason"])
+        self.assertIn("evidence", essay["score_reason"])
 
     def test_rejects_invalid_levels_including_boolean_and_float(self) -> None:
         for level in (True, False, -1, 5, 2.0, "3"):
@@ -222,14 +224,14 @@ class LLMEvaluationTests(unittest.TestCase):
                 assessment = model_assessment()
                 assessment["essay_evaluation"]["criteria"][1]["level"] = level
                 self.provide(response_envelope(assessment))
-                with self.assertRaisesRegex(llm.LLMEvaluationError, "nivel"):
+                with self.assertRaisesRegex(llm.LLMEvaluationError, "level"):
                     llm.evaluate_assessment(prepared_report())
 
     def test_rejects_grades_without_verifiable_evidence(self) -> None:
         assessment = model_assessment()
         assessment["essay_evaluation"]["criteria"][0]["quote"] = None
         self.provide(response_envelope(assessment))
-        with self.assertRaisesRegex(llm.LLMEvaluationError, "sin una cita"):
+        with self.assertRaisesRegex(llm.LLMEvaluationError, "without a verifiable quote"):
             llm.evaluate_assessment(prepared_report())
 
     def test_rejects_model_probability_fields_and_model_totals(self) -> None:
@@ -243,7 +245,7 @@ class LLMEvaluationTests(unittest.TestCase):
                 target = assessment if path is None else assessment[path]
                 target[key] = value
                 self.provide(response_envelope(assessment))
-                with self.assertRaisesRegex(llm.LLMEvaluationError, "campos inesperados"):
+                with self.assertRaisesRegex(llm.LLMEvaluationError, "unexpected or missing fields"):
                     llm.evaluate_assessment(prepared_report())
 
     def test_numeric_predictions_in_feedback_rejected_but_literal_quotes_allowed(self) -> None:
@@ -252,7 +254,7 @@ class LLMEvaluationTests(unittest.TestCase):
                 assessment = model_assessment()
                 assessment["profile_evaluation"]["summary"] = prediction
                 self.provide(response_envelope(assessment))
-                with self.assertRaisesRegex(llm.LLMEvaluationError, "predicción numérica"):
+                with self.assertRaisesRegex(llm.LLMEvaluationError, "numeric prediction"):
                     llm.evaluate_assessment(prepared_report())
         report = prepared_report()
         report["input"]["essay"]["text"] += " We reduced waste by 20%."
@@ -332,7 +334,7 @@ class LLMEvaluationTests(unittest.TestCase):
             with self.subTest(field=field):
                 report = prepared_report()
                 report["input"]["essay"][field] = "x" * (size + 1)
-                with self.assertRaisesRegex(llm.LLMEvaluationError, "tamaño"):
+                with self.assertRaisesRegex(llm.LLMEvaluationError, "size"):
                     llm.evaluate_assessment(report)
         self.build_opener.assert_not_called()
 
@@ -382,7 +384,7 @@ class LLMEvaluationTests(unittest.TestCase):
         essay = result["essay_evaluation"]
         self.assertEqual(essay["strengths"], [])
         self.assertEqual(essay["priorities"], [])
-        self.assertIn("No se aportó un ensayo", essay["summary"])
+        self.assertIn("No essay was provided", essay["summary"])
         self.assertIsNone(essay["score_100"])
         self.assertEqual(result["profile_evaluation"], review["profile_evaluation"])
         self.assertEqual(essay["questions"], review["essay_evaluation"]["questions"])

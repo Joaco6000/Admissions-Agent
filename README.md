@@ -1,67 +1,97 @@
 # Admissions Agent
 
-Una aplicación local para revisar essays de postulación y organizar el perfil del estudiante. Combina una rúbrica explícita, referencias de escritura y comprobaciones del formulario. La evaluación con IA es opcional.
+A local application for reviewing university application essays and organizing a student's profile. It combines an explicit rubric, documented writing references, and form checks. The interface, guidance, review instructions, and documentation are in English; the student's original writing stays unchanged.
 
-**Estado:** prototipo funcional para uso formativo. La rúbrica no está calibrada con lectores humanos y no hay un modelo entrenado de probabilidades de admisión. La integración con OpenAI tiene pruebas simuladas; todavía no se probó con una cuenta y un modelo reales.
+**Status:** a working prototype for formative feedback. The rubric has not been calibrated against independent human readers, and there is no trained model of individual admission probabilities. The OpenAI integration has automated tests with simulated responses; it has not yet been tested with a real account and model.
 
-El proyecto funciona localmente y su repositorio en GitHub es privado: [Joaco6000/admissions-agent](https://github.com/Joaco6000/admissions-agent). No incluye alojamiento público.
+The application runs locally. Its GitHub repository, [Joaco6000/admissions-agent](https://github.com/Joaco6000/admissions-agent), stays **private** while the owner tests it. Public hosting is not included.
 
-## Empezar
+## Start the application
 
-Requisito: **Python 3.11 o 3.12**. El proyecto usa la biblioteca estándar de Python; no requiere instalar paquetes con `pip`, Node ni una base de datos.
+Requirement: **Python 3.11 or 3.12**. The application uses Python's standard library. You do not need `pip` packages, Node, or a database to run it.
 
-Desde la carpeta del proyecto:
+### Windows
 
-```bash
-python -m admissions_agent.server --port 8000
-```
-
-Abrí [http://127.0.0.1:8000](http://127.0.0.1:8000) en tu navegador. El servidor escucha solamente en la dirección local. Para detenerlo, usá `Ctrl+C`. Si el puerto está ocupado, elegí otro, por ejemplo `--port 8001`.
-
-En Windows, si `python` no se reconoce pero tenés Python 3.12 instalado mediante el lanzador, usá:
+Open a terminal in your cloned `admissions-agent` folder, then run:
 
 ```bash
 py -3.12 -m admissions_agent.server --port 8000
 ```
 
-La terminal debe permanecer abierta mientras usás la página. Para actualizar una copia clonada, detené el servidor con `Ctrl+C`, ejecutá `git pull --ff-only`, iniciá el servidor de nuevo y recargá el navegador.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. **Keep the terminal open and the server running** while using the application. To stop the server, press `Ctrl+C`. If the port is already in use, choose another, such as `--port 8001`, and open the matching address.
 
-### Tu perfil y tus borradores
+### macOS, Linux, or another Python installation
 
-- **Año de ingreso:** se elige en una lista. Es el año en que empezarías la universidad; las cohortes históricas se muestran por separado.
-- **Escala de notas:** elegí notas sobre 10, sobre 100, GPA sobre 4, letras estadounidenses u otra escala. Se conserva la nota original.
-- **GPA:** si ya lo informa el colegio, se registra como tal. Para materias con letras A/B/C/D/F, se calcula un promedio orientativo con créditos opcionales. Las notas internacionales no se convierten mediante una regla lineal inventada. Ver [Notas y GPA](docs/academics.md).
-- **Extracurriculares:** hasta diez actividades, con categoría, organización, rol, duración, horas por semana, semanas al año y contribución. También cuentan trabajo y responsabilidades familiares; no es necesario llenar todos los espacios.
-- **Guardar y cargar:** los botones del formulario permiten descargar un borrador JSON y recuperarlo después. También se puede cargar un informe anterior; se recuperan sus datos y se prepara un informe nuevo. Las evaluaciones importadas no se consideran verificadas.
+From the project folder:
 
-El archivo de borrador contiene el perfil y el essay. El guardado ocurre solo cuando lo solicitás. La carga se valida en el servidor local y no consulta una API de IA.
+```bash
+python -m admissions_agent.server --port 8000
+```
 
-### Preparar el análisis sin API
+Use `python3` if that is the name of your Python 3 command. The server listens only on the local address `127.0.0.1`.
 
-1. Completá el formulario con la universidad, carrera de interés y contexto que conozcas. Podés omitir el SAT/ACT y el essay para empezar.
-2. Para evaluar un texto, pegá el essay, su consigna exacta, tipo y límite de palabras.
-3. Elegí **Preparar análisis**. Se muestran los datos normalizados, comprobaciones, rúbrica, referencias pertinentes y estadísticas grupales disponibles.
-4. Usá **Copiar prompt** para trabajar con ese material en un chat, o **Descargar informe JSON** para guardar el resultado.
-5. Cuando el chat devuelva el JSON solicitado, abrí **Traer la revisión del chat**, pegalo y elegí **Validar revisión**. El programa comprueba las citas y los niveles y calcula la nota localmente, sin usar una clave de API.
+### Update an existing clone
 
-Preparar el informe no llama a un modelo ni produce una nota por sí solo. Copiar el prompt tampoco lo envía automáticamente a un chat. Si lo pegás en un servicio externo, compartís con ese servicio los datos que contiene.
+1. Stop the running server with `Ctrl+C`.
+2. In the project folder, download the latest version:
 
-La revisión pegada debe contener únicamente los objetos `essay_evaluation` y `profile_evaluation` pedidos en el prompt, sin una nota total inventada ni el informe completo descargado. Se valida contra el texto actual del formulario. Si revisaste el essay, prepará un prompt nuevo y obtené una revisión de esa versión: las citas de un borrador anterior pueden dejar de coincidir.
+   ```bash
+   git pull --ff-only
+   ```
 
-El formulario permite omitir exámenes para explorar un perfil incompleto. Eso no modifica los requisitos que pueda exigir una universidad. Una nota faltante se conserva como desconocida; nunca se reemplaza por cero.
+3. Start the server again using the command for your system.
+4. Reload the browser. On Windows, use `Ctrl+F5` if it still shows the previous interface.
 
-### Evaluar con OpenAI, opcional
+## Finish the form and get feedback
 
-Configurá estas dos variables **en el proceso del servidor**:
+The form has eight steps. Start with the information you know: target university, intended major, academic context, grades, tests, activities, and any additional context. SAT/ACT scores and an essay are optional for exploring an incomplete profile. For an essay score, include the essay, its exact application question, and an appropriate essay type; add the word limit when known.
 
-| Variable | Contenido |
+At the final step, review the summary and use the main action to continue. You can also choose **Review my details** in the sidebar to jump to that summary. The application explains the available review route:
+
+### Review with ChatGPT — no API setup needed
+
+1. Choose **Continue with ChatGPT** to prepare your review request. The heading **Your review request is ready.** appears above the next steps.
+2. Select **Copy review request**. This copies your form information, relevant references, and review instructions.
+3. Select **Open ChatGPT**, paste the copied request into the chat, and send it. Wait for the complete JSON reply requested by the instructions.
+4. Return to Admissions Agent, paste that entire reply into the reply box, and choose **Show my feedback**.
+5. Read the essay feedback, profile comments, and suggested improvements. Save the report if you want to keep it, or choose **Edit my application** to make changes and request another review.
+
+The application checks the returned JSON and exact essay quotes, then calculates the rubric score locally. No API key is needed for this route. Copying a request does not send it to ChatGPT automatically; you choose when to paste and send it.
+
+**A prepared request is not a completed review.** It contains the information needed to request feedback, along with local checks and documented references. The app displays scored feedback only after it accepts a review response. If you change the essay or profile, create and copy a new request so the feedback matches the current version.
+
+The reply must contain only the `essay_evaluation` and `profile_evaluation` objects requested in the review instructions. Do not paste a downloaded report or add a total score: the application calculates the total. The review is validated against the current form; quotes from a previous essay version may no longer match.
+
+### Review inside the application — optional API setup
+
+When the server has an OpenAI API key and a compatible model configured, the final action becomes **Get AI review**. Choosing that action sends your profile, essay, and prepared context to OpenAI and may use API credit. After the response is checked, feedback appears in the same results area. **Use ChatGPT instead** remains available and opens the guided copy-and-paste route without making an API request.
+
+The ChatGPT route remains available without an API configuration. See [Configure the optional OpenAI integration](#configure-the-optional-openai-integration) below for setup.
+
+Missing scores remain unknown rather than becoming zero. The form lets you omit exams while exploring a profile; this does not change a university's application requirements.
+
+## Your profile and drafts
+
+- **Entry year:** select the year you would start university. Historical cohorts appear separately.
+- **Grading system:** choose grades out of 10, out of 100, a GPA out of 4, U.S. letter grades, or another scale. Your original grades are preserved.
+- **GPA:** a GPA already supplied by your school is recorded as reported. For courses graded A/B/C/D/F, the app calculates an illustrative GPA using optional credits. It does not apply an invented linear conversion to international grades. See [Grades and GPA](docs/academics.md).
+- **Extracurriculars:** add up to ten activities with category, organization, role, duration, hours per week, weeks per year, and contribution. Work and family responsibilities count; you do not need to fill every slot.
+- **Save and load:** save a JSON draft to your computer and load it later. You can also load an older report to recover its form data. Loaded files are validated locally; imported feedback is not treated as a newly verified review.
+
+A **draft** contains your profile and essay so you can continue editing. A **report** records the prepared information and any accepted feedback. Neither is saved automatically. Loading a file replaces the current form only after validation, so save the current draft first if you want to keep it. Loading restores the final form summary and does not call an AI API.
+
+## Configure the optional OpenAI integration
+
+Set both variables **in the server process's environment**:
+
+| Variable | Value |
 |---|---|
-| `OPENAI_API_KEY` | Tu clave de OpenAI API. |
-| `OPENAI_MODEL` | Un identificador de modelo habilitado en tu cuenta que admita Responses API y Structured Outputs. |
+| `OPENAI_API_KEY` | Your OpenAI API key. |
+| `OPENAI_MODEL` | A model identifier enabled for your account that supports the Responses API and Structured Outputs. |
 
-No se selecciona un modelo automáticamente. Podés consultar la [guía de inicio de OpenAI](https://developers.openai.com/api/docs/quickstart) y su [documentación de Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
+The application does not choose a model automatically. See the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart) and [Structured Outputs documentation](https://developers.openai.com/api/docs/guides/structured-outputs).
 
-Ejemplo en Bash, ingresando la clave sin mostrarla en la terminal:
+Bash example that reads the key without displaying it in the terminal:
 
 ```bash
 read -rsp "OPENAI_API_KEY: " OPENAI_API_KEY
@@ -72,52 +102,50 @@ export OPENAI_MODEL
 python -m admissions_agent.server --port 8000
 ```
 
-En otras terminales, configurá las mismas variables con su mecanismo de entorno. [`.env.example`](.env.example) documenta los nombres: **la aplicación no carga archivos `.env` automáticamente**. Copiar o renombrar la plantilla no configura el servidor.
+On Windows with the Python launcher, replace the final line with `py -3.12 -m admissions_agent.server --port 8000`. In other shells, use their environment-variable mechanism. [`.env.example`](.env.example) documents the names: **the application does not load `.env` files automatically**. Copying or renaming that template does not configure the server.
 
-Después de configurar ambas variables, la interfaz habilita **Evaluar con IA**. Esa acción envía el perfil, el ensayo y el contexto preparado a OpenAI y puede consumir crédito de API. El botón de preparación sigue funcionando localmente.
+The request uses a strict JSON schema, `store: false`, a maximum of 6,000 output tokens, and a 60-second timeout. There are no automatic retries. `store: false` is not a general promise of zero provider retention; see OpenAI's [data controls](https://developers.openai.com/api/docs/guides/your-data).
 
-La solicitud usa un esquema JSON estricto, `store: false`, hasta 6.000 tokens de salida y un timeout de 60 segundos. No hay reintentos automáticos. `store: false` no debe interpretarse como una promesa general de retención cero por parte del proveedor; consultá sus [controles de datos](https://developers.openai.com/api/docs/guides/your-data).
+## What the results mean
 
-## Qué devuelve
-
-| Parte | Resultado |
+| Section | Result |
 |---|---|
-| Essay | Seis criterios con niveles de 0 a 4, citas verificables, explicación, fortalezas y hasta tres prioridades. |
-| Nota orientativa | Puntaje sobre 100 calculado por el programa a partir de los niveles y pesos. Queda pendiente si falta consigna, texto, tipo aplicable o evidencia suficiente. |
-| Perfil | Lectura cualitativa de los antecedentes declarados y la información faltante. |
-| Información académica | Nota original y un resumen de GPA informado, calculado con equivalencias explícitas o sin convertir, según corresponda. |
-| Referencias | Hasta cinco fichas elegidas por función del essay, contexto y variedad. No hay comparación automática con perfiles completos de admitidos. |
-| Estadísticas | Tasas oficiales de grupos concretos de MIT, con su cohorte y alcance original, cuando corresponda. |
-| Chances personales | `personal_probability.status = "not_estimated"` y `range = null`. |
+| Essay | Six criteria with levels from 0 to 4, verifiable quotes, explanations, strengths, and up to three priorities. |
+| Illustrative score | A score out of 100 calculated from the criterion levels and weights. It stays pending when the question, essay, applicable type, or sufficient evidence is missing. |
+| Profile | Qualitative feedback on the information provided and what is still missing. |
+| Academic information | Original grades and a GPA summary identifying a reported GPA, a calculation with explicit equivalents, or grades retained without conversion. |
+| References | Up to five records selected by essay function, context, and variety. There is no automatic comparison with complete admitted-student profiles. |
+| Statistics | Official rates for specific MIT applicant groups, with their original cohort and scope, where relevant. |
+| Personal admission probability | `personal_probability.status = "not_estimated"` and `range = null`. |
 
-Un 80/100 en la rúbrica describe el borrador según esos criterios. No equivale a una chance de admisión ni a un percentil entre admitidos.
+An 80/100 rubric score describes a draft under these criteria. It is neither an admission probability nor a percentile among admitted students.
 
-## Datos y método
+## Data and methodology
 
-La colección contiene **100 textos: 51 de Johns Hopkins, 38 de Crimson Brand Studio y 11 de siete autores de MIT**. Son fichas con procedencia, enlaces y notas breves, sin reproducir los essays íntegros. No son cien perfiles completos ni cien personas verificadas.
+The collection covers **100 texts: 51 from Johns Hopkins, 38 from Crimson Brand Studio, and 11 by seven MIT authors**. The records contain provenance, links, and short annotations; they do not reproduce the complete essays. They are not 100 complete applicant profiles or 100 verified individuals.
 
-- [Metodología y rúbricas](docs/methodology.md): pesos, escala, cálculo, límites y validación pendiente.
-- [Datos y probabilidades](docs/data_and_probabilities.md): calidad de las fuentes, archivos históricos, bases de perfiles y condiciones para una futura estimación.
-- [Notas y GPA](docs/academics.md): sistemas compatibles, fórmula y límites.
-- [Análisis de Appybara y próximos pasos](docs/product_review.md): funciones observadas y decisiones para este proyecto.
-- [Catálogo de referencias](data/essay_references.json): los 100 registros y sus URLs.
-- [Datos institucionales](data/institution_facts.json): estadísticas y reglas cargadas, con fuentes y fechas.
+- [Methodology and rubrics](docs/methodology.md): weights, scale, calculations, limits, and outstanding validation.
+- [Data and probabilities](docs/data_and_probabilities.md): source quality, archived links, profile databases, and requirements for a future estimate.
+- [Grades and GPA](docs/academics.md): supported systems, formula, and limits.
+- [Appybara review and product decisions](docs/product_review.md): observed features and priorities for this project.
+- [Reference catalog](data/essay_references.json): all 100 records and their URLs.
+- [Institutional data](data/institution_facts.json): included statistics and policies, with sources and dates.
 
-El corte documental es **1 de diciembre de 2026**. Las páginas y reglas pueden cambiar. La aplicación no navega para actualizar requisitos durante una evaluación.
+The research cutoff is **December 1, 2026**. Pages and policies may change. The application does not browse for updated requirements during an assessment.
 
-## Privacidad y archivos
+## Privacy and files
 
-El servidor no guarda automáticamente los formularios ni registra su contenido. La interfaz conserva los datos durante la sesión de la página, sin usar almacenamiento persistente del navegador. La descarga JSON es explícita y contiene el perfil y el texto aportados.
+The server does not automatically save forms or log their contents. The interface holds input during the page session without persistent browser storage. Explicit JSON downloads include the profile and writing you supplied.
 
-Evitá nombres completos, contactos, documentos o información que no haga falta para revisar el escrito. Guardá material personal de desarrollo dentro de `private/` o `local_data/`, que están excluidos de Git. También se excluyen archivos `.env`, informes descargados y patrones habituales de credenciales. `.gitignore` no elimina información que ya haya sido agregada a un repositorio.
+Avoid full names, contact details, identity documents, or information unnecessary for reviewing the writing. Keep personal development material in `private/` or `local_data/`, which Git ignores. Environment files, downloaded reports, and common credential patterns are also excluded. `.gitignore` cannot remove information already tracked in a repository.
 
-Las claves permanecen en el servidor y no se envían al navegador. Los errores del proveedor se reemplazan por mensajes públicos sin exponer su contenido. El proyecto no incluye una licencia de código abierto; los textos enlazados conservan los derechos de sus autores y editores.
+API keys stay on the server and are never sent to the browser. Provider errors are replaced with public messages that do not expose the provider's response. The project has no open-source license; linked texts remain subject to their authors' and publishers' rights.
 
-## Ejemplo y API local
+## Example and local API
 
-[`examples/profile.json`](examples/profile.json) es una **plantilla totalmente sintética**, con SAT/ACT ausentes y un essay vacío. Sirve para explorar el flujo sin usar datos de una persona real.
+[`examples/profile.json`](examples/profile.json) is a **fully synthetic template**, with no SAT/ACT scores and an empty essay. It lets you explore the workflow without using a real person's data.
 
-Con el servidor iniciado, podés preparar esa plantilla desde una terminal con `curl`:
+With the server running, prepare that example from a terminal:
 
 ```bash
 curl --request POST http://127.0.0.1:8000/api/prepare \
@@ -125,23 +153,23 @@ curl --request POST http://127.0.0.1:8000/api/prepare \
   --data-binary @examples/profile.json
 ```
 
-| Ruta | Uso |
+| Route | Purpose |
 |---|---|
-| `GET /api/config` | Informa si la IA y el modelo están configurados; no revela claves. |
-| `POST /api/prepare` | Valida el formulario y prepara el informe local. |
-| `POST /api/evaluate` | Prepara y evalúa con el proveedor si está configurado. |
-| `POST /api/validate-review` | Valida el JSON obtenido en un chat y calcula el puntaje local, sin API. |
+| `GET /api/config` | Reports whether AI and a model are configured without revealing keys. |
+| `POST /api/prepare` | Validates the form and prepares the local report and review request. |
+| `POST /api/evaluate` | Prepares and reviews with the provider when configured. |
+| `POST /api/validate-review` | Validates a chat reply and calculates the score locally, without an API call. |
 
-`/api/prepare` y `/api/evaluate` reciben el mismo objeto con `profile` y `essay`. `/api/validate-review` recibe `{ "payload": { "profile": {}, "essay": {} }, "review": {} }`, donde `review` es la evaluación con las dos claves pedidas en el prompt. El resultado de esta última ruta se identifica con `evaluation_mode: "chat"`.
+`/api/prepare` and `/api/evaluate` receive the same object containing `profile` and `essay`. `/api/validate-review` receives `{ "payload": { "profile": {}, "essay": {} }, "review": {} }`, where `review` contains the two evaluation keys requested in the instructions. Its result uses `evaluation_mode: "chat"`.
 
-El ejemplo muestra el formato del formulario. El SAT total, si se aporta, debe estar entre 400 y 1600 en incrementos de 10; omitirlo o usar `null` conserva su ausencia.
+A supplied SAT total must be from 400 to 1600 in increments of 10; leaving it out or using `null` preserves it as missing.
 
-## Pruebas
+## Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Las pruebas cubren la validación de entradas, las rúbricas, las estadísticas grupales, el servidor y el adaptador de IA. El transporte de OpenAI se simula: no requieren claves ni hacen solicitudes reales a su API. GitHub Actions ejecuta la suite con Python 3.11 y 3.12 cuando el proyecto se aloja en un repositorio.
+The tests cover input validation, rubrics, group statistics, the server, and the AI adapter. OpenAI transport is simulated: tests need no keys and make no real API requests. GitHub Actions is configured to run the suite with Python 3.11 and 3.12.
 
-La suite comprueba el comportamiento del software. No demuestra que la revisión literaria coincida con lectores expertos ni que mejore decisiones de admisión. Esa evaluación se describe como trabajo pendiente en la metodología.
+Software tests do not establish agreement with expert readers or an improvement in admission outcomes. The separate evaluation plan is documented in the methodology. Browser and real-provider testing are tracked in [Testing](docs/testing.md).

@@ -1,4 +1,4 @@
-"""Herramientas formativas para revisar postulaciones universitarias."""
+"""Formative tools for reviewing university applications."""
 
 from .core import ValidationError, prepare_assessment, weighted_score
 

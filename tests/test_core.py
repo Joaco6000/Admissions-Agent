@@ -90,7 +90,20 @@ class CoreTests(unittest.TestCase):
         result = core.prepare_assessment(payload)
         self.assertFalse(result["essay_meta"]["scoring_allowed"])
         self.assertEqual(result["input"]["essay"]["text"], payload["essay"]["text"])
-        self.assertIn("Sin consigna, prompt_fit debe ser null", result["evaluation_prompt"])
+        self.assertIn("Without a prompt, prompt_fit must be null", result["evaluation_prompt"])
+
+    def test_english_feedback_instructions_preserve_original_language_input(self):
+        payload = self.payload()
+        payload["essay"].update(
+            text="Aprendí a escuchar.\nDespués volví a intentarlo.",
+            prompt="Describí algo que aprendiste.",
+        )
+        result = core.prepare_assessment(payload)
+        instructions, prompt_json = result["evaluation_prompt"].split("INPUT_JSON:\n", 1)
+        self.assertIn("Write all feedback in clear English", instructions)
+        self.assertIn("Preserve original essay quotes exactly", instructions)
+        self.assertEqual(json.loads(prompt_json)["input"]["essay"], payload["essay"])
+        self.assertEqual(result["input"]["essay"], payload["essay"])
 
     def test_empty_payload_is_a_valid_unscored_start(self):
         result = core.prepare_assessment({})
@@ -213,7 +226,7 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(payload, original)
         self.assertEqual(result["input"]["profile"]["activities"], [activity])
         self.assertEqual(result["profile_summary"]["activities"], [activity])
-        prompt_data = json.loads(result["evaluation_prompt"].split("DATOS_JSON:\n", 1)[1])
+        prompt_data = json.loads(result["evaluation_prompt"].split("INPUT_JSON:\n", 1)[1])
         self.assertEqual(prompt_data["input"]["profile"]["activities"], [activity])
         self.assertIsNone(result["personal_probability"]["range"])
 

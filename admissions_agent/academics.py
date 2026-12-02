@@ -24,20 +24,20 @@ def parse_grade_number(value: Any) -> Decimal | None:
     if value is None or value == "":
         return None
     if isinstance(value, bool) or not isinstance(value, (str, int, float)):
-        raise ValueError("La calificación debe ser un número finito.")
+        raise ValueError("The grade must be a finite number.")
     if isinstance(value, str):
         value = value.strip()
         if not value:
             return None
         if not _DECIMAL_TEXT.fullmatch(value):
-            raise ValueError("Usá una calificación numérica, con punto o coma decimal.")
+            raise ValueError("Enter a numeric grade, using a decimal point or comma.")
         value = value.replace(",", ".")
     try:
         number = Decimal(str(value))
     except InvalidOperation:
-        raise ValueError("La calificación debe ser un número finito.") from None
+        raise ValueError("The grade must be a finite number.") from None
     if not number.is_finite():
-        raise ValueError("La calificación debe ser un número finito.")
+        raise ValueError("The grade must be a finite number.")
     return number
 
 
@@ -50,12 +50,12 @@ def validate_grade_system(grades: dict, errors: list[str]) -> None:
             stated_scale = parse_grade_number(grades.get("scale"))
         except ValueError:
             # Descriptive school scales remain original text; do not guess a
-            # maximum from fragments such as "0 a 4" or "aprobado con 6".
+            # maximum from fragments such as "0 to 4" or "6 is a passing grade".
             stated_scale = None
         if stated_scale is not None and stated_scale != Decimal(maximum):
             errors.append(
-                f"profile.grades.scale: el sistema seleccionado usa una escala máxima de {maximum}. "
-                "Si tu colegio usa otra escala, elegí otro sistema de calificaciones para conservarla sin convertirla."
+                f"profile.grades.scale: the selected system uses a maximum scale of {maximum}. "
+                "If your school uses a different scale, choose another grading system to preserve it without conversion."
             )
         try:
             number = parse_grade_number(grades.get("value"))
@@ -63,9 +63,9 @@ def validate_grade_system(grades: dict, errors: list[str]) -> None:
             errors.append("profile.grades.value: " + str(exc))
         else:
             if number is not None and not Decimal(0) <= number <= Decimal(maximum):
-                errors.append(f"profile.grades.value debe estar entre 0 y {maximum} para la escala seleccionada.")
+                errors.append(f"profile.grades.value must be between 0 and {maximum} for the selected scale.")
     if grades.get("courses") and system != "us_letters":
-        errors.append("Las materias con letras requieren seleccionar el sistema us_letters.")
+        errors.append("Letter-graded courses require the us_letters grading system.")
 
 
 def summarize_grades(grades: dict) -> dict:
@@ -75,18 +75,18 @@ def summarize_grades(grades: dict) -> dict:
     summary = {
         "status": "missing", "value": None, "scale": 4.0,
         "method": "no_grade_available",
-        "reason": "Todavía no hay notas suficientes para informar o calcular un GPA.",
+        "reason": "There are not enough grades to report or calculate a GPA yet.",
         "course_count": len(courses), "total_credits": None, "source_url": None,
     }
     if system == "us_letters":
         if not courses:
-            summary["reason"] = "Agregá las notas por materia para calcular un GPA orientativo. No se convierte un promedio global por letra."
+            summary["reason"] = "Add individual course grades to calculate an illustrative GPA. An overall letter average is not converted."
             return summary
         pending_grades = sum(not course.get("grade") for course in courses)
         if pending_grades:
             summary.update(
                 method="pending_course_grades",
-                reason=f"Falta la nota de {pending_grades} materia(s); no se calcula un GPA parcial.",
+                reason=f"{pending_grades} course grade(s) are missing; a partial GPA is not calculated.",
             )
             return summary
         total_points = Decimal(0)
@@ -102,13 +102,13 @@ def summarize_grades(grades: dict) -> dict:
             total_credits += weight
         result = (total_points / total_credits).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         reason = (
-            "GPA orientativo calculado materia por materia con A=4, B=3, C=2, D=1 y F=0. "
-            "Se pondera por créditos; no añade bonificaciones por materias avanzadas y no reemplaza el cálculo oficial del colegio."
+            "Illustrative GPA calculated course by course with A=4, B=3, C=2, D=1, and F=0. "
+            "It is weighted by credits, adds no bonus points for advanced courses, and does not replace your school's official calculation."
         )
         if default_credits == len(courses):
-            reason += " No se informaron créditos: todas las materias pesan igual (1 por materia)."
+            reason += " No credits were provided: all courses have equal weight (1 per course)."
         elif default_credits:
-            reason += f" En {default_credits} materia(s) sin créditos informados se usó un peso de 1."
+            reason += f" A weight of 1 was used for {default_credits} course(s) without reported credits."
         summary.update(
             status="calculated", value=float(result), method="illustrative_letter_credit_average",
             reason=reason, total_credits=float(total_credits), source_url=LETTER_SCALE_SOURCE,
@@ -122,15 +122,15 @@ def summarize_grades(grades: dict) -> dict:
         number = parse_grade_number(original_value)
         summary.update(
             status="reported", value=float(number), method="user_reported_4_0",
-            reason="GPA informado por el usuario en una escala de 0 a 4. Se conserva sin conversión ni bonificaciones añadidas.",
+            reason="User-reported GPA on a 0 to 4 scale. It is preserved without conversion or added bonus points.",
         )
         return summary
     summary.update(
         status="not_converted", method="original_scale_preserved",
         reason=(
-            "Se conserva la nota en su escala original. No hay una equivalencia universal para convertir "
-            "un promedio sobre 10, sobre 100 u otra escala a GPA. Para MIT, si el colegio no calcula GPA, "
-            "la indicación es no convertir las notas."
+            "The grade is preserved on its original scale. There is no universal equivalence for converting "
+            "an average out of 10, out of 100, or on another scale to GPA. For MIT, if your school does not calculate a GPA, "
+            "the instruction is to leave your grades unconverted."
         ),
         source_url=INTERNATIONAL_GRADE_SOURCE,
     )

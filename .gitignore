@@ -1,4 +1,4 @@
-# Python y entornos locales
+# Python and local environments
 __pycache__/
 *.py[cod]
 .venv/
@@ -14,7 +14,7 @@ build/
 dist/
 *.egg-info/
 
-# Variables de entorno, credenciales y claves
+# Environment variables, credentials, and keys
 .env
 .env.*
 !.env.example
@@ -24,7 +24,7 @@ credentials*.json
 secrets*.json
 token*.txt
 
-# Essays, perfiles e informes personales de desarrollo
+# Personal essays, profiles, and development reports
 private/
 local_data/
 uploads/
@@ -35,12 +35,14 @@ exports/
 *.local.json
 admissions-informe-*.json
 admissions-borrador-*.json
+admissions-report-*.json
+admissions-draft-*.json
 *.sqlite
 *.sqlite3
 *.db
 *.log
 
-# Archivos locales del editor o sistema
+# Local editor and system files
 .DS_Store
 Thumbs.db
 .idea/

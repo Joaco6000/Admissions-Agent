@@ -29,7 +29,7 @@
           "admitted": 1299,
           "status": "initial_offers_before_waitlist_resolution",
           "source_url": "https://mitadmissions.org/blogs/entry/mit-regular-action-decisions-now-available-online-2026/",
-          "note": "Ofertas al día del anuncio; no presentar como resultado final de la lista de espera."
+          "note": "Offers as of the announcement date; do not present this as the final outcome after waitlist decisions."
         },
         {
           "id": "mit_2029_all",
@@ -41,7 +41,7 @@
           "admitted": 1334,
           "status": "published_official_statistics",
           "source_url": "https://mitadmissions.org/apply/process/stats/",
-          "note": "Tasa del conjunto de postulantes de esta cohorte."
+          "note": "Admission rate for the full applicant pool in this cohort."
         },
         {
           "id": "mit_2029_international",
@@ -53,7 +53,7 @@
           "admitted": 136,
           "status": "published_official_statistics",
           "source_url": "https://mitadmissions.org/apply/process/stats/",
-          "note": "Referencia histórica internacional; no es una probabilidad individual."
+          "note": "Historical international applicant rate; not an individual probability."
         },
         {
           "id": "mit_2029_domestic",
@@ -65,7 +65,7 @@
           "admitted": 1198,
           "status": "published_official_statistics",
           "source_url": "https://mitadmissions.org/apply/process/stats/",
-          "note": "Ciudadanos estadounidenses y residentes permanentes, según la definición de MIT."
+          "note": "U.S. citizens and permanent residents, as defined by MIT."
         }
       ]
     }

@@ -25,9 +25,9 @@
     "sponsored_publisher_collection": "https://www.thecrimson.com/topic/sponsored-successful-harvard-essays-2024/"
   },
   "evidence_definitions": {
-    "institutional_collection": "La oficina de admisiones presenta los ejemplos como escritos por estudiantes admitidos.",
-    "publisher_claim": "Admisión atribuida por el editor patrocinado; no verificada independientemente.",
-    "institutional_author_affiliation": "Autor vinculado con MIT en su blog institucional; observaciones personales, no dictamen del comité."
+    "institutional_collection": "The admissions office presents these examples as essays written by admitted students.",
+    "publisher_claim": "Admission is attributed by the sponsored publisher and has not been independently verified.",
+    "institutional_author_affiliation": "The author is affiliated with MIT on its institutional blog; these are personal observations, not the committee's assessment."
   },
   "excluded": [
     {
@@ -67,14 +67,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Muestra persistencia mediante dos viajes y convierte la escucha en una acción concreta sobre el agua potable.",
-      "evidence_paraphrase": "Tras volver al barco, empieza ayudando en tareas cotidianas, documenta historias y desarrolla investigación y gestiones sobre agua segura.",
-      "limitation": "La experiencia y el acceso familiar al barco son particulares; el valor transferible es la reflexión y la acción, no lo extraordinario del escenario.",
+      "strength": "Shows persistence across two trips and turns listening into concrete action on safe drinking water.",
+      "evidence_paraphrase": "After returning to the ship, the writer starts by helping with everyday tasks, records people's stories, and undertakes research and advocacy on safe water.",
+      "limitation": "The experience and family access to the ship are specific to this writer; the transferable strengths are reflection and action, not the extraordinary setting.",
       "features": [
-        "persistencia",
-        "escena",
-        "acción",
-        "comunidad"
+        "persistence",
+        "scene",
+        "action",
+        "community"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -99,13 +99,13 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Una metáfora sostenida conecta conocimiento botánico con una reflexión matizada sobre apoyo e independencia.",
-      "evidence_paraphrase": "Contrasta distintas raíces y vulnerabilidades de árboles para pensar su confianza, sus pares y su desarrollo individual.",
-      "limitation": "Una metáfora extensa puede ocultar acciones personales si otro texto no la vincula con experiencias; no exigir esta estructura.",
+      "strength": "A sustained metaphor connects botanical knowledge with nuanced reflection on support and independence.",
+      "evidence_paraphrase": "Contrasts different tree roots and vulnerabilities to consider confidence, peers, and individual development.",
+      "limitation": "An extended metaphor can obscure personal actions if it is not tied to experience; this structure should not be required.",
       "features": [
-        "metáfora",
-        "reflexión",
-        "interdisciplinariedad"
+        "metaphor",
+        "reflection",
+        "interdisciplinary thinking"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -130,14 +130,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Transforma una tarea común en un cambio observable de perspectiva, sostenido por objetos precisos y decisiones.",
-      "evidence_paraphrase": "La donación de pertenencias y el espacio destinado a nuevos intereses enlazan el armario con su apertura a pacientes y clientes.",
-      "limitation": "El motivo de ordenar objetos no garantiza profundidad: otro ensayo necesitará mostrar qué cambió y por qué.",
+      "strength": "Turns an ordinary task into an observable change in perspective, supported by specific objects and decisions.",
+      "evidence_paraphrase": "Donating belongings and making room for new interests connect the closet to greater openness toward patients and customers.",
+      "limitation": "The motif of organizing belongings does not guarantee depth: another essay still needs to show what changed and why.",
       "features": [
-        "objeto",
-        "detalle",
-        "crecimiento",
-        "acción"
+        "object",
+        "detail",
+        "growth",
+        "action"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -162,14 +162,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Las tareas rurales progresivas sostienen una reflexión sobre el respeto entre comunidades sin esconder su posición privilegiada.",
-      "evidence_paraphrase": "Recoger piñas, conducir el tractor y trabajar con ganado preceden a su comparación entre Chicago y Mississippi.",
-      "limitation": "No convertir una mirada entre dos comunidades en generalizaciones sobre todas las personas urbanas o rurales.",
+      "strength": "Progressively demanding farm tasks support reflection on respect between communities without concealing the writer's privileged position.",
+      "evidence_paraphrase": "Picking up pine cones, driving a tractor, and working with cattle precede a comparison between Chicago and Mississippi.",
+      "limitation": "A perspective on two communities should not become a generalization about all urban or rural people.",
       "features": [
-        "perspectiva",
-        "detalle",
-        "comunidad",
-        "contexto"
+        "perspective",
+        "detail",
+        "community",
+        "contextual background"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -194,14 +194,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Un hobby cotidiano integra experimentación, atención a otras personas y pertenencia cultural con acciones específicas.",
-      "evidence_paraphrase": "Prepara una segunda tanda vegana para el club y comparte recetas familiares con un amigo; vuelve al regalo del comienzo.",
-      "limitation": "La estructura circular y el tema gastronómico son recursos opcionales; lo valioso es el vínculo demostrado entre interés y conducta.",
+      "strength": "An everyday hobby brings together experimentation, care for others, and cultural belonging through specific actions.",
+      "evidence_paraphrase": "Makes a second, vegan batch for the club and shares family recipes with a friend; returns to the gift introduced at the beginning.",
+      "limitation": "The circular structure and food theme are optional devices; the demonstrated connection between interest and behavior is what matters.",
       "features": [
         "hobby",
-        "curiosidad",
-        "inclusión",
-        "estructura circular"
+        "curiosity",
+        "inclusion",
+        "circular structure"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -226,14 +226,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "La escena inicial de vulnerabilidad permite ver un cambio que culmina en ayudar a otra estudiante.",
-      "evidence_paraphrase": "Pasa de no acercar el micrófono a la boca a animar a una compañera que no cree poder ser presidenta.",
-      "limitation": "No imponer que todo relato de timidez termine en un cargo formal; el aprendizaje puede existir sin reconocimiento externo.",
+      "strength": "The vulnerable opening scene makes a change visible, culminating in helping another student.",
+      "evidence_paraphrase": "Moves from being unable to bring the microphone to her mouth to encouraging a classmate who doubts she could become president.",
+      "limitation": "Not every account of shyness needs to end in a formal leadership role; learning can happen without external recognition.",
       "features": [
-        "vulnerabilidad",
-        "crecimiento",
-        "liderazgo",
-        "escena"
+        "vulnerability",
+        "growth",
+        "leadership",
+        "scene"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -258,14 +258,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Une detalles personales de apariencia con decisiones concretas que amplían su participación escolar.",
-      "evidence_paraphrase": "La audición como presentadora del tiempo evoluciona hacia informes propios, bromas y más conexiones con sus compañeros.",
-      "limitation": "Un motivo visual llamativo no sustituye el desarrollo del cambio; tampoco debe premiarse la popularidad por sí misma.",
+      "strength": "Connects personal details about appearance with concrete decisions that broaden school participation.",
+      "evidence_paraphrase": "An audition as a weather presenter develops into original reports, jokes, and stronger connections with classmates.",
+      "limitation": "A striking visual motif does not replace the development of change; popularity alone should not earn credit either.",
       "features": [
-        "voz",
-        "detalle",
-        "crecimiento",
-        "participación"
+        "voice",
+        "detail",
+        "growth",
+        "participation"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -290,13 +290,13 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Muestra curiosidad intelectual mediante preguntas reales y un proceso creativo prolongado que cruza disciplinas.",
-      "evidence_paraphrase": "Para construir un mapa investiga tectónica, imperios y comunicación entre especies; reconoce fallos del resultado y planes de mejora.",
-      "limitation": "La abundancia de campos no debe convertirse en una lista de intereses: la conexión entre pregunta y proyecto es lo que sostiene el texto.",
+      "strength": "Shows intellectual curiosity through genuine questions and a sustained creative process that crosses disciplines.",
+      "evidence_paraphrase": "Researches tectonics, empires, and communication between species to build a map; acknowledges shortcomings and plans improvements.",
+      "limitation": "The range of subjects should not become a list of interests: the connection between the question and the project sustains the essay.",
       "features": [
-        "curiosidad",
-        "proceso",
-        "interdisciplinariedad",
+        "curiosity",
+        "process",
+        "interdisciplinary thinking",
         "hobby"
       ],
       "link_status": "source_read",
@@ -322,14 +322,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Explica una manera propia de pensar y la conecta con enseñanza y participación social.",
-      "evidence_paraphrase": "Diseña problemas visuales para compañeros y convierte el razonamiento matemático en actividades de educación cívica.",
-      "limitation": "Los cargos y proyectos solo aportan cuando revelan la forma de pensar; la acumulación de logros no debe reemplazarla.",
+      "strength": "Explains a distinctive way of thinking and connects it with teaching and civic participation.",
+      "evidence_paraphrase": "Designs visual problems for classmates and turns mathematical reasoning into civic education activities.",
+      "limitation": "Roles and projects help only when they reveal how the writer thinks; accumulating achievements should not replace that insight.",
       "features": [
-        "curiosidad",
-        "enseñanza",
-        "interdisciplinariedad",
-        "acción"
+        "curiosity",
+        "teaching",
+        "interdisciplinary thinking",
+        "action"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -354,14 +354,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Relaciona un motivo cotidiano con adaptación cultural e interés por la diplomacia.",
-      "evidence_paraphrase": "La sal atraviesa recuerdos de cocina, adaptación a otra comunidad y su participación en UNICEF y educación cívica.",
-      "limitation": "Los saltos entre salud, cultura y activismo pueden volverse demasiado abstractos si otra versión no explica las conexiones.",
+      "strength": "Connects an everyday motif with cultural adaptation and an interest in diplomacy.",
+      "evidence_paraphrase": "Salt links memories of cooking, adaptation to another community, and participation in UNICEF and civic education.",
+      "limitation": "Moves between health, culture, and activism can become too abstract if the connections are not explained.",
       "features": [
-        "metáfora",
-        "perspectiva",
-        "servicio",
-        "interés académico"
+        "metaphor",
+        "perspective",
+        "service",
+        "academic interest"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -386,14 +386,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Da contexto familiar a la gestión de responsabilidades y conecta intereses diversos mediante una idea central.",
-      "evidence_paraphrase": "Limpieza, apoyo familiar, patinaje, teatro y proyectos audiovisuales se reúnen bajo el equilibrio y la organización del tiempo.",
-      "limitation": "Su enumeración final no justifica que todo essay deba incluir muchas actividades; conviene comprobar que añade reflexión a la lista curricular.",
+      "strength": "Gives family context to the management of responsibilities and connects varied interests through one central idea.",
+      "evidence_paraphrase": "Cleaning, family support, skating, theater, and audiovisual projects are brought together through balance and time management.",
+      "limitation": "The closing list does not mean every essay needs many activities; check that it adds reflection beyond a resume.",
       "features": [
-        "contexto",
-        "responsabilidad",
-        "estructura temática",
-        "intereses"
+        "contextual background",
+        "responsibility",
+        "thematic structure",
+        "interests"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -418,14 +418,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Presenta un cambio de creencia respaldado por una relación de colaboración específica.",
-      "evidence_paraphrase": "Reconoce que ella y su compañera de astronomía tienen habilidades diferentes y aprende a repartir trabajo y comunicarse.",
-      "limitation": "No basta declarar que trabajar en equipo es valioso; hay que mostrar cómo cambió una práctica o una idea propia.",
+      "strength": "Presents a change in belief supported by a specific collaborative relationship.",
+      "evidence_paraphrase": "Recognizes that she and her astronomy partner have different skills and learns to divide tasks and communicate.",
+      "limitation": "Simply declaring that teamwork is valuable is not enough; show how a personal practice or belief changed.",
       "features": [
-        "colaboración",
-        "reflexión",
-        "curiosidad",
-        "crecimiento"
+        "collaboration",
+        "reflection",
+        "curiosity",
+        "growth"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -450,14 +450,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Resuelve una tensión interna de forma matizada al diferenciar pertenencia y conformismo.",
-      "evidence_paraphrase": "La ropa, el código, el periódico y los proyectos de difusión conducen al descubrimiento de comunidades compartidas.",
-      "limitation": "La diversidad de proyectos podría distraer en otro texto; cada ejemplo debe sostener la tensión central.",
+      "strength": "Resolves an internal tension with nuance by distinguishing belonging from conformity.",
+      "evidence_paraphrase": "Clothing, code, the newspaper, and outreach projects lead to the discovery of shared communities.",
+      "limitation": "The variety of projects could be distracting in another essay; each example should support the central tension.",
       "features": [
-        "identidad",
-        "reflexión",
-        "comunidad",
-        "voz"
+        "identity",
+        "reflection",
+        "community",
+        "voice"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -482,14 +482,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Muestra aprendizaje técnico y servicio familiar mediante una progresión de problemas resueltos.",
-      "evidence_paraphrase": "Pasa de reparar juguetes y una valla a diseñar piezas y ayudar a reparar el diferencial de un vehículo.",
-      "limitation": "Una cronología de habilidades necesita explicar su significado personal; no premiar el costo o sofisticación de las herramientas.",
+      "strength": "Shows technical learning and support for family through a progression of problems solved.",
+      "evidence_paraphrase": "Moves from repairing toys and a fence to designing parts and helping repair a vehicle's differential.",
+      "limitation": "A chronology of skills needs to explain their personal meaning; do not reward the cost or sophistication of the tools.",
       "features": [
-        "aprendizaje",
-        "familia",
-        "resolución de problemas",
-        "detalle"
+        "learning",
+        "family",
+        "problem solving",
+        "detail"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -514,14 +514,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "La misma escena de compras cambia de significado y hace visible una evolución emocional e intelectual.",
-      "evidence_paraphrase": "Comienza calculando descuentos con su madre y, tras estudiar el idioma familiar con notas, conversa sobre recuerdos de infancia.",
-      "limitation": "No exigir dificultades económicas o identidad bicultural como condición de valor; el recurso transferible es mostrar cambios de perspectiva.",
+      "strength": "The same shopping scene changes meaning, making emotional and intellectual growth visible.",
+      "evidence_paraphrase": "Begins by calculating discounts with her mother and, after studying the family language with notes, talks about childhood memories.",
+      "limitation": "Financial hardship or bicultural identity should not be required for an essay to have value; the transferable technique is showing changes in perspective.",
       "features": [
-        "familia",
-        "estructura",
-        "identidad",
-        "reflexión"
+        "family",
+        "structure",
+        "identity",
+        "reflection"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -546,14 +546,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Defiende un interés intrínseco mostrando iteración, atención y paciencia, sin depender de premios.",
-      "evidence_paraphrase": "Resuelve mecanismos de una bicicleta y un cubo en miniatura, observa materiales cotidianos y vincula el proceso con programación.",
-      "limitation": "La conexión final con una pasantía no debe convertirse en una obligación de justificar todo hobby por prestigio profesional.",
+      "strength": "Supports an intrinsic interest through iteration, attention, and patience without relying on awards.",
+      "evidence_paraphrase": "Works out mechanisms for a miniature bicycle and cube, observes everyday materials, and connects the process with programming.",
+      "limitation": "The final connection to an internship should not imply that every hobby needs to be justified through professional prestige.",
       "features": [
         "hobby",
-        "proceso",
-        "detalle",
-        "curiosidad"
+        "process",
+        "detail",
+        "curiosity"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -578,14 +578,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Conecta dos situaciones exigentes mediante un cambio concreto en cómo interpreta la frustración.",
-      "evidence_paraphrase": "Retoma un dibujo difícil durante semanas y aplica esa paciencia a laboratorios de programación y datos de emisiones.",
-      "limitation": "La institución prestigiosa mencionada no prueba calidad; valorar la transferencia del aprendizaje.",
+      "strength": "Connects two demanding situations through a concrete change in the interpretation of frustration.",
+      "evidence_paraphrase": "Returns to a difficult drawing over several weeks and applies that patience to programming labs and emissions data.",
+      "limitation": "Mentioning a prestigious institution does not establish quality; assess how the learning transfers.",
       "features": [
-        "crecimiento",
-        "proceso",
-        "reflexión",
-        "transferencia"
+        "growth",
+        "process",
+        "reflection",
+        "transfer of learning"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -610,14 +610,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Organiza tres experiencias alrededor de una herramienta cotidiana adaptada a necesidades de grupos diferentes.",
-      "evidence_paraphrase": "Usa listas colaborativas para un equipo, una clase aislada y niños que pierden la atención en talleres.",
-      "limitation": "Las tres escenas necesitan mostrar diferencias reales; repetir el mismo logro podría volverlas redundantes.",
+      "strength": "Organizes three experiences around an everyday tool adapted to the needs of different groups.",
+      "evidence_paraphrase": "Uses collaborative playlists for a team, an isolated class, and children losing interest during workshops.",
+      "limitation": "The three scenes need to show meaningful differences; repeating the same achievement could make them redundant.",
       "features": [
-        "estructura temática",
-        "comunidad",
-        "adaptabilidad",
-        "detalle"
+        "thematic structure",
+        "community",
+        "adaptability",
+        "detail"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -642,13 +642,13 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Relaciona preguntas intelectuales ya exploradas con oportunidades académicas concretas de la universidad.",
-      "evidence_paraphrase": "Pasa de traducir textos a investigar autoras menos leídas y conecta esa búsqueda con laboratorios, cursos y clubes.",
-      "limitation": "Es un suplemento de ajuste académico: no exigir referencias institucionales en un personal statement general.",
+      "strength": "Connects intellectual questions already explored with specific academic opportunities at the university.",
+      "evidence_paraphrase": "Moves from translating texts to researching less widely read women writers, connecting that inquiry with labs, courses, and clubs.",
+      "limitation": "This is an academic fit supplement: institutional references should not be required in a general personal statement.",
       "features": [
-        "interés académico",
-        "especificidad institucional",
-        "curiosidad"
+        "academic interest",
+        "institutional specificity",
+        "curiosity"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -673,14 +673,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Explica responsabilidad y afecto mediante tareas de cuidado específicas, reconociendo también necesidades propias.",
-      "evidence_paraphrase": "Distingue señales del perro, administra cuidados cotidianos y reflexiona sobre su relación de apoyo mutuo.",
-      "limitation": "El tema de una mascota no basta: el foco debe seguir revelando al estudiante.",
+      "strength": "Explains responsibility and affection through specific caregiving tasks while also acknowledging personal needs.",
+      "evidence_paraphrase": "Recognizes the dog's signals, manages daily care, and reflects on their mutually supportive relationship.",
+      "limitation": "Writing about a pet is not enough on its own: the focus must continue to reveal the student.",
       "features": [
-        "cuidado",
-        "responsabilidad",
-        "detalle",
-        "reflexión"
+        "caregiving",
+        "responsibility",
+        "detail",
+        "reflection"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -705,14 +705,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Vincula un valor familiar, una iniciativa ambiental local y objetivos académicos concretos.",
-      "evidence_paraphrase": "Relata un sistema de retención de residuos en La Plata y propone continuar esa línea mediante recursos de Hopkins.",
-      "limitation": "Verificar la vigencia de investigadores y oportunidades antes de usar la especificidad institucional como modelo.",
+      "strength": "Connects a family value, a local environmental initiative, and specific academic goals.",
+      "evidence_paraphrase": "Describes a waste retention system in La Plata and proposes continuing that work through Hopkins resources.",
+      "limitation": "Verify that researchers and opportunities are still available before using the institutional detail as a model.",
       "features": [
-        "valores",
-        "acción",
-        "especificidad institucional",
-        "comunidad"
+        "values",
+        "action",
+        "institutional specificity",
+        "community"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -737,14 +737,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Una situación presente ordena recuerdos y deja espacio para un futuro todavía abierto.",
-      "evidence_paraphrase": "Mientras prepara la mochila, revisa decisiones deportivas, metas y el aprendizaje social de estudiar fuera.",
-      "limitation": "La metáfora del viaje no debe sustituir detalles; evitar tratar experiencias costosas como requisito.",
+      "strength": "A present-day situation organizes memories while leaving room for an open future.",
+      "evidence_paraphrase": "While packing a backpack, revisits sports decisions, goals, and the social learning involved in studying abroad.",
+      "limitation": "The journey metaphor should not replace details; avoid treating expensive experiences as a requirement.",
       "features": [
-        "metáfora",
-        "estructura",
-        "reflexión",
-        "crecimiento"
+        "metaphor",
+        "structure",
+        "reflection",
+        "growth"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -769,14 +769,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Mantiene una voz reconocible y muestra la tensión entre organización y apertura al error.",
-      "evidence_paraphrase": "Contrasta rutinas meticulosas con laboratorios imperfectos, discusiones imprevistas y escritura espontánea.",
-      "limitation": "Las analogías científicas requieren revisión factual independiente; la admisión no valida su exactitud.",
+      "strength": "Maintains a recognizable voice and shows the tension between organization and openness to mistakes.",
+      "evidence_paraphrase": "Contrasts meticulous routines with imperfect lab work, unexpected discussions, and spontaneous writing.",
+      "limitation": "Scientific analogies need independent fact-checking; admission does not validate their accuracy.",
       "features": [
-        "metáfora",
-        "voz",
-        "vulnerabilidad",
-        "reflexión"
+        "metaphor",
+        "voice",
+        "vulnerability",
+        "reflection"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -801,14 +801,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "El narrador robot sostiene humor y autocrítica; el crecimiento aparece en decisiones de colaboración.",
-      "evidence_paraphrase": "Admite una reparación equivocada, escucha al equipo y cambia su manera de liderar durante una competencia.",
-      "limitation": "El comité señala que este recurso no funciona para todos; no premiar rareza por sí sola.",
+      "strength": "The robot narrator sustains humor and self-criticism; growth appears through decisions about collaboration.",
+      "evidence_paraphrase": "Acknowledges a mistaken repair, listens to the team, and changes the approach to leadership during a competition.",
+      "limitation": "The committee notes that this device does not work for everyone; do not reward novelty alone.",
       "features": [
-        "narrador creativo",
-        "autocrítica",
-        "colaboración",
-        "acción"
+        "creative narrator",
+        "self-criticism",
+        "collaboration",
+        "action"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -833,13 +833,13 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Convierte una inseguridad en evidencia de aprendizaje colaborativo y en un criterio personal de elección universitaria.",
-      "evidence_paraphrase": "Reconoce que mejora al bailar con ayuda y enlaza esa experiencia con entornos de investigación colaborativa.",
-      "limitation": "El ajuste institucional necesita experiencias y motivaciones; mencionar colaboración sin ejemplos resultaría genérico.",
+      "strength": "Turns an insecurity into evidence of collaborative learning and a personal basis for choosing a university.",
+      "evidence_paraphrase": "Recognizes improvement in dancing with others' help and connects that experience with collaborative research environments.",
+      "limitation": "Institutional fit needs experiences and motivations; mentioning collaboration without examples would be generic.",
       "features": [
-        "colaboración",
-        "vulnerabilidad",
-        "especificidad institucional"
+        "collaboration",
+        "vulnerability",
+        "institutional specificity"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -864,14 +864,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Traslada una lección sobre puntos de vista a decisiones editoriales y escucha comunitaria.",
-      "evidence_paraphrase": "Conecta la orientación al volar con discusiones del periódico e entrevistas a personas de opiniones distintas.",
-      "limitation": "No premiar el acceso a pilotaje; evaluar cómo se explica la transferencia de perspectiva.",
+      "strength": "Applies a lesson about viewpoints to editorial decisions and listening within a community.",
+      "evidence_paraphrase": "Connects orientation while flying with newspaper discussions and interviews with people who hold different opinions.",
+      "limitation": "Do not reward access to flying lessons; assess how the transfer of perspective is explained.",
       "features": [
-        "transferencia",
-        "periodismo",
-        "perspectiva",
-        "escucha"
+        "transfer of learning",
+        "journalism",
+        "perspective",
+        "active listening"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -896,14 +896,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Desarrolla una misma forma de razonar en ajedrez, deporte e intereses intelectuales.",
-      "evidence_paraphrase": "Aprende a mirar el tablero completo y redefine su función futbolística según capacidades propias y del equipo.",
-      "limitation": "Una analogía entre actividades debe aclarar el pensamiento; no agregar ejemplos solo para mostrar variedad.",
+      "strength": "Develops the same approach to reasoning across chess, sports, and intellectual interests.",
+      "evidence_paraphrase": "Learns to see the whole chessboard and redefines a soccer role according to personal and team abilities.",
+      "limitation": "An analogy between activities should clarify the thinking; do not add examples just to show variety.",
       "features": [
-        "razonamiento",
-        "transferencia",
-        "colaboración",
-        "estructura"
+        "reasoning",
+        "transfer of learning",
+        "collaboration",
+        "structure"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -928,14 +928,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Mantiene al estudiante como centro de un recuerdo familiar y muestra una comprensión que evoluciona con los años.",
-      "evidence_paraphrase": "La regla de no hacer trampa en solitario reaparece en deporte, tareas domésticas y cerámica.",
-      "limitation": "Al escribir sobre otra persona, comprobar que las decisiones y reflexiones del estudiante sigan siendo visibles.",
+      "strength": "Keeps the student at the center of a family memory and shows understanding evolving over the years.",
+      "evidence_paraphrase": "The rule against cheating at solitaire reappears in sports, household tasks, and pottery.",
+      "limitation": "When writing about another person, check that the student's own decisions and reflections remain visible.",
       "features": [
-        "familia",
-        "valores",
-        "reflexión",
-        "detalle"
+        "family",
+        "values",
+        "reflection",
+        "detail"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -960,13 +960,13 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Explica un crecimiento gradual y creíble sin fingir una transformación total de personalidad.",
-      "evidence_paraphrase": "Reconoce que sigue siendo introvertido, pero las actividades de SquashBusters ampliaron su disposición a participar.",
-      "limitation": "Es un suplemento de comunidad y ajuste; sus referencias al campus no son requisitos universales.",
+      "strength": "Explains gradual, believable growth without pretending that the personality has completely changed.",
+      "evidence_paraphrase": "Acknowledges still being introverted, while describing how SquashBusters activities increased willingness to participate.",
+      "limitation": "This is a community and fit supplement; its campus references are not universal requirements.",
       "features": [
-        "crecimiento",
-        "comunidad",
-        "especificidad institucional"
+        "growth",
+        "community",
+        "institutional specificity"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -991,14 +991,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Reflexiona sobre la presión de encontrar una pasión y legitima una trayectoria todavía abierta.",
-      "evidence_paraphrase": "Los intentos fallidos de crochet acompañan su revisión de actividades y del deseo de tener una única dirección.",
-      "limitation": "No penalizar la exploración por falta de carrera definitiva; sí exigir claridad sobre lo aprendido.",
+      "strength": "Reflects on the pressure to find a passion and validates a direction that is still open.",
+      "evidence_paraphrase": "Unsuccessful attempts at crochet accompany a reconsideration of activities and the desire for one clear direction.",
+      "limitation": "Do not penalize exploration because a major is undecided; do require clarity about what was learned.",
       "features": [
-        "exploración",
-        "metáfora",
-        "proceso",
-        "reflexión"
+        "exploration",
+        "metaphor",
+        "process",
+        "reflection"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1023,14 +1023,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Muestra cómo cambia la relación con su identidad mediante acciones cotidianas y participación en debates.",
-      "evidence_paraphrase": "Pasa de ocultar comida familiar a compartirla y preguntar activamente por la historia filipina.",
-      "limitation": "La identidad no recibe puntos por sí misma; evaluar la profundidad y especificidad de la reflexión.",
+      "strength": "Shows a changing relationship with identity through everyday actions and participation in discussions.",
+      "evidence_paraphrase": "Moves from hiding family food to sharing it and actively asking about Filipino history.",
+      "limitation": "Identity does not earn points on its own; assess the depth and specificity of the reflection.",
       "features": [
-        "identidad",
-        "crecimiento",
-        "contexto",
-        "perspectiva"
+        "identity",
+        "growth",
+        "contextual background",
+        "perspective"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1055,14 +1055,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Usa la interpretación musical para articular autonomía frente a una etiqueta social.",
-      "evidence_paraphrase": "Añadir decisiones expresivas a una partitura le permite pensar sus gustos sin aceptar estereotipos impuestos.",
-      "limitation": "El lenguaje y las etiquetas pertenecen a esta experiencia; copiarlos puede perder contexto y voz propia.",
+      "strength": "Uses musical interpretation to express autonomy in relation to a social label.",
+      "evidence_paraphrase": "Making expressive choices in a musical score helps the writer consider personal tastes without accepting imposed stereotypes.",
+      "limitation": "The language and labels belong to this experience; copying them can lose context and individual voice.",
       "features": [
-        "identidad",
-        "metáfora",
-        "autonomía",
-        "reflexión"
+        "identity",
+        "metaphor",
+        "autonomy",
+        "reflection"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1087,14 +1087,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Una transición deportiva conduce a cambios observables de actitud en otras áreas.",
-      "evidence_paraphrase": "Pide ayuda, prueba una práctica de hockey y después escucha mejor los consejos y pregunta más en clase.",
-      "limitation": "No confundir prestigio escolar o experiencia internacional con la calidad del aprendizaje narrado.",
+      "strength": "A transition between sports leads to observable changes in attitude in other areas.",
+      "evidence_paraphrase": "Asks for help, tries a hockey practice, and later listens more carefully to advice and asks more questions in class.",
+      "limitation": "Do not confuse school prestige or international experience with the quality of the learning described.",
       "features": [
-        "adaptación",
-        "acción",
-        "transferencia",
-        "reflexión"
+        "adaptation",
+        "action",
+        "transfer of learning",
+        "reflection"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1119,14 +1119,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Una voz conversacional y detalles familiares exploran la coexistencia de precisión e improvisación.",
-      "evidence_paraphrase": "Contrasta recetas medidas con arroz familiar sin cantidades y relata experimentos fallidos de repostería.",
-      "limitation": "El humor y la forma de receta son opcionales; no premiar una apertura peculiar sin reflexión.",
+      "strength": "A conversational voice and family details explore how precision and improvisation coexist.",
+      "evidence_paraphrase": "Contrasts measured recipes with a family rice dish made without measurements and describes unsuccessful baking experiments.",
+      "limitation": "Humor and the recipe format are optional; do not reward an unusual opening without reflection.",
       "features": [
-        "voz",
+        "voice",
         "humor",
-        "familia",
-        "reflexión"
+        "family",
+        "reflection"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1151,14 +1151,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Vincula valores familiares con decisiones propias y una escena inicial que concreta la perseverancia.",
-      "evidence_paraphrase": "Conecta un cuadernillo de matemáticas difícil con lo aprendido al observar trabajo y sacrificios familiares.",
-      "limitation": "El sufrimiento no debe funcionar como moneda de puntuación; valorar interpretación, contexto y decisiones.",
+      "strength": "Connects family values with personal decisions and an opening scene that makes perseverance concrete.",
+      "evidence_paraphrase": "Links a difficult math workbook with lessons drawn from observing family work and sacrifices.",
+      "limitation": "Suffering should not be a currency for scoring; assess interpretation, context, and decisions.",
       "features": [
-        "familia",
-        "contexto",
-        "perseverancia",
-        "valores"
+        "family",
+        "contextual background",
+        "sustained perseverance",
+        "values"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1183,14 +1183,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Repite un proceso de comprensión y ejecución en tres intereses sin reducirlos a una lista.",
-      "evidence_paraphrase": "Traducir un texto, interpretar música en patinaje y coordinar retirada de una planta invasora comparten aprendizaje y acción.",
-      "limitation": "Las conexiones entre campos deben resultar explicadas, sin forzar una metáfora sobre experiencias inconexas.",
+      "strength": "Repeats a process of understanding and execution across three interests without reducing them to a list.",
+      "evidence_paraphrase": "Translating a text, interpreting music in skating, and coordinating the removal of an invasive plant all combine learning and action.",
+      "limitation": "Connections between fields need to be explained, without forcing a metaphor onto unrelated experiences.",
       "features": [
-        "transferencia",
-        "estructura",
-        "perseverancia",
-        "acción"
+        "transfer of learning",
+        "structure",
+        "sustained perseverance",
+        "action"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1215,14 +1215,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Explica cómo cambian sus preguntas y cómo varios intereses convergen en una dirección académica.",
-      "evidence_paraphrase": "La fascinación por patrones enlaza tabla periódica, matemáticas, programación y biología celular.",
-      "limitation": "No exigir precocidad ni términos técnicos; comprobar que el lector comprende la curiosidad personal.",
+      "strength": "Explains how questions change and how several interests converge toward an academic direction.",
+      "evidence_paraphrase": "A fascination with patterns connects the periodic table, mathematics, programming, and cell biology.",
+      "limitation": "Do not require precocious achievement or technical terms; check that the reader understands the personal curiosity.",
       "features": [
-        "curiosidad",
-        "interés académico",
-        "interdisciplinariedad",
-        "proceso"
+        "curiosity",
+        "academic interest",
+        "interdisciplinary thinking",
+        "process"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1247,14 +1247,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Utiliza una actividad doméstica para expresar pertenencia cultural y tolerancia a la imperfección.",
-      "evidence_paraphrase": "Los pasos para elaborar tortillas acompañan su reflexión sobre adaptación y obstáculos personales.",
-      "limitation": "La metáfora no debe reemplazar acciones concretas ni volverse un molde obligatorio para relatos culturales.",
+      "strength": "Uses a household activity to express cultural belonging and tolerance of imperfection.",
+      "evidence_paraphrase": "The steps of making tortillas accompany reflection on adaptation and personal obstacles.",
+      "limitation": "The metaphor should not replace concrete actions or become a mandatory template for cultural narratives.",
       "features": [
-        "metáfora",
-        "identidad",
-        "contexto",
-        "perseverancia"
+        "metaphor",
+        "identity",
+        "contextual background",
+        "sustained perseverance"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1279,14 +1279,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Dedica espacio a revisar su respuesta al desacuerdo y reconoce emociones que dificultan escuchar.",
-      "evidence_paraphrase": "Una visita de una amiga lleva a examinar estereotipos regionales y su modo de intervenir en discusiones.",
-      "limitation": "No puntuar acuerdo ideológico con el evaluador; analizar razonamiento, reflexión y trato de otras perspectivas.",
+      "strength": "Makes room to reconsider responses to disagreement and acknowledges emotions that make listening difficult.",
+      "evidence_paraphrase": "A friend's visit prompts an examination of regional stereotypes and the writer's approach to discussions.",
+      "limitation": "Do not score ideological agreement with the evaluator; analyze reasoning, reflection, and treatment of other perspectives.",
       "features": [
-        "perspectiva",
-        "desacuerdo",
-        "autocrítica",
-        "reflexión"
+        "perspective",
+        "disagreement",
+        "self-criticism",
+        "reflection"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1311,14 +1311,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Acompaña una escena física con un cambio específico en la estrategia de aprendizaje.",
-      "evidence_paraphrase": "Pasa de improvisar movimientos a planificar rutas, observar agarres y consultar escaladores con experiencia.",
-      "limitation": "La intensidad de la aventura no equivale a profundidad; buscar aprendizaje más allá del logro.",
+      "strength": "Pairs a physical scene with a specific change in learning strategy.",
+      "evidence_paraphrase": "Moves from improvising movements to planning routes, observing holds, and consulting experienced climbers.",
+      "limitation": "The intensity of an adventure does not equal depth; look for learning beyond the achievement.",
       "features": [
-        "escena",
-        "proceso",
-        "colaboración",
-        "aprendizaje"
+        "scene",
+        "process",
+        "collaboration",
+        "learning"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1343,14 +1343,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "El tono lúdico presenta una reflexión coherente sobre variedad de intereses y una trayectoria todavía abierta.",
-      "evidence_paraphrase": "La versatilidad de una comida permite explicar por qué le cuesta elegir una sola dirección académica.",
-      "limitation": "No exigir certeza vocacional, pero tampoco confundir una lista amplia de intereses con desarrollo.",
+      "strength": "A playful tone supports coherent reflection on varied interests and an academic direction that remains open.",
+      "evidence_paraphrase": "The versatility of a food helps explain the difficulty of choosing a single academic direction.",
+      "limitation": "Do not require certainty about a future career, but do not confuse a broad list of interests with developed reflection.",
       "features": [
-        "voz",
+        "voice",
         "humor",
-        "exploración",
-        "metáfora"
+        "exploration",
+        "metaphor"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1375,14 +1375,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Explica el significado personal de una actividad ya visible en el currículum y muestra cómo comparte lo aprendido.",
-      "evidence_paraphrase": "La práctica de debate después de dificultades del habla conduce a acompañar estudiantes más jóvenes.",
-      "limitation": "No exigir superar una discapacidad ni presentar extroversión como superior; valorar la experiencia según el propio autor.",
+      "strength": "Explains the personal meaning of an activity already visible on the resume and shows how the writer shares what was learned.",
+      "evidence_paraphrase": "Practicing debate after speech difficulties leads to supporting younger students.",
+      "limitation": "Do not require overcoming a disability or present extroversion as superior; assess the experience on the author's own terms.",
       "features": [
-        "contexto",
-        "proceso",
-        "servicio",
-        "crecimiento"
+        "contextual background",
+        "process",
+        "service",
+        "growth"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1407,14 +1407,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Un cambio de postura redefine su interés profesional a partir de escuchar otras experiencias.",
-      "evidence_paraphrase": "La participación inicialmente incómoda en un consejo juvenil cambia su atención durante voluntariado hospitalario.",
-      "limitation": "Aspirar a medicina no basta; conservar el cambio de comprensión y evitar comparaciones despectivas con terceros.",
+      "strength": "A changed viewpoint redefines a career interest through listening to other people's experiences.",
+      "evidence_paraphrase": "Initially uncomfortable participation in a youth council changes what the writer notices during hospital volunteering.",
+      "limitation": "Aspiring to medicine is not enough; retain the change in understanding and avoid disparaging comparisons with others.",
       "features": [
-        "reflexión",
-        "cambio de perspectiva",
-        "escucha",
-        "interés académico"
+        "reflection",
+        "change in perspective",
+        "active listening",
+        "academic interest"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1439,14 +1439,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Hace visible la colaboración mediante desacuerdos concretos y una estructura que sigue el trabajo conjunto.",
-      "evidence_paraphrase": "Las diferencias sobre masa, cocción y textura de empanadas llevan a negociar, probar y escuchar.",
-      "limitation": "No convertir colaboración en ausencia de conflicto; comprobar cómo se resuelven diferencias concretas.",
+      "strength": "Makes collaboration visible through specific disagreements and a structure that follows the shared work.",
+      "evidence_paraphrase": "Differences over empanada dough, cooking, and texture lead to negotiation, experimentation, and listening.",
+      "limitation": "Do not equate collaboration with an absence of conflict; examine how specific differences are resolved.",
       "features": [
-        "colaboración",
-        "estructura",
-        "detalle",
-        "proceso"
+        "collaboration",
+        "structure",
+        "detail",
+        "process"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1471,14 +1471,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Una elección de fotografía revela una revisión precisa de lo que considera impacto y expresión.",
-      "evidence_paraphrase": "Al revisar su portafolio prefiere una imagen silenciosa y reconsidera su fascinación por escenas estridentes.",
-      "limitation": "Evitar confundir grandilocuencia sobre salvar el mundo con evidencia del impacto realmente descrito.",
+      "strength": "Choosing a photograph reveals a precise reconsideration of impact and expression.",
+      "evidence_paraphrase": "While reviewing a portfolio, favors a quiet image and reconsiders a fascination with noisy scenes.",
+      "limitation": "Avoid confusing grand claims about saving the world with evidence of the impact actually described.",
       "features": [
-        "autocrítica",
-        "creatividad",
-        "perspectiva",
-        "reflexión"
+        "self-criticism",
+        "creativity",
+        "perspective",
+        "reflection"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1503,14 +1503,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Muestra que una colaboración creativa se convierte en trabajo sostenido y organización estudiantil.",
-      "evidence_paraphrase": "La escritura y práctica de un poema compartido desembocan en un club y proyectos posteriores.",
-      "limitation": "Un fragmento creativo ajeno al foco puede ocupar demasiado espacio; preservar decisiones y aportes propios.",
+      "strength": "Shows creative collaboration developing into sustained work and student organizing.",
+      "evidence_paraphrase": "Writing and rehearsing a shared poem lead to a club and later projects.",
+      "limitation": "A creative excerpt outside the main focus can take too much space; preserve the writer's decisions and contributions.",
       "features": [
-        "colaboración",
-        "creatividad",
-        "acción",
-        "comunidad"
+        "collaboration",
+        "creativity",
+        "action",
+        "community"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1535,14 +1535,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Conecta experiencias de perder con cambios observables al recibir críticas y trabajar con otras personas.",
-      "evidence_paraphrase": "Las partidas familiares reaparecen en la respuesta a derrotas deportivas y correcciones de textos durante una pasantía.",
-      "limitation": "El nombre de la organización no es el aprendizaje; valorar cómo se procesó la retroalimentación.",
+      "strength": "Connects experiences of losing with observable changes in receiving criticism and working with others.",
+      "evidence_paraphrase": "Family games reappear in responses to sports defeats and edits to writing during an internship.",
+      "limitation": "The organization's name is not the lesson; assess how the feedback was processed.",
       "features": [
-        "familia",
-        "transferencia",
-        "aprendizaje",
-        "autocrítica"
+        "family",
+        "transfer of learning",
+        "learning",
+        "self-criticism"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1567,14 +1567,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Una metáfora musical une facetas personales y proyectos que integran arte y ciencia.",
-      "evidence_paraphrase": "Un sonido accidental del saxofón conduce a explicar intereses múltiples y un video de animación con ciencia.",
-      "limitation": "La multiplicidad necesita conexiones reales; acumular identidades o logros no garantiza coherencia.",
+      "strength": "A musical metaphor connects personal facets and projects that combine art and science.",
+      "evidence_paraphrase": "An accidental saxophone sound leads to an explanation of multiple interests and a science animation video.",
+      "limitation": "Variety needs real connections; accumulating identities or achievements does not guarantee coherence.",
       "features": [
-        "metáfora",
-        "interdisciplinariedad",
-        "creatividad",
-        "voz"
+        "metaphor",
+        "interdisciplinary thinking",
+        "creativity",
+        "voice"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1599,14 +1599,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Muestra la evolución de una fascinación concreta hasta un vínculo intelectual entre lenguaje y ciencia.",
-      "evidence_paraphrase": "Los juegos familiares y un cuaderno de palabras preceden al interés por vocabulario técnico y comunicación científica.",
-      "limitation": "El vocabulario complejo funciona por el tema; no debe convertirse en criterio general de excelencia.",
+      "strength": "Shows a specific fascination developing into an intellectual connection between language and science.",
+      "evidence_paraphrase": "Family games and a word notebook precede an interest in technical vocabulary and science communication.",
+      "limitation": "Complex vocabulary works because of the topic; it should not become a general criterion for excellence.",
       "features": [
-        "curiosidad",
-        "lenguaje",
-        "interdisciplinariedad",
-        "proceso"
+        "curiosity",
+        "language",
+        "interdisciplinary thinking",
+        "process"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1631,14 +1631,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Relaciona una experiencia personal con la revisión explícita de una interpretación cultural inicial.",
-      "evidence_paraphrase": "Pregunta a su familia anfitriona por un símbolo, investiga y reconsidera lo que había supuesto.",
-      "limitation": "El encuentro cultural y la discapacidad no otorgan puntos por sí solos; evaluar acciones y reflexión.",
+      "strength": "Connects a personal experience with an explicit reconsideration of an initial cultural interpretation.",
+      "evidence_paraphrase": "Asks a host family about a symbol, researches it, and reconsiders an earlier assumption.",
+      "limitation": "A cultural encounter and a disability do not earn points on their own; assess actions and reflection.",
       "features": [
-        "perspectiva",
-        "autocrítica",
-        "acción",
-        "crecimiento"
+        "perspective",
+        "self-criticism",
+        "action",
+        "growth"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1663,14 +1663,14 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": true,
-      "strength": "Conecta una dificultad personal al tocar música con una pregunta de diseño y un proyecto técnico explicado de forma comprensible.",
-      "evidence_paraphrase": "De observar a un director de orquesta pasa a diseñar una aplicación que asocia movimientos del cursor con características del sonido.",
-      "limitation": "Distinguir el trabajo en desarrollo de las funciones futuras; las aspiraciones no son logros demostrados.",
+      "strength": "Connects a personal difficulty playing music with a design question and a clearly explained technical project.",
+      "evidence_paraphrase": "Moves from observing an orchestra conductor to designing an application that links cursor movements with sound characteristics.",
+      "limitation": "Distinguish work in progress from future features; aspirations are not demonstrated achievements.",
       "features": [
-        "curiosidad",
-        "proyecto",
-        "interdisciplinariedad",
-        "proceso"
+        "curiosity",
+        "project",
+        "interdisciplinary thinking",
+        "process"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1695,12 +1695,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Danza y escritura forman una metáfora coherente.",
+      "strength": "Dance and writing form a coherent metaphor.",
       "evidence_paraphrase": null,
-      "limitation": "Faltan decisiones creativas específicas.",
+      "limitation": "Specific creative decisions are missing.",
       "features": [
-        "metáfora",
-        "creatividad"
+        "metaphor",
+        "creativity"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1725,12 +1725,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Una conversación concreta revela apertura hacia la colaboración.",
+      "strength": "A concrete conversation reveals openness to collaboration.",
       "evidence_paraphrase": null,
-      "limitation": "El cambio final se generaliza.",
+      "limitation": "The final change is described in general terms.",
       "features": [
-        "comunidad",
-        "cambio"
+        "community",
+        "change"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1755,12 +1755,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Conecta musicales específicos con ideas políticas.",
+      "strength": "Connects specific musicals with political ideas.",
       "evidence_paraphrase": null,
-      "limitation": "Predominan interpretaciones sobre acciones propias.",
+      "limitation": "Interpretation outweighs the writer's own actions.",
       "features": [
-        "curiosidad",
-        "conexiones"
+        "curiosity",
+        "connections"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1785,12 +1785,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Las galletas muestran curiosidad sin premios.",
+      "strength": "Cookies show curiosity without relying on awards.",
       "evidence_paraphrase": null,
-      "limitation": "La analogía musical queda breve.",
+      "limitation": "The musical analogy remains brief.",
       "features": [
-        "proceso",
-        "curiosidad"
+        "process",
+        "curiosity"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1815,12 +1815,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "El crochet conecta tradición, práctica y regalos.",
+      "strength": "Crochet connects tradition, practice, and gifts.",
       "evidence_paraphrase": null,
-      "limitation": "El cierre nacional resulta general.",
+      "limitation": "The closing point about the nation is general.",
       "features": [
-        "tradición",
-        "acción"
+        "tradition",
+        "action"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1845,12 +1845,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "El humor conduce a participación concreta.",
+      "strength": "Humor leads to concrete participation.",
       "evidence_paraphrase": null,
-      "limitation": "La lista final comprime experiencias.",
+      "limitation": "The final list compresses experiences.",
       "features": [
-        "voz",
-        "participación"
+        "voice",
+        "participation"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1875,12 +1875,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "El zoológico enmarca decisiones posteriores al acoso.",
+      "strength": "The zoo frames decisions made after bullying.",
       "evidence_paraphrase": null,
-      "limitation": "Falta seguimiento de esas acciones.",
+      "limitation": "Follow-up on those actions is missing.",
       "features": [
-        "agencia",
-        "estructura"
+        "agency",
+        "structure"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1905,12 +1905,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "La adaptación lingüística conecta ciencia y arte.",
+      "strength": "Adapting to a language connects science and art.",
       "evidence_paraphrase": null,
-      "limitation": "Las proyecciones futuras son amplias.",
+      "limitation": "Future plans are broad.",
       "features": [
-        "conexiones",
-        "metáfora"
+        "connections",
+        "metaphor"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1935,12 +1935,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Las llamadas concretan una relación y motivación.",
+      "strength": "Phone calls make a relationship and a motivation concrete.",
       "evidence_paraphrase": null,
-      "limitation": "Escasean escenas del trabajo escolar.",
+      "limitation": "There are few scenes of schoolwork.",
       "features": [
-        "detalle",
-        "motivación"
+        "detail",
+        "motivation"
       ],
       "link_status": "source_read",
       "analysis_attribution": "assistant_interpretation",
@@ -1965,12 +1965,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "El juicio familiar dramatiza revisión intelectual.",
+      "strength": "The family trial dramatizes an intellectual reassessment.",
       "evidence_paraphrase": null,
-      "limitation": "Faltan aprendizajes matemáticos posteriores.",
+      "limitation": "Later learning in mathematics is missing.",
       "features": [
         "humor",
-        "revisión"
+        "reassessment"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -1995,12 +1995,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "El cuidado cotidiano muestra aprendizaje afectivo.",
+      "strength": "Everyday caregiving shows emotional learning.",
       "evidence_paraphrase": null,
-      "limitation": "El cierre repite conclusiones generales.",
+      "limitation": "The ending repeats general conclusions.",
       "features": [
-        "empatía",
-        "acciones"
+        "empathy",
+        "actions"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2025,12 +2025,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "La letra recurrente organiza un duelo abierto.",
+      "strength": "A recurring letter gives structure to ongoing grief.",
       "evidence_paraphrase": null,
-      "limitation": "Sus pasiones quedan poco desarrolladas.",
+      "limitation": "The writer's passions remain underdeveloped.",
       "features": [
-        "estructura",
-        "matices"
+        "structure",
+        "nuance"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2055,11 +2055,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Contrasta etiquetas materiales con personas complejas.",
+      "strength": "Contrasts labels on material things with complex people.",
       "evidence_paraphrase": null,
-      "limitation": "La conclusión repite ideas explicadas.",
+      "limitation": "The conclusion repeats ideas already explained.",
       "features": [
-        "autoconocimiento",
+        "self-knowledge",
         "humor"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
@@ -2085,12 +2085,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Relaciona narración y biología mediante experiencias.",
+      "strength": "Connects storytelling and biology through experiences.",
       "evidence_paraphrase": null,
-      "limitation": "Muestra más consumo que creación.",
+      "limitation": "Shows more consumption than creation.",
       "features": [
-        "curiosidad",
-        "conexiones"
+        "curiosity",
+        "connections"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2115,12 +2115,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Los estilos caligráficos articulan intereses diversos.",
+      "strength": "Calligraphic styles give shape to varied interests.",
       "evidence_paraphrase": null,
-      "limitation": "La filosofía permanece abstracta.",
+      "limitation": "The philosophy remains abstract.",
       "features": [
-        "coherencia",
-        "curiosidad"
+        "coherence",
+        "curiosity"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2145,12 +2145,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Una lectura incómoda desencadena revisión personal.",
+      "strength": "An uncomfortable reading experience triggers personal reassessment.",
       "evidence_paraphrase": null,
-      "limitation": "Las generalizaciones desplazan escenas propias.",
+      "limitation": "Generalizations displace personal scenes.",
       "features": [
-        "revisión",
-        "perspectiva"
+        "reassessment",
+        "perspective"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2175,12 +2175,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "El diálogo convierte observación artística en aprendizaje.",
+      "strength": "Dialogue turns artistic observation into learning.",
       "evidence_paraphrase": null,
-      "limitation": "El salto político resulta apresurado.",
+      "limitation": "The move into politics feels rushed.",
       "features": [
-        "escena",
-        "observación"
+        "scene",
+        "observation"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2205,12 +2205,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "El metro conecta identidad e interés lingüístico.",
+      "strength": "The subway connects identity with an interest in languages.",
       "evidence_paraphrase": null,
-      "limitation": "Falta conversar con otros pasajeros.",
+      "limitation": "Conversations with other passengers are missing.",
       "features": [
-        "marco",
-        "curiosidad"
+        "framing",
+        "curiosity"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2235,12 +2235,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Conecta convivencia, compasión y respuesta concreta.",
+      "strength": "Connects living with others, compassion, and a concrete response.",
       "evidence_paraphrase": null,
-      "limitation": "Generaliza desde una familia japonesa.",
+      "limitation": "Generalizes from one Japanese family.",
       "features": [
-        "reciprocidad",
-        "acción"
+        "reciprocity",
+        "action"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2265,12 +2265,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Describe hallazgos concretos que transforman una tarea tediosa.",
+      "strength": "Describes specific discoveries that transform a tedious task.",
       "evidence_paraphrase": null,
-      "limitation": "La enumeración final dispersa el foco.",
+      "limitation": "The final list disperses the focus.",
       "features": [
-        "observación",
-        "curiosidad"
+        "observation",
+        "curiosity"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2295,12 +2295,12 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Investigar cosméticos desemboca en decisiones y proyectos propios.",
+      "strength": "Researching cosmetics leads to personal decisions and projects.",
       "evidence_paraphrase": null,
-      "limitation": "Faltan detalles del impacto atribuido.",
+      "limitation": "Details of the claimed impact are missing.",
       "features": [
-        "iniciativa",
-        "coherencia"
+        "initiative",
+        "coherence"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2325,11 +2325,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Gestionar trámites convierte gratitud familiar en acción.",
+      "strength": "Managing paperwork turns gratitude toward family into action.",
       "evidence_paraphrase": null,
-      "limitation": "El uso de desamparo resulta ambiguo.",
+      "limitation": "The use of homelessness is ambiguous.",
       "features": [
-        "responsabilidad"
+        "responsibility"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2354,11 +2354,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "La escena corporal muestra cómo afronta el miedo.",
+      "strength": "The physical scene shows how the writer confronts fear.",
       "evidence_paraphrase": null,
-      "limitation": "Las aplicaciones posteriores son principalmente promesas.",
+      "limitation": "Later applications of the lesson are mostly promises.",
       "features": [
-        "escena"
+        "scene"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2383,11 +2383,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Las contradicciones cotidianas dibujan una personalidad específica.",
+      "strength": "Everyday contradictions portray a specific personality.",
       "evidence_paraphrase": null,
-      "limitation": "Falta explicar qué aprendió de ellas.",
+      "limitation": "An explanation of what the writer learned from them is missing.",
       "features": [
-        "voz"
+        "voice"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2412,11 +2412,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Reconoce prejuicios iniciales y explica una revisión intelectual.",
+      "strength": "Acknowledges initial prejudices and explains an intellectual reassessment.",
       "evidence_paraphrase": null,
-      "limitation": "Los intereses finales siguen siendo amplios.",
+      "limitation": "The closing interests remain broad.",
       "features": [
-        "revisión"
+        "reassessment"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2441,11 +2441,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Retrato afectuoso enlazado por una gorra recurrente.",
+      "strength": "An affectionate portrait is linked by a recurring cap.",
       "evidence_paraphrase": null,
-      "limitation": "El abuelo desplaza la experiencia del postulante.",
+      "limitation": "The grandfather overshadows the applicant's experience.",
       "features": [
-        "motivo"
+        "motif"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2470,11 +2470,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Escenas concretas muestran atención e intervención personal.",
+      "strength": "Specific scenes show attentiveness and personal intervention.",
       "evidence_paraphrase": null,
-      "limitation": "La voz del niño queda secundaria.",
+      "limitation": "The child's voice remains secondary.",
       "features": [
-        "empatía"
+        "empathy"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2499,11 +2499,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "El regreso al abuelo transforma conservar en crear.",
+      "strength": "Returning to the grandfather transforms preservation into creation.",
       "evidence_paraphrase": null,
-      "limitation": "La reconciliación final ocurre demasiado rápido.",
+      "limitation": "The final reconciliation happens too quickly.",
       "features": [
-        "transformación"
+        "transformation"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2528,11 +2528,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Los patios conectan juego, experimentación y vínculos.",
+      "strength": "Courtyards connect play, experimentation, and relationships.",
       "evidence_paraphrase": null,
-      "limitation": "El cierre enumera cualidades poco desarrolladas.",
+      "limitation": "The ending lists qualities that have received little development.",
       "features": [
-        "estructura"
+        "structure"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2557,11 +2557,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Una decisión visible conduce a reflexión y servicio.",
+      "strength": "A visible decision leads to reflection and service.",
       "evidence_paraphrase": null,
-      "limitation": "La conexión médica llega demasiado tarde.",
+      "limitation": "The connection to medicine arrives too late.",
       "features": [
-        "agencia"
+        "agency"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2586,11 +2586,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Reinterpreta su nombre mediante cooperación musical concreta.",
+      "strength": "Reinterprets a name through concrete musical cooperation.",
       "evidence_paraphrase": null,
-      "limitation": "Comprime seis años en pocos ejemplos.",
+      "limitation": "Compresses six years into few examples.",
       "features": [
-        "colaboración"
+        "collaboration"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2615,11 +2615,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Contrasta ingresos con aprendizajes de iniciativas sucesivas.",
+      "strength": "Contrasts earnings with lessons from successive ventures.",
       "evidence_paraphrase": null,
-      "limitation": "El desenlace repite una moraleja conocida.",
+      "limitation": "The conclusion repeats a familiar moral.",
       "features": [
-        "iniciativa"
+        "initiative"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2644,11 +2644,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "La librería reúne curiosidad, comunidad y herencia.",
+      "strength": "The bookstore brings together curiosity, community, and heritage.",
       "evidence_paraphrase": null,
-      "limitation": "El lenguaje ornamental demora el foco.",
+      "limitation": "Ornamental language delays the focus.",
       "features": [
-        "conexiones"
+        "connections"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2673,11 +2673,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Luz y conversación familiar hacen visible su curiosidad.",
+      "strength": "Light and family conversation make curiosity visible.",
       "evidence_paraphrase": null,
-      "limitation": "La introducción teórica tarda en personalizarse.",
+      "limitation": "The theoretical introduction takes time to become personal.",
       "features": [
-        "observación"
+        "observation"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2702,11 +2702,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Del aislamiento pasa a compartir, editar y enseñar.",
+      "strength": "Moves from isolation to sharing, editing, and teaching.",
       "evidence_paraphrase": null,
-      "limitation": "El final acumula logros con rapidez.",
+      "limitation": "The ending accumulates achievements quickly.",
       "features": [
-        "progresión"
+        "progression"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2731,11 +2731,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Acciones propias prolongan el ejemplo cotidiano del padre.",
+      "strength": "Personal actions extend the father's everyday example.",
       "evidence_paraphrase": null,
-      "limitation": "El autor aparece bastante avanzado el texto.",
+      "limitation": "The author appears relatively late in the essay.",
       "features": [
-        "reciprocidad"
+        "reciprocity"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2760,11 +2760,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Una imagen persistente articula identidad y compromiso.",
+      "strength": "A persistent image gives shape to identity and commitment.",
       "evidence_paraphrase": null,
-      "limitation": "Las afirmaciones biológicas necesitan verificación.",
+      "limitation": "The biological claims need verification.",
       "features": [
-        "metáfora"
+        "metaphor"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2789,11 +2789,11 @@
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "El skatepark introduce planificación y espontaneidad.",
+      "strength": "The skatepark introduces planning and spontaneity.",
       "evidence_paraphrase": null,
-      "limitation": "El aprendizaje posterior permanece general.",
+      "limitation": "The later learning remains general.",
       "features": [
-        "contraste"
+        "contrast"
       ],
       "link_status": "cached_reference_readable_direct_url_unverified",
       "analysis_attribution": "assistant_interpretation",
@@ -2814,13 +2814,13 @@
       "essay_type": "academic_interest",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "Interés académico actual.",
+      "prompt_summary": "Current academic interest.",
       "word_limit": 100,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Conecta análisis urbano con un programa interdisciplinario concreto.",
+      "strength": "Connects urban analysis with a specific interdisciplinary program.",
       "evidence_paraphrase": null,
-      "limitation": "El cierre acumula abstracciones; el autor también lo reconoce.",
+      "limitation": "The ending accumulates abstractions, as the author also acknowledges.",
       "features": [
         "interdisciplinarity",
         "specific_fit"
@@ -2844,13 +2844,13 @@
       "essay_type": "pleasure",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "Actividad realizada por placer.",
+      "prompt_summary": "An activity pursued for pleasure.",
       "word_limit": 225,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Los experimentos culinarios revelan disfrute y convivencia familiar.",
+      "strength": "Culinary experiments reveal enjoyment and family life.",
       "evidence_paraphrase": null,
-      "limitation": "La singularidad del tema no garantiza una respuesta convincente.",
+      "limitation": "An unusual topic does not guarantee a convincing response.",
       "features": [
         "everyday_activity",
         "playful_voice"
@@ -2874,13 +2874,13 @@
       "essay_type": "community_collaboration",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "Colaborar con personas diferentes.",
+      "prompt_summary": "Collaborating with people from different backgrounds.",
       "word_limit": 225,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Muestra cómo adapta su enseñanza después de escuchar.",
+      "strength": "Shows how the writer adapts teaching after listening.",
       "evidence_paraphrase": null,
-      "limitation": "No exigir cifras de impacto para valorar el aprendizaje descrito.",
+      "limitation": "Impact numbers should not be required to value the learning described.",
       "features": [
         "listening",
         "concrete_interaction"
@@ -2904,13 +2904,13 @@
       "essay_type": "challenge",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "Situación que no salió como esperaba.",
+      "prompt_summary": "A situation that did not go as expected.",
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Ensayos fallidos y humor permiten observar decisiones prácticas.",
+      "strength": "Failed attempts and humor make practical decisions visible.",
       "evidence_paraphrase": null,
-      "limitation": "No exige convertir todo contratiempo en una transformación extraordinaria.",
+      "limitation": "Not every setback needs to become an extraordinary transformation.",
       "features": [
         "iteration",
         "humor"
@@ -2934,13 +2934,13 @@
       "essay_type": "academic_interest",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "Programa académico de MIT que le interesa.",
+      "prompt_summary": "An MIT academic program of interest.",
       "word_limit": 100,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Relaciona su escritura con asignaturas y objetivos de representación.",
+      "strength": "Connects personal writing with courses and goals for representation.",
       "evidence_paraphrase": null,
-      "limitation": "Mencionar cursos no demuestra por sí solo una conexión exclusiva con MIT.",
+      "limitation": "Mentioning courses does not by itself establish a connection unique to MIT.",
       "features": [
         "academic_fit",
         "purpose"
@@ -2964,13 +2964,13 @@
       "essay_type": "background_world",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "Entorno de origen y su influencia.",
+      "prompt_summary": "Home environment and its influence.",
       "word_limit": 250,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Una escena de actuación conduce a una reflexión sobre la función de escribir.",
+      "strength": "A performance scene leads to reflection on the purpose of writing.",
       "evidence_paraphrase": null,
-      "limitation": "La autora reconoce que explica poco cómo su entorno local la formó.",
+      "limitation": "The author acknowledges explaining little about how the local environment shaped her.",
       "features": [
         "scene_to_reflection",
         "prompt_fit_tension"
@@ -2994,13 +2994,13 @@
       "essay_type": "background_world",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "El mundo de origen.",
+      "prompt_summary": "The world the writer comes from.",
       "word_limit": 250,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Vincula un interés cotidiano con iniciativas concretas de aprendizaje.",
+      "strength": "Connects an everyday interest with concrete learning initiatives.",
       "evidence_paraphrase": null,
-      "limitation": "Su adaptación para otras universidades no produjo los mismos resultados de admisión.",
+      "limitation": "Adapting the essay for other universities did not produce the same admission outcomes.",
       "features": [
         "intellectual_curiosity",
         "everyday_interest"
@@ -3024,13 +3024,13 @@
       "essay_type": "background_world",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "Entorno de origen y aspiraciones.",
+      "prompt_summary": "Home environment and aspirations.",
       "word_limit": 250,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Articula una evolución de perspectiva mediante acciones y trabajo escolar.",
+      "strength": "Expresses an evolving perspective through actions and schoolwork.",
       "evidence_paraphrase": null,
-      "limitation": "La propia autora considera rígido el estilo final; admisión no equivale a perfección.",
+      "limitation": "The author herself finds the final style stiff; admission does not mean perfection.",
       "features": [
         "identity_reflection",
         "revision_history"
@@ -3054,13 +3054,13 @@
       "essay_type": "challenge",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "Reacción ante decepción o circunstancias difíciles.",
+      "prompt_summary": "Responding to disappointment or difficult circumstances.",
       "word_limit": 500,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Una escena delimitada sostiene el conflicto y la reacción personal.",
+      "strength": "A focused scene sustains the conflict and personal response.",
       "evidence_paraphrase": null,
-      "limitation": "El cierre generaliza en exceso, algo que la autora también reconoce.",
+      "limitation": "The ending overgeneralizes, as the author also acknowledges.",
       "features": [
         "focused_scene",
         "perseverance"
@@ -3084,13 +3084,13 @@
       "essay_type": "personal_statement",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "not_identified",
-      "prompt_summary": "Consigna exacta no reproducida.",
+      "prompt_summary": "Exact prompt not reproduced.",
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "Diálogo y gastos concretos hacen visible un contexto que las notas no explican.",
+      "strength": "Dialogue and specific expenses reveal context that grades do not explain.",
       "evidence_paraphrase": null,
-      "limitation": "La dificultad vivida no es una escala para premiar más sufrimiento.",
+      "limitation": "The hardship experienced is not a scale for rewarding greater suffering.",
       "features": [
         "context",
         "specific_detail"
@@ -3114,13 +3114,13 @@
       "essay_type": "challenge",
       "type_basis": "published_prompt_or_context",
       "prompt_status": "published_summarized",
-      "prompt_summary": "Descubrir valor tras una experiencia negativa.",
+      "prompt_summary": "Finding value after a negative experience.",
       "word_limit": null,
       "read_status": "full_text_inspected",
       "committee_comment_available": false,
-      "strength": "La memoria sensorial vuelve concreta la relación del autor con su ciudad.",
+      "strength": "Sensory memory makes the author's relationship with the city concrete.",
       "evidence_paraphrase": null,
-      "limitation": "La conclusión política desplaza parte del foco personal; el autor cuestiona su tono.",
+      "limitation": "The political conclusion shifts some of the personal focus; the author questions its tone.",
       "features": [
         "sense_of_place",
         "ambivalent_reflection"

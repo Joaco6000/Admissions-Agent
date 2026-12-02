@@ -1,140 +1,142 @@
-# Metodología de revisión
+# Review methodology
 
-Versión inicial adaptada de EssayReview v2 · Corte documental: **1 de diciembre de 2026**.
+Initial version adapted from EssayReview v2 · Research cutoff: **December 1, 2026**.
 
-Esta aplicación propone una revisión formativa del essay y una lectura cualitativa del perfil. Las rúbricas, pesos y reglas de recuperación son decisiones de diseño; no son criterios universales de admisión ni han sido calibrados con lectores humanos independientes.
+This application provides formative essay feedback and a qualitative reading of an applicant's profile. Its rubrics, weights, and reference-retrieval rules are design decisions. They are not universal admission criteria and have not been calibrated with independent human readers.
 
-La colección está en [`data/essay_references.json`](../data/essay_references.json). Sus 100 registros conservan enlaces y notas breves. El alcance y las diferencias entre fuentes se explican en [Datos y probabilidades](data_and_probabilities.md).
+The collection is stored in [`data/essay_references.json`](../data/essay_references.json). Its 100 records preserve links and short annotations. [Data and probabilities](data_and_probabilities.md) explains the scope and differences between sources.
 
-## 1. Separar las preguntas
+## 1. Separate the questions
 
-La revisión distingue cuatro cosas:
+The review distinguishes four areas:
 
-- **Calidad del borrador:** qué responde, qué información aporta y cómo la comunica según su consigna.
-- **Contexto del perfil:** antecedentes declarados, intereses, responsabilidades y datos faltantes.
-- **Referencia institucional:** requisitos o estadísticas identificados con su fuente, grupo y fecha.
-- **Probabilidad individual:** no disponible en esta versión.
+- **Draft quality:** what the essay answers, what information it contributes, and how it communicates in response to its question.
+- **Profile context:** reported background, interests, responsibilities, and missing information.
+- **Institutional reference:** requirements or statistics identified by source, applicant group, and date.
+- **Individual probability:** unavailable in this version.
 
-La nota del essay no aumenta porque el estudiante declare premios, una universidad prestigiosa o una experiencia costosa. El perfil aporta contexto; no reemplaza la evidencia textual. Un dato faltante no es un cero y el programa no convierte promedios arbitrariamente a GPA.
+The essay score does not increase because a student reports awards, a prestigious university, or an expensive experience. The profile supplies context and cannot replace textual evidence. Missing information is not zero, and averages are not arbitrarily converted into GPA.
 
-## 2. Flujo que implementa esta versión
+## 2. Implemented workflow
 
-### Recibir y normalizar
+### Receive and normalize
 
-El formulario permite informar universidad, año y tipo de ingreso, grupo de postulación, país, sistema educativo, carrera de interés, notas con su escala, exámenes opcionales, actividades y contexto. No requiere nombre, correo ni documentos.
+The form accepts university, entry year and type, applicant group, country, education system, intended major, grades and their scale, optional tests, activities, and context. It does not require a name, email, or identity documents.
 
-Para el escrito se reciben texto, consigna, tipo de essay y límite de palabras. Se conservan los párrafos y caracteres originales para comprobar citas. Los límites de entrada son 30.000 caracteres de texto y 4.000 de consigna.
+For the essay, it accepts the text, exact question, essay type, and word limit. Original paragraphs and characters are preserved so quotes can be checked. Input limits are 30,000 essay characters and 4,000 question characters.
 
-El recuento cuenta secuencias no vacías separadas por espacios. Es una comprobación local: si la plataforma de postulación cuenta de otra manera, prevalece su contador. El cumplimiento de extensión se informa por separado; no hay descuentos adicionales inventados.
+The word count counts nonempty sequences separated by whitespace. This is a local check: if the application platform counts differently, its counter takes precedence. Length compliance is reported separately, without invented additional score deductions.
 
-### Fijar una rúbrica
+### Fix the rubric
 
-El tipo de essay determina la versión y los pesos antes de pedir la evaluación. `other` recibe una rúbrica provisional y no produce una nota total. Una consigna desconocida también impide el total, aunque permita observaciones de claridad o desarrollo.
+Essay type determines the rubric version and weights before a review is requested. `other` receives a provisional rubric and cannot produce a total score. An unknown question also prevents a total, although feedback on clarity or development may still be possible.
 
-### Recuperar referencias
+### Retrieve references
 
-El selector devuelve hasta cinco fichas. Prioriza la misma función del texto, luego el contexto institucional y la variedad de recursos; limita las repeticiones de autores conocidos. Cuando no hay un ejemplo de conexión institucional, puede ofrecer uno de interés académico como función relacionada y lo identifica así.
+The selector returns up to five records. It prioritizes the same writing function, followed by institutional context and variety of techniques, while limiting repetition of known authors. When a university-fit example is unavailable, it may provide a related academic-interest example and identifies the match accordingly.
 
-La recuperación es determinista. No usa embeddings ni encuentra automáticamente perfiles equivalentes por SAT, notas o carrera. Dado que muchas consignas originales son desconocidas, la categoría de un ejemplo no demuestra que responda al mismo pedido que el estudiante.
+Retrieval is deterministic. It does not use embeddings or automatically find equivalent profiles by SAT, grades, or major. Since many original questions are unknown, an example's category does not prove it answers the same request as the student's essay.
 
-### Preparar o evaluar
+### Prepare a request and obtain a review
 
-`prepare_assessment` reúne comprobaciones, rúbrica, fichas y un prompt. Esta operación no consulta a un modelo. El usuario puede copiar el prompt y usarlo en un chat.
+`prepare_assessment` assembles checks, a rubric, reference records, and review instructions. It does not call a model or produce feedback by itself. The interface identifies this stage as **Review request ready**.
 
-Después puede pegar el JSON devuelto por el chat en **Traer la revisión del chat** y elegir **Validar revisión**. `validate_assessment(prepared, review)` aplica los mismos controles y el mismo cálculo de la ruta con API, sin leer claves ni hacer solicitudes externas. La revisión se contrasta con el formulario actual y el resultado usa `evaluation_mode: "chat"`.
+Without an API configuration, the final form action is **Continue with ChatGPT**. The app then presents three visible steps: **Copy review request**, **Open ChatGPT**, and **Show my feedback** after the user pastes the complete JSON reply. The user chooses when to send the prepared material in ChatGPT; the app does not send it automatically.
 
-La opción de IA realiza **una sola solicitud** a Responses API con ese contexto y un esquema de salida estricto. El prompt pide formar primero un diagnóstico por rúbrica y después considerar los ejemplos. Como todo el contexto está presente en una llamada, eso **no constituye una evaluación ciega ni dos lectores independientes**.
+`validate_assessment(prepared, review)` applies the same validation and calculation used for the API route without reading API keys or making external requests. The review is checked against the current form, and the result uses `evaluation_mode: "chat"`. Changes to the form make a prepared request outdated; the user must prepare a fresh request before importing a review for the changed input.
 
-El programa pide seis niveles con citas y explicaciones, una lectura del perfil y prioridades concretas. No pide un essay reescrito ni autoriza a inventar vivencias o logros.
+When the API is configured, **Get AI review** makes **one request** to the Responses API with the prepared context and a strict output schema. **Use ChatGPT instead** keeps the manual route available. The prompt asks for an initial rubric diagnosis followed by consideration of examples. Because both are present in one request, this **is not a blind assessment or two independent readers**.
 
-### Validar y calcular
+The program requests six levels with quotes and explanations, profile feedback, and concrete priorities. It asks for English feedback while preserving original essay quotes. It does not request a rewritten essay or authorize invented experiences or achievements.
 
-El adaptador verifica la estructura, los seis IDs, la escala entera, las citas literales y las listas de comentarios. Un nivel numérico necesita una cita exacta del essay actual; una ficha de referencia no puede sustituirla. Si no existe evidencia suficiente para un criterio, se usa `null`.
+### Validate and calculate
 
-Se descartan respuestas con citas inventadas, campos inesperados, números fuera de escala o puntajes globales generados por el modelo. Las respuestas incompletas y las negativas del proveedor no se convierten en una nota parcial.
+The adapter checks the structure, six criterion IDs, integer scale, literal quotes, and feedback lists. A numeric level requires an exact quote from the current essay; a reference record cannot substitute for it. A criterion with insufficient evidence uses `null`.
 
-La coincidencia literal confirma que una cita está en el texto; no demuestra que la interpretación del modelo sea acertada. La coherencia entre cita, explicación y nivel todavía necesita revisión del lector.
+Responses with fabricated quotes, unexpected fields, out-of-range numbers, or model-generated total scores are rejected. Incomplete responses and provider refusals do not become partial scores.
 
-Ambas rutas conservan las estadísticas y el estado de probabilidad del informe preparado. No permiten que el JSON del chat o del proveedor los reemplace. Si falta el ensayo, también se vacían sus fortalezas y prioridades para no presentar comentarios sin material que los sustente; el análisis del perfil puede continuar.
+An exact match establishes that a quote appears in the essay. It does not establish that the model interpreted it correctly. The relationship between the quote, explanation, and level still needs the reader's judgment.
 
-## 3. Rúbricas
+Both review routes preserve the statistics and probability status from the prepared report. Neither a chat reply nor a provider response may replace them. When no essay is provided, its strengths and priorities are cleared as well, so unsupported writing feedback is not presented; profile review may continue.
 
-Los IDs son comunes a los tres perfiles para mantener un resultado consistente. El significado del segundo criterio se adapta al propósito de la respuesta.
+## 3. Rubrics
 
-| Criterio | ID | PS-0.2 | FIT-0.2 | SHORT-0.2 |
+The criterion IDs are shared across three rubric profiles to keep the output consistent. The second criterion's meaning changes with the response's purpose.
+
+| Criterion | ID | PS-0.2 | FIT-0.2 | SHORT-0.2 |
 |---|---|---:|---:|---:|
-| Respuesta a la consigna | `prompt_fit` | 20 | 20 | 25 |
-| Reflexión o información personal pertinente | `reflection` | 25 | 30 | 25 |
-| Detalles y ejemplos | `evidence` | 20 | 20 | 20 |
-| Organización y desarrollo | `structure` | 15 | 10 | 10 |
-| Claridad del lenguaje | `clarity` | 10 | 10 | 10 |
-| Voz y especificidad personal | `voice` | 10 | 10 | 10 |
+| Response to the question | `prompt_fit` | 20 | 20 | 25 |
+| Reflection or relevant personal information | `reflection` | 25 | 30 | 25 |
+| Details and examples | `evidence` | 20 | 20 | 20 |
+| Organization and development | `structure` | 15 | 10 | 10 |
+| Language clarity | `clarity` | 10 | 10 | 10 |
+| Voice and personal specificity | `voice` | 10 | 10 | 10 |
 | **Total** | | **100** | **100** | **100** |
 
-**PS-0.2:** corresponde a `personal_statement`. La reflexión examina qué significa la experiencia, cómo piensa el autor o por qué importa. No exige una transformación extraordinaria.
+**PS-0.2:** used for `personal_statement`. Reflection considers what an experience means, how the author thinks, or why it matters. It does not require an extraordinary transformation.
 
-**FIT-0.2:** corresponde a `why_university`. El segundo criterio evalúa la conexión razonada entre los intereses propios y oportunidades pertinentes de la institución. Nombrar cursos no basta: debe entenderse su relación con el estudiante. Si el dato institucional no está verificado, se marca pendiente; no se declara falso.
+**FIT-0.2:** used for `why_university`. The second criterion evaluates a reasoned connection between the student's interests and relevant institutional opportunities. Naming courses is insufficient; their relationship to the student should be understandable. Unverified institutional information is flagged for confirmation rather than declared false.
 
-**SHORT-0.2:** corresponde a interés académico, comunidad, desafío, placer, actividad y contexto personal. El segundo criterio exige información pertinente al propósito y a la extensión. Una pregunta sobre diversión no necesita una tragedia ni una transformación vital. La longitud deseada la determina la consigna, no el nombre de la rúbrica.
+**SHORT-0.2:** used for academic interest, community, challenge, enjoyment, activity, and personal background. Its second criterion requires information relevant to the purpose and available length. A question about enjoyment does not need a tragedy or life-changing transformation. The question determines the expected length, not the rubric's name.
 
-`other` mantiene criterios generales con versión `PROVISIONAL-0.2`; sirve para una lectura inicial y deja el puntaje total sin calcular.
+`other` keeps general criteria under version `PROVISIONAL-0.2`. It supports an initial reading while leaving the total uncalculated.
 
-### Escala
+### Scale
 
-| Nivel | Interpretación de diseño |
+| Level | Intended interpretation |
 |---|---|
-| 0 | El aspecto solicitado no se demuestra o no cumple una función reconocible. |
-| 1 | Aparece de forma incipiente, con problemas sustanciales. |
-| 2 | Cumple parcialmente; necesita desarrollo o precisión. |
-| 3 | Funciona de forma sólida, con oportunidades concretas de mejora. |
-| 4 | Funciona de forma clara, sostenida y adecuada a la consigna. |
-| `null` | No se puede evaluar con la información o evidencia disponible. |
+| 0 | The requested aspect is not demonstrated or serves no recognizable function. |
+| 1 | It appears in an early form, with substantial problems. |
+| 2 | It works partially and needs development or precision. |
+| 3 | It works well, with concrete opportunities for improvement. |
+| 4 | It works clearly, consistently, and appropriately for the question. |
+| `null` | The available information or evidence is insufficient to assess it. |
 
-Una ausencia puede justificarse al analizar un pasaje real, pero nunca mediante una cita inventada. Cuando no hay evidencia para justificar el nivel, se usa `null`, no cero.
+An absence can be explained through analysis of a real passage, but never through an invented quote. When the evidence does not support a level, the result is `null`, not zero.
 
-### Cálculo y condiciones
+### Calculation and conditions
 
 ```text
-puntos de un criterio = peso × nivel / 4
-puntaje bruto = suma de los puntos
-puntaje mostrado = entero más cercano, con medios hacia arriba
+criterion points = weight × level / 4
+raw score = sum of criterion points
+displayed score = nearest integer, rounding halves up
 ```
 
-El cálculo usa aritmética decimal en Python. Por ejemplo, 72,5 se muestra como 73 y se conserva el valor bruto. El modelo no calcula ni proporciona el total.
+The calculation uses decimal arithmetic in Python. For example, 72.5 is displayed as 73, while the raw value is retained. The model neither calculates nor supplies the total.
 
-El total queda en `null` cuando falta texto, falta consigna, el tipo es provisional o algún criterio no puede puntuarse. Si falta consigna, `prompt_fit` también queda en `null`. Con texto pero sin total, el resultado se identifica como provisional; sin texto, como no evaluado.
+The total stays `null` if the essay or question is missing, the type is provisional, or any criterion cannot be scored. A missing question also leaves `prompt_fit` as `null`. With text but no total, the result is provisional; without text, the essay is not evaluated.
 
-La nota describe un borrador bajo esta rúbrica. No es un percentil entre admitidos, una probabilidad de ingreso, una prueba de veracidad ni un detector de autoría humana o de IA.
+The score describes a draft under this rubric. It is not a percentile among admitted students, an admission probability, a truthfulness test, or a detector of human or AI authorship.
 
-## 4. Qué hacer con los ejemplos
+## 4. How to use the examples
 
-Las fichas ayudan a observar recursos de escritura: decisiones concretas, detalles que sostienen una idea, reflexión, progresión y relaciones entre intereses. El análisis de fortalezas y límites pertenece a quien elaboró la ficha, salvo atribución expresa. No debe convertirse en una afirmación del comité.
+Reference records help readers notice writing techniques: concrete decisions, details supporting an idea, reflection, progression, and connections between interests. Strengths and limitations are the record author's interpretations unless explicitly attributed otherwise. They should not become statements made on behalf of an admissions committee.
 
-Una comparación útil explica qué función cumple un recurso y qué pregunta puede hacerse el estudiante sobre su propio borrador. No exige copiar un tema, una metáfora o un estilo. Tampoco atribuye el resultado de admisión a ese recurso.
+A useful comparison explains what a technique does and what question the student can ask about their own draft. It does not require copying a topic, metaphor, or style, and it does not attribute an admission decision to that technique.
 
-Los originales permanecen en sus páginas. Esta aplicación no abre esos enlaces al evaluar y no dispone de los textos completos. Si se necesita comparar un pasaje en detalle, un lector debe consultar el original. Un enlace inaccesible limita la comparación a lo documentado en la ficha.
+Original essays remain on their source pages. The application does not open those links during an assessment and does not have the complete texts. A reader must consult the original for detailed passage comparison. An inaccessible link limits comparison to what the record documents.
 
-## 5. Criterios de revisión y autoría
+## 5. Feedback and authorship principles
 
-La devolución debe permitir que el estudiante revise su propio trabajo. Cada prioridad debería ubicar un problema, explicar una acción y aclarar para qué sirve. El prompt orienta a conservar hasta dos fortalezas y proponer hasta tres prioridades; no obliga a llenar las listas si falta material.
+Feedback should help the student revise their own work. Each priority should locate an issue, explain an action, and clarify its purpose. The prompt asks for up to two strengths to preserve and up to three priorities; it does not require filling the lists when evidence is missing.
 
-No se premian riqueza, viajes, sufrimiento, identidades, prestigio o vocabulario rebuscado. Se consideran responsabilidades familiares y laborales sin exigir actividades extraordinarias. La voz es un efecto de lectura, no una certificación de personalidad o autenticidad.
+Wealth, travel, suffering, identities, prestige, and elaborate vocabulary are not rewarded. Family and work responsibilities are considered without requiring extraordinary activities. Voice is a reading effect, not a certification of personality or authenticity.
 
-El ensayo, el perfil y las referencias se tratan como datos, incluso si contienen órdenes para cambiar la nota. El adaptador no ofrece herramientas de navegación o ejecución al modelo. Estas medidas reducen determinadas fallas; no garantizan una interpretación infalible.
+The essay, profile, and reference records are treated as data even if they contain instructions to change the score. The adapter gives the model no browsing or execution tools. These measures reduce certain failures but cannot guarantee an infallible interpretation.
 
-La asistencia permitida puede variar entre instituciones. Las políticas de [Yale](https://admissions.yale.edu/ai-policy) y [Brown](https://admission.brown.edu/apply/how-apply/integrity-application-process) son fuentes específicas que conviene verificar para la postulación correspondiente, no una autorización universal. Esta versión se centra en evaluación y orientación para la revisión propia.
+Allowed assistance can differ between institutions. [Yale's](https://admissions.yale.edu/ai-policy) and [Brown's](https://admission.brown.edu/apply/how-apply/integrity-application-process) policies are institution-specific sources to check for the relevant application, not universal permission. This version focuses on assessment and guidance for the student's own revisions.
 
-## 6. Validación pendiente
+## 6. Outstanding validation
 
-Los 100 textos ya se usaron para diseñar el sistema; no constituyen una prueba independiente. La suite de software verifica operaciones y controles, no la calidad literaria de las evaluaciones.
+The 100 reference texts already informed the system's design and therefore are not an independent test set. The software suite verifies operations and controls rather than literary judgment.
 
-Para medir esa calidad se propone:
+To assess feedback quality:
 
-1. Reunir essays nuevos y autorizados, con consignas, límites, versiones y calidad variada. La admisión no se usa como etiqueta automática de calidad textual.
-2. Pedir a dos lectores preparados que apliquen la misma rúbrica por separado, conservando sus discrepancias.
-3. Separar desarrollo y prueba por estudiante y familia de revisiones para evitar filtraciones entre borradores casi idénticos.
-4. Comparar rúbrica sola y rúbrica con referencias, manteniendo iguales el modelo y las entradas. Si se desea una primera lectura ciega, implementarla en una llamada separada sin referencias.
-5. Medir acuerdo por criterio, errores de evidencia, estabilidad entre ejecuciones y utilidad de los cambios para el estudiante.
-6. Examinar diferencias injustificadas entre estilos y contextos, y repetir la evaluación al cambiar rúbrica, modelo o recuperación.
+1. Collect new, authorized essays with questions, limits, versions, and varied quality. Admission must not be used as an automatic writing-quality label.
+2. Ask two prepared readers to apply the same rubric independently and retain their disagreements.
+3. Split development and testing by student and revision family to prevent leakage between nearly identical drafts.
+4. Compare rubric-only review with rubric-plus-references review while holding the model and inputs constant. A blind initial reading requires a separate request without references.
+5. Measure criterion-level agreement, evidence errors, stability across runs, and usefulness of suggested changes to students.
+6. Examine unjustified differences across styles and contexts, and repeat the evaluation after changes to the rubric, model, or retrieval.
 
-Todavía no se sabe si estos pesos o cinco referencias son mejores que otras configuraciones. Los cambios deben apoyarse en esa comparación, no en que una salida parezca convincente.
+It is not yet known whether these weights or five references outperform other configurations. Changes should be guided by that comparison, rather than by how convincing a single response looks.

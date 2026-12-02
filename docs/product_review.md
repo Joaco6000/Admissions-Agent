@@ -1,39 +1,41 @@
-# Appybara: funciones observadas y decisiones de producto
+# Appybara: observed features and product decisions
 
-Revisión de páginas públicas realizada el 1 de diciembre de 2026. La dirección `/home` mostró el contenedor de la aplicación; el análisis se apoya en las páginas públicas de cada función. No se inició sesión ni se probaron sus modelos. Las funciones anunciadas y los controles visibles no acreditan por sí solos la precisión de las evaluaciones.
+Public pages reviewed on December 1, 2026. The `/home` address returned the application shell; this review relies on the public pages for individual features. We did not sign in or test its models. Advertised features and visible controls do not, by themselves, establish evaluation accuracy.
 
-## Comparación útil para este proyecto
+## Comparison relevant to this project
 
-| Área | Qué se pudo observar o qué anuncia Appybara | Decisión para Admissions Agent |
+| Area | What Appybara shows or advertises | Decision for Admissions Agent |
 |---|---|---|
-| [Perfiles](https://appybara.org/profiles) | Buscador y fichas de alumnos con exámenes, actividades y escritos. Anuncia filtros y verificación de los perfiles aportados por estudiantes. | Completar la ficha del usuario y facilitar su reutilización. La comparación con admitidos reales requiere un conjunto autorizado; los 100 essays actuales no son perfiles completos. |
-| [Editor de essays](https://appybara.org/my-essays) | Carga de PDF y revisión; anuncia comentarios localizados, versiones y análisis de semejanza con su colección. | Mantener citas exactas y acciones de revisión. Esta actualización añade guardar y recuperar un borrador; un historial con comparación entre versiones queda como siguiente etapa. |
-| [Planificador](https://appybara.org/tracker) | Anuncia tareas por universidad, fechas, recomendaciones, exámenes y estado de los escritos. | Próxima prioridad: lista de universidades y tareas con fechas, fuentes y ciclo. El avance de tareas debe distinguirse de las chances de ingreso. |
-| [Calculadora GPA](https://appybara.org/tools/gpa-calculator) | Formulario de materias y escalas con resultados ponderados y no ponderados. | Se añade cálculo por materias compatibles y conservación de notas originales; las equivalencias y comparaciones institucionales necesitan fuentes propias. |
-| [Chance Me](https://appybara.org/admissions-review) | Anuncia estimaciones a partir del perfil y una comparación con aceptados y rechazados. | Mantener el análisis cualitativo y las tasas históricas identificadas hasta disponer de datos y validación para probabilidades personales. |
+| [Profiles](https://appybara.org/profiles) | Search and student cards with tests, activities, and writing. Advertises filters and verification of student-submitted profiles. | Complete the user's profile and make it reusable. Comparisons with real admitted students require an authorized dataset; the current 100 essays are not complete profiles. |
+| [Essay editor](https://appybara.org/my-essays) | PDF upload and review; advertises localized comments, versions, and similarity analysis against its collection. | Keep exact quotes and actionable feedback. Explicit draft saving and loading are implemented; version history and comparisons remain a future stage. |
+| [Planner](https://appybara.org/tracker) | Advertises university tasks, dates, recommendations, tests, and essay status. | Next priority: a university list and task planner with dates, sources, and application cycles. Task progress must remain separate from admission chances. |
+| [GPA calculator](https://appybara.org/tools/gpa-calculator) | Course and grading-scale controls with weighted and unweighted results. | Calculate GPA from compatible courses and retain original grades. Equivalences and institutional comparisons need their own sources. |
+| [Chance Me](https://appybara.org/admissions-review) | Advertises profile-based estimates and comparisons with admitted and rejected applicants. | Keep qualitative feedback and labeled historical rates until data and validation support individual probabilities. |
 
-## Cambios incluidos en esta actualización
+## Implemented improvements
 
-1. Año de ingreso seleccionable y cohorte histórica identificada por separado.
-2. Selector de escala académica y GPA orientativo solo con información compatible.
-3. Hasta diez actividades extracurriculares con categoría, organización, dedicación y contribución.
-4. Guardado y carga explícitos de borradores JSON. La carga también admite informes anteriores y vuelve a validar el formulario localmente.
-5. Ayuda breve sobre ACT dentro del formulario.
+1. A selectable entry year, with historical cohorts labeled separately.
+2. A grading-system selector and an illustrative GPA only when the available information supports it.
+3. Up to ten extracurricular activities with category, organization, time commitment, and contribution.
+4. Explicit saving and loading of JSON drafts. Loading also accepts previous reports and revalidates the recovered form locally.
+5. Brief ACT guidance within the form.
+6. An English interface and a clear completion path: review details, choose the available review route, then receive feedback.
+7. A visible, numbered ChatGPT handoff: copy the review request, open ChatGPT, then paste its reply and choose **Show my feedback**. Prepared requests and completed reviews are labeled separately.
 
-Los archivos guardados permiten retomar el trabajo; todavía no constituyen un historial automático de versiones. La app sigue funcionando localmente y el repositorio sigue privado.
+Saved files let users resume their work; they do not constitute an automatic version history. Loading a draft restores editable information, not a newly completed evaluation. The app continues to run locally, and the repository remains private.
 
-## Próximas funciones, en orden
+## Next features, in priority order
 
-**Lista de universidades y planificador.** Una ficha por universidad con carrera o área, motivo de interés, estado de la postulación y tareas. Las fechas y requisitos deben indicar fuente y ciclo. La primera implementación puede aceptar fechas aportadas por el usuario; no debe inventar plazos.
+**University list and planner.** One card per university with intended major or area, reasons for interest, application status, and tasks. Dates and requirements must identify their source and cycle. The first implementation can accept user-supplied dates; it must not invent deadlines.
 
-**Historial y comparación de essays.** Guardar versiones por acción explícita, mostrar diferencias y relacionar cada devolución con el borrador exacto que evaluó. Esto permitirá comprobar si las revisiones resolvieron los problemas señalados.
+**Essay history and comparisons.** Save versions through an explicit action, show differences, and link each review to the exact draft it assessed. This will help users check whether edits resolved the issues identified.
 
-**Premios y logros separados.** Incorporar nombre, organismo, alcance y año, diferenciando participación, reconocimiento y premio. Evitar sumar puntos automáticamente por cantidad o prestigio.
+**Separate awards and achievements.** Record the name, awarding organization, scope, and year, distinguishing participation, recognition, and awards. Avoid automatically adding points for quantity or prestige.
 
-**Perfiles de referencia con permiso.** Definir un esquema que incluya contexto académico, actividades, ciclo y resultado final. Separar información verificada, autodeclarada y desconocida. No reconstruir ni completar campos a partir de nombres o essays.
+**Reference profiles with permission.** Define a schema covering academic context, activities, application cycle, and final outcome. Distinguish verified, self-reported, and unknown information. Do not reconstruct or fill missing fields from names or essays.
 
-## Qué requiere evidencia adicional
+## What needs additional evidence
 
-En las páginas revisadas no se encontraron métricas suficientes de calibración de Chance Me ni una evaluación reproducible de sus afirmaciones sobre originalidad o autoría. Esto describe el alcance de esta revisión pública, no lo que pueda existir internamente.
+The pages reviewed did not provide sufficient Chance Me calibration metrics or a reproducible evaluation of originality and authorship claims. This describes the scope of this public review, rather than what may exist internally.
 
-Los [términos de Appybara](https://appybara.org/terms) advierten que la salida de IA puede fallar y restringen la extracción masiva y republicación. Este análisis utiliza funciones generales como referencia de producto; no importa sus perfiles, essays, marca ni diseño.
+[Appybara's terms](https://appybara.org/terms) warn that AI output can be wrong and restrict bulk extraction and republication. This review uses general features as product references; it does not import their profiles, essays, branding, or design.

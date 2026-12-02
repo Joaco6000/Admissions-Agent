@@ -56,7 +56,7 @@ def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in pairs:
         if key in result:
-            raise ValueError("El JSON contiene campos duplicados.")
+            raise ValueError("The JSON contains duplicate fields.")
         result[key] = value
     return result
 
@@ -147,19 +147,19 @@ class AdmissionsHandler(BaseHTTPRequestHandler):
 
     def _valid_host(self) -> bool:
         if self._host() is None:
-            self._error(403, "El servidor solo acepta su dirección local configurada.")
+            self._error(403, "The server only accepts its configured local address.")
             return False
         return True
 
     def _valid_origin(self) -> bool:
         origins = self.headers.get_all("Origin", [])
         if self.headers.get("Sec-Fetch-Site", "").lower() == "cross-site":
-            self._error(403, "La solicitud debe originarse en esta aplicación local.")
+            self._error(403, "The request must originate from this local application.")
             return False
         if not origins:
             return True  # Permit local command-line clients with no browser Origin.
         if len(origins) != 1 or origins[0] == "null":
-            self._error(403, "Origen de solicitud no permitido.")
+            self._error(403, "This request origin is not allowed.")
             return False
         try:
             origin = urlsplit(origins[0])
@@ -176,7 +176,7 @@ class AdmissionsHandler(BaseHTTPRequestHandler):
         except ValueError:
             valid = False
         if not valid:
-            self._error(403, "La solicitud debe originarse en esta aplicación local.")
+            self._error(403, "The request must originate from this local application.")
         return valid
 
     def _path(self) -> str:
@@ -204,22 +204,22 @@ class AdmissionsHandler(BaseHTTPRequestHandler):
             try:
                 self._json(200, self._public_config())
             except Exception:
-                self._error(500, "No se pudo leer la configuración local.")
+                self._error(500, "The local configuration could not be read.")
             return
         entry = STATIC_FILES.get(path)
         if entry is None:
-            self._error(404, "Recurso no encontrado.")
+            self._error(404, "Resource not found.")
             return
         filename, mime = entry
         location = self.server.web_root / filename
         # Reject even allowlisted files if a local symlink escapes the web root.
         if location.resolve().parent != self.server.web_root:
-            self._error(404, "Recurso no encontrado.")
+            self._error(404, "Resource not found.")
             return
         try:
             data = location.read_bytes()
         except OSError:
-            self._error(404, "Recurso no encontrado.")
+            self._error(404, "Resource not found.")
             return
         self._headers(200, mime, len(data))
         if self.command != "HEAD":
@@ -229,34 +229,34 @@ class AdmissionsHandler(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_OPTIONS(self) -> None:
-        self._error(405, "Método no permitido.")
+        self._error(405, "Method not allowed.")
 
     def _body(self) -> dict[str, Any] | None:
         if self.headers.get("Transfer-Encoding"):
-            self._error(400, "No se admite Transfer-Encoding.")
+            self._error(400, "Transfer-Encoding is not supported.")
             return None
         lengths = self.headers.get_all("Content-Length", [])
         if not lengths:
-            self._error(411, "La solicitud debe incluir Content-Length.")
+            self._error(411, "The request must include Content-Length.")
             return None
         if len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdigit():
-            self._error(400, "Content-Length no válido.")
+            self._error(400, "Invalid Content-Length.")
             return None
         if len(lengths[0]) > 12:
-            self._error(413, "La solicitud supera el límite de 200 KB.")
+            self._error(413, "The request exceeds the 200 KB limit.")
             return None
         length = int(lengths[0])
         if length > MAX_BODY_BYTES:
-            self._error(413, "La solicitud supera el límite de 200 KB.")
+            self._error(413, "The request exceeds the 200 KB limit.")
             return None
         content_types = self.headers.get_all("Content-Type", [])
         if len(content_types) != 1 or content_types[0].split(";", 1)[0].strip().lower() != "application/json":
-            self._error(415, "Usá Content-Type: application/json.")
+            self._error(415, "Use Content-Type: application/json.")
             return None
         try:
             raw = self.rfile.read(length)
             if len(raw) != length:
-                self._error(400, "El cuerpo de la solicitud está incompleto.")
+                self._error(400, "The request body is incomplete.")
                 return None
             payload = json.loads(
                 raw.decode("utf-8"),
@@ -264,13 +264,13 @@ class AdmissionsHandler(BaseHTTPRequestHandler):
                 parse_constant=lambda _value: (_ for _ in ()).throw(ValueError()),
             )
         except (UnicodeError, ValueError, RecursionError):
-            self._error(400, "El cuerpo debe ser un objeto JSON válido en UTF-8.")
+            self._error(400, "The request body must be a valid UTF-8 JSON object.")
             return None
         except (TimeoutError, socket.timeout):
-            self._error(408, "La solicitud tardó demasiado en completarse.")
+            self._error(408, "The request timed out.")
             return None
         if not isinstance(payload, dict):
-            self._error(400, "El cuerpo debe ser un objeto JSON.")
+            self._error(400, "The request body must be a JSON object.")
             return None
         return payload
 
@@ -279,7 +279,7 @@ class AdmissionsHandler(BaseHTTPRequestHandler):
             return
         path = self._path()
         if path not in {"/api/prepare", "/api/evaluate", "/api/validate-review"}:
-            self._error(404, "Recurso no encontrado.")
+            self._error(404, "Resource not found.")
             return
         payload = self._body()
         if payload is None:
@@ -291,7 +291,7 @@ class AdmissionsHandler(BaseHTTPRequestHandler):
                 or not isinstance(payload.get("payload"), dict)
                 or not isinstance(payload.get("review"), dict)
             ):
-                self._error(400, "La solicitud debe incluir payload y review como objetos JSON.")
+                self._error(400, "The request must include payload and review as JSON objects.")
                 return
             review = payload["review"]
             payload = payload["payload"]
@@ -300,10 +300,10 @@ class AdmissionsHandler(BaseHTTPRequestHandler):
         except ValueError as error:
             details = getattr(error, "errors", None)
             safe_details = [str(item) for item in details] if isinstance(details, list) else None
-            self._error(400, "Revisá los datos del formulario.", safe_details)
+            self._error(400, "Check the information in the form.", safe_details)
             return
         except Exception:
-            self._error(500, "No se pudo preparar el análisis.")
+            self._error(500, "Your review could not be prepared.")
             return
         if path == "/api/prepare":
             self._json(200, prepared)
@@ -312,26 +312,26 @@ class AdmissionsHandler(BaseHTTPRequestHandler):
             try:
                 result = self.server.validate_fn(prepared, review)
             except ValueError as error:
-                message = str(error) if type(error).__name__ == "LLMEvaluationError" else "La revisión del chat no tiene el formato esperado."
+                message = str(error) if type(error).__name__ == "LLMEvaluationError" else "The chat review does not have the expected format."
                 self._error(400, message)
                 return
             except Exception:
-                self._error(500, "No se pudo validar la revisión del chat.")
+                self._error(500, "The chat review could not be validated.")
                 return
             self._json(200, result)
             return
         try:
             if not self._public_config()["ai_available"]:
-                self._error(503, "La evaluación con IA requiere OPENAI_API_KEY y OPENAI_MODEL en el servidor. Podés preparar el análisis y copiar su prompt.")
+                self._error(503, "AI review requires OPENAI_API_KEY and OPENAI_MODEL on the server. You can prepare your review and copy its prompt.")
                 return
             result = self.server.evaluate_fn(prepared)
         except ValueError as error:
             # Only the adapter's intentionally public exception may supply a message.
-            message = str(error) if type(error).__name__ == "LLMEvaluationError" else "La evaluación con IA no pudo completarse."
+            message = str(error) if type(error).__name__ == "LLMEvaluationError" else "The AI review could not be completed."
             self._error(502, message)
             return
         except Exception:
-            self._error(502, "La evaluación con IA no pudo completarse. Intentá nuevamente o copiá el prompt para usarlo en el chat.")
+            self._error(502, "The AI review could not be completed. Try again or copy the prompt to use it in chat.")
             return
         self._json(200, result)
 
@@ -341,14 +341,14 @@ def create_server(host: str = "127.0.0.1", port: int = 8000, **kwargs: Any) -> A
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluador local de essays y perfiles universitarios")
+    parser = argparse.ArgumentParser(description="Local university application essay and profile reviewer")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:
-        parser.error("El puerto debe estar entre 0 y 65535.")
+        parser.error("The port must be between 0 and 65535.")
     server = create_server(port=args.port)
     print(f"Admissions Agent: http://127.0.0.1:{server.server_port}", flush=True)
-    print("Ctrl+C para detener. Los formularios no se guardan automáticamente.", flush=True)
+    print("Press Ctrl+C to stop. Forms are not saved automatically.", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -49,7 +49,7 @@ class AcademicTests(unittest.TestCase):
             with self.subTest(system=system, scale=scale):
                 with self.assertRaises(core.ValidationError) as caught:
                     self.prepare({"system": system, "value": value, "scale": scale})
-                self.assertTrue(any("elegí otro sistema" in error for error in caught.exception.errors))
+                self.assertTrue(any("choose another grading system" in error for error in caught.exception.errors))
         for scale in (4, 4.0, "4", "4,0", "De 0 a 4, sin bonificaciones"):
             with self.subTest(compatible_scale=scale):
                 result = self.prepare({"system": "gpa_4", "value": 3.75, "scale": scale})
@@ -81,7 +81,7 @@ class AcademicTests(unittest.TestCase):
         self.assertEqual(summary["value"], 2.5)
         self.assertEqual(summary["course_count"], 3)
         self.assertEqual(summary["total_credits"], 6.0)
-        self.assertIn("no añade bonificaciones", summary["reason"])
+        self.assertIn("adds no bonus points", summary["reason"])
         self.assertIn("get-started/how-to-calculate-gpa-4.0-scale", summary["source_url"])
 
     def test_incomplete_course_drafts_are_preserved_without_partial_gpa(self):
@@ -96,8 +96,8 @@ class AcademicTests(unittest.TestCase):
         self.assertIsNone(summary["value"])
         self.assertIsNone(summary["total_credits"])
         self.assertEqual(summary["course_count"], 2)
-        self.assertIn("Falta la nota de 1 materia(s)", summary["reason"])
-        self.assertIn("no se calcula un GPA parcial", summary["reason"])
+        self.assertIn("1 course grade(s) are missing", summary["reason"])
+        self.assertIn("a partial GPA is not calculated", summary["reason"])
         grades["courses"][1]["grade"] = "B"
         completed = self.prepare(grades)["academic_summary"]
         self.assertEqual(completed["status"], "calculated")
@@ -115,10 +115,10 @@ class AcademicTests(unittest.TestCase):
         equal = self.prepare({"system": "us_letters", "courses": [{"grade": "A"}, {"grade": "B"}]})["academic_summary"]
         self.assertEqual(equal["value"], 3.5)
         self.assertEqual(equal["total_credits"], 2)
-        self.assertIn("todas las materias pesan igual", equal["reason"])
+        self.assertIn("all courses have equal weight", equal["reason"])
         mixed = self.prepare({"system": "us_letters", "courses": [{"grade": "A", "credits": 3}, {"grade": "F"}]})["academic_summary"]
         self.assertEqual(mixed["value"], 3)
-        self.assertIn("1 materia(s)", mixed["reason"])
+        self.assertIn("1 course(s)", mixed["reason"])
 
     def test_invalid_scales_numbers_and_course_grades_are_rejected(self):
         invalid = [
@@ -152,7 +152,7 @@ class AcademicTests(unittest.TestCase):
     def test_academic_summary_is_available_to_the_profile_and_prompt(self):
         result = self.prepare({"system": "us_letters", "courses": [{"grade": "A"}]})
         self.assertEqual(result["academic_summary"], result["profile_summary"]["academic_summary"])
-        prompt_data = json.loads(result["evaluation_prompt"].split("DATOS_JSON:\n", 1)[1])
+        prompt_data = json.loads(result["evaluation_prompt"].split("INPUT_JSON:\n", 1)[1])
         self.assertEqual(prompt_data["academic_summary"], result["academic_summary"])
         self.assertIsNone(result["personal_probability"]["range"])
         self.assertFalse(result["essay_meta"]["scoring_allowed"])
